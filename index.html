@@ -87,6 +87,14 @@ a.leaf-wrap:focus-visible { outline: none; }
   .s-item span { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.45; margin-top: 1px; }
 }
 @media (prefers-reduced-motion: reduce) { .leaf { transition: none; } }
+
+/* 브랜드 디자인 바로가기 (오른쪽 아래 떠 있는 작은 아이콘) */
+.fab-brand { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--a); color: #fff; text-decoration: none; box-shadow: 0 10px 24px -10px rgba(20,20,19,.55); transition: transform .18s, box-shadow .18s; }
+.fab-brand:hover, .fab-brand:focus-visible { transform: scale(1.08); box-shadow: 0 14px 28px -10px rgba(20,20,19,.6); }
+.fab-brand svg { width: 26px; height: 26px; }
+.fab-brand .tip { position: absolute; right: 62px; top: 50%; transform: translateY(-50%); white-space: nowrap; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.fab-brand:hover .tip, .fab-brand:focus-visible .tip { opacity: 1; }
+@media (max-width: 760px) { .fab-brand { right: 14px; bottom: 14px; width: 46px; height: 46px; } .fab-brand svg { width: 22px; height: 22px; } }
 </style>
 </head>
 <body>
@@ -164,5 +172,9 @@ document.getElementById("stack").innerHTML = HUBS.map((h) =>
   ).join("") + "</ul></section>"
 ).join('<div class="s-bridge" aria-hidden="true"><span><b>프롬프트</b> × <em>데이터</em></span></div>');
 </script>
+<a class="fab-brand" href="https://iksangyoo-sys.github.io/brand_design/" target="_blank" rel="noopener" aria-label="브랜드 디자인 룩북 모음 열기">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="7.8" r="1.2" fill="currentColor"/></svg>
+  <span class="tip">브랜드 디자인</span>
+</a>
 </body>
 </html>

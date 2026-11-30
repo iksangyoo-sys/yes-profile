@@ -13,3 +13,5 @@ AI Literacy 연구원입니다. AI 시대에 사람에게 더 필요하고 중�
 `agent/index.html`은 AI Agent 소개 페이지입니다. 「AI Agent 서비스 사례」(5개 사례: 문제·해결 방안·시스템 설계)와 「AI Agent 커리큘럼」(5일·14개 주제) 발표 자료를 한 페이지로 옮긴 것으로, AI교육 페이지(`edu/`)에서 열립니다.
 
 `ml/index.html`은 머신러닝·딥러닝 교육 페이지입니다. 「머신러닝 교육커리큘럼」 발표 자료(4일·4개 모듈)를 모듈, 일정, 모델 지도, 실습 프로젝트로 재구성했고, AI교육 페이지(`edu/`)에서 열립니다.
+
+첫 화면 오른쪽 아래의 작은 팔레트 아이콘은 [브랜드 디자인 룩북 모음](https://iksangyoo-sys.github.io/brand_design/)(저장소 `brand_design`)을 새 창으로 엽니다. 위치와 모양은 `index.html`의 `.fab-brand`에서 고칩니다.
