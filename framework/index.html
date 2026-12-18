@@ -23,7 +23,7 @@ html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; word-break: keep-all; }
 button, input { font: inherit; color: inherit; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.page { max-width: 980px; margin: 0 auto; padding: 32px 20px 56px; }
+.page { max-width: 1240px; margin: 0 auto; padding: 32px 20px 56px; }
 h1 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
 .lead { margin: 4px 0 0; color: var(--ink-2); }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 24px; }
@@ -42,21 +42,28 @@ h1 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
 .quick button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 2px 10px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
 .quick button:hover { border-color: var(--accent); color: var(--accent); }
 
-/* 목적 고르기 */
-.stage { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: start; padding: 10px 0; border-top: 1px dashed var(--line); }
-.stage:first-of-type { border-top: 0; padding-top: 0; }
-.stage-label { font-size: 13px; font-weight: 700; color: var(--accent); padding-top: 10px; }
-.stage-label span { display: block; font-weight: 400; color: var(--ink-3); font-size: 12px; }
-.kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-.kind { text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 12px; cursor: pointer; }
-.kind:hover { border-color: var(--accent); }
-.kind b { display: block; font-size: 15px; }
+/* 왼쪽 사이드바: 무엇을 기획하나요 */
+.layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 16px; align-items: start; }
+.side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 14px 14px; }
+.side h2 { margin: 0 0 4px; font-size: 17px; }
+.side .sub { margin: 0 0 10px; }
+.content { min-width: 0; }
+.content .step:last-child { margin-bottom: 0; }
+.stage { padding: 10px 0 8px; border-top: 1px dashed var(--line); }
+.stage:first-of-type { border-top: 0; padding-top: 2px; }
+.stage-label { font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 6px 4px; }
+.stage-label span { font-weight: 400; color: var(--ink-3); font-size: 12px; margin-left: 6px; }
+.kinds { display: grid; grid-template-columns: 1fr; gap: 4px; }
+.kind { text-align: left; border: 1.5px solid transparent; background: transparent; border-radius: 9px; padding: 7px 10px; cursor: pointer; }
+.kind:hover { background: #f5f7fa; }
+.kind b { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 15px; }
 .kind span { display: block; font-size: 12.5px; color: var(--ink-3); }
-.kind em { font-style: normal; font-size: 12px; color: var(--accent); margin-left: 4px; font-weight: 600; }
+.kind em { font-style: normal; font-size: 12px; color: var(--ink-3); font-weight: 600; background: #f0f2f5; border-radius: 999px; padding: 0 7px; }
 .kind[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .kind[aria-pressed="true"] span { color: var(--accent); }
+.kind[aria-pressed="true"] em { background: var(--accent); color: #fff; }
 
-.filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--ink-3); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; font-size: 13px; color: var(--ink-3); }
 .filters .lbl { margin-right: 2px; }
 .chipf { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 11px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
 .chipf:hover { border-color: var(--accent); color: var(--accent); }
@@ -133,6 +140,15 @@ dialog.guide::backdrop { background: rgba(15, 20, 30, .45); }
 .guide-body th { background: #f5f7fa; color: var(--ink-2); white-space: nowrap; }
 .guide-body tr:last-child td { border-bottom: 0; }
 
+@media (max-width: 1000px) {
+  .list { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .layout { display: block; }
+  .side { position: static; max-height: none; overflow: visible; margin-bottom: 14px; padding: 18px 16px; }
+  .kinds { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .kind { border-color: var(--line); background: #fff; }
+}
 @media (max-width: 720px) {
   .list { grid-template-columns: 1fr; }
   .steps li { grid-template-columns: 26px 1fr; }
@@ -141,9 +157,6 @@ dialog.guide::backdrop { background: rgba(15, 20, 30, .45); }
 @media (max-width: 560px) {
   .page { padding: 20px 16px 48px; }
   .top { flex-direction: column; }
-  .stage { grid-template-columns: 1fr; gap: 4px; }
-  .stage-label { padding-top: 0; }
-  .stage-label span { display: inline; margin-left: 6px; }
   .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
@@ -158,22 +171,29 @@ dialog.guide::backdrop { background: rgba(15, 20, 30, .45); }
     <button type="button" class="guide-btn" id="openGuide" aria-haspopup="dialog">📘 사용안내</button>
   </div>
 
-  <section class="step">
-    <h2><span class="num">1</span>이름이나 키워드로 찾기</h2>
-    <div class="find-row">
-      <input type="search" id="q" placeholder="예: SWOT, 원인, 로드맵, 교육, AI, 낭비" autocomplete="off" aria-label="찾을 말">
-    </div>
-    <div class="quick" id="quick"><span>자주 찾는 말</span></div>
-  </section>
+  <div class="layout">
+    <aside class="side" id="browse" aria-label="무엇을 기획하나요">
+      <h2>무엇을 기획하나요?</h2>
+      <p class="sub">기획의 흐름대로 목적을 묶었습니다. 목적을 고르면 그 일에 맞는 틀이 나옵니다.</p>
+      <div id="stages"></div>
+    </aside>
 
-  <section class="step" id="browse">
-    <h2><span class="num">2</span>무엇을 기획하나요?</h2>
-    <p class="sub">기획의 흐름대로 목적을 묶었습니다. 목적을 고르면 그 일에 맞는 틀이 나옵니다.</p>
-    <div id="stages"></div>
-    <div class="filters" id="filters"></div>
-    <div id="catHead" class="cat-head"></div>
-    <div id="list" class="list" aria-live="polite"></div>
-  </section>
+    <main class="content">
+      <section class="step">
+        <h2>이름이나 키워드로 찾기</h2>
+        <div class="find-row">
+          <input type="search" id="q" placeholder="예: SWOT, 원인, 로드맵, 교육, AI, 낭비" autocomplete="off" aria-label="찾을 말">
+        </div>
+        <div class="quick" id="quick"><span>자주 찾는 말</span></div>
+      </section>
+
+      <section class="step">
+        <div class="filters" id="filters"></div>
+        <div id="catHead" class="cat-head"></div>
+        <div id="list" class="list" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
 
   <footer>함께 보기: <a href="https://iksangyoo-sys.github.io/koreport-skill/assets/sentence-patterns.html">보고서 문장 공식</a> · <a href="../hanja/">보고서 한자 사용법</a></footer>
 </div>
@@ -188,7 +208,7 @@ dialog.guide::backdrop { background: rgba(15, 20, 30, .45); }
 <p>기획을 하다 보면 「무엇을 빠짐없이, 어떤 순서로 생각해야 하나」에서 막힙니다. 이 자료는 현업에서 모은 기획의 끈(프레임) 정리표에 자주 쓰는 프레임을 보완해, 기획 목적과 업무 분야별로 찾아볼 수 있게 만든 것입니다. 프레임마다 단계별 특성과 제조업 사례를 붙였습니다.</p>
 <h3>사용법</h3>
 <ol>
-<li><strong>목적 고르기:</strong> 지금 하려는 일(상황 분석, 문제 해결, 로드맵 짜기 등)을 고릅니다. 기획 흐름 순서(진단 → 방향 → 실행 내용 → 계획·전달)로 놓여 있습니다.</li>
+<li><strong>목적 고르기:</strong> 왼쪽 「무엇을 기획하나요?」에서 지금 하려는 일(상황 분석, 문제 해결, 로드맵 짜기 등)을 고릅니다. 기획 흐름 순서(진단 → 방향 → 실행 내용 → 계획·전달)로 놓여 있습니다.</li>
 <li><strong>업무 분야로 좁히기:</strong> 생산·설비, 인사·교육처럼 내 업무 분야를 누르면 그 분야에서 쓰는 틀만 남습니다.</li>
 <li><strong>카드 열기:</strong> 카드를 누르면 언제 쓰는지와 단계별 설명이 펼쳐집니다.</li>
 <li><strong>사례 보기:</strong> 「제조업 사례 보기」를 누르면 사례가 나옵니다.</li>
@@ -1586,6 +1606,8 @@ document.addEventListener('click', e => {
 // 결과가 있는 곳으로 화면을 옮긴다
 function toResults() {
   const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const r = $('#catHead').getBoundingClientRect();
+  if (r.top >= 0 && r.top < innerHeight * 0.6) return; // 이미 보이면 그대로 둔다
   $('#catHead').scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
 }
 let searchTimer;
