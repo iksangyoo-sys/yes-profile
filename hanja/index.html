@@ -209,6 +209,34 @@ textarea#chk:focus { outline: none; border-color: var(--accent); box-shadow: 0 0
 @media (max-width: 560px) {
   .top-btns { justify-content: flex-start; }
 }
+
+/* ── 사이드바 레이아웃 ── */
+.page { max-width: 1120px; }
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 20px; align-items: start; }
+.side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+.side .nv { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; background: transparent; border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 14.5px; color: var(--ink); word-break: keep-all; }
+.side .nv:hover { background: #f3f5f8; }
+.side .nv .num { width: 22px; height: 22px; font-size: 12.5px; background: #c9d3e0; }
+.side .nv[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.side .nv[aria-current="true"] .num { background: var(--accent); }
+.side .sub-nv { margin: 2px 0 4px 22px; border-left: 2px solid var(--line); padding-left: 6px; }
+.side .sub-nv .nv { font-size: 13.5px; padding: 5px 8px; color: var(--ink-2); }
+.side .sub-nv .nv i { font-style: normal; font-family: var(--hanja); color: var(--accent); width: 18px; text-align: center; }
+.side .sub-nv .nv[aria-current="true"] { color: var(--accent); }
+.side .sub-nv .nv small { margin-left: auto; color: var(--ink-3); font-weight: 400; }
+.main > .step { display: none; margin-bottom: 0; }
+.main > .step.on { display: block; }
+.main > footer { margin-top: 16px; }
+.pager { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.pager button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 14px; color: var(--ink-2); }
+.pager button:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: 12px; }
+  .side { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; overflow-x: auto; max-height: none; padding: 6px; border-radius: 12px; }
+  .side .nv { width: auto; white-space: nowrap; padding: 6px 10px; }
+  .side .sub-nv { display: none; }
+}
+@media print { .side { display: none; } }
 </style>
 </head>
 <body>
@@ -224,7 +252,10 @@ textarea#chk:focus { outline: none; border-color: var(--accent); box-shadow: 0 0
     </div>
   </div>
 
-  <section class="step">
+  <div class="layout">
+  <nav class="side" id="side" aria-label="목차"></nav>
+  <main class="main" id="main">
+  <section class="step" id="principle">
     <h2><span class="num">!</span>먼저 기억할 원칙</h2>
     <p class="rule"><em>우리말과 한글 표기가 기본</em>입니다. 한자는 문장을 짧게 하고, 리듬을 맞추고, 메시지를 또렷하게 할 때만 꺼내는 <em>도구</em>입니다.</p>
     <p class="rule-sub">한자는 쓰지 말아야 할 대상도, 써야 할 미덕도 아닙니다. 멋내기는 더더욱 아닙니다.</p>
@@ -245,7 +276,7 @@ textarea#chk:focus { outline: none; border-color: var(--accent); box-shadow: 0 0
     <div id="verdict"></div>
   </section>
 
-  <section class="step">
+  <section class="step" id="find">
     <h2><span class="num">2</span>바꾸고 싶은 말 찾기</h2>
     <div class="find-row">
       <input type="search" id="findQ" placeholder="예: 필요하다, 대비, 반드시, 상반기, 증가, 高" autocomplete="off" aria-label="찾을 말" />
@@ -276,13 +307,13 @@ textarea#chk:focus { outline: none; border-color: var(--accent); box-shadow: 0 0
     <div id="chkOut" aria-live="polite"></div>
   </section>
 
-  <section class="step">
+  <section class="step" id="copySec">
     <h2><span class="num">5</span>한자 빠른 복사</h2>
     <p class="sub">한자 변환이 번거로울 때 여기서 눌러 복사하세요. 이 자료에 나오는 한자만 모았고, ★ 핵심 사례의 한자를 앞에 두었습니다.</p>
     <div id="palette" class="palette"></div>
   </section>
 
-  <section class="step ai">
+  <section class="step ai" id="aiSec">
     <h2><span class="num">6</span>AI에게 이 규칙 알려 주기</h2>
     <p>생성형 AI는 보고서에서 한자를 언제 써야 하는지 잘 모르고, 사례에 없는 한자를 지어내기도 합니다. 아래 버튼으로 규칙과 사례 전체를 복사해 AI 대화창에 먼저 붙여 넣고, 고칠 문장을 이어 붙이세요. 쓰임 하나만 맡기려면 3번에서 쓰임을 고른 뒤 「이 쓰임으로 AI에게 맡기기」를 누르세요.</p>
     <button type="button" class="btn" id="copyPrompt">규칙 전체 복사</button>
@@ -293,6 +324,8 @@ textarea#chk:focus { outline: none; border-color: var(--accent); box-shadow: 0 0
   </section>
 
   <footer>함께 보기: <a href="https://iksangyoo-sys.github.io/koreport-skill/assets/sentence-patterns.html">보고서 문장 공식</a> · <a href="../framework/">기획 프레임워크 지도</a></footer>
+  </main>
+  </div>
 </div>
 
 <div id="sheet" aria-hidden="true"></div>
@@ -585,7 +618,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-copy]');
   if (b) copy(b.dataset.copy);
   const g = e.target.closest('[data-goto]');
-  if (g) { state.cat = g.dataset.goto; state.filter = 'all'; renderKinds(); renderFilters(); renderCat(); $('byKind').scrollIntoView({ behavior: 'smooth' }); }
+  if (g) { state.cat = g.dataset.goto; state.filter = 'all'; renderKinds(); renderFilters(); renderCat(); showSec('byKind'); }
 });
 
 /* 사례 카드 */
@@ -706,7 +739,7 @@ function renderKinds() {
     const n = ITEMS.filter(it => it.cat === c.id).length;
     return `<button type="button" class="kind" data-cat="${c.id}" aria-pressed="${c.id === state.cat}"><b><i>${c.icon}</i>${esc(c.name)}</b><span>${esc(c.hint)} · ${n}개</span></button>`;
   }).join('');
-  $('kinds').querySelectorAll('.kind').forEach(b => b.addEventListener('click', () => { state.cat = b.dataset.cat; history.replaceState(null, '', '#' + state.cat); renderKinds(); renderFilters(); renderCat(); }));
+  $('kinds').querySelectorAll('.kind').forEach(b => b.addEventListener('click', () => { state.cat = b.dataset.cat; history.replaceState(null, '', '#' + state.cat); renderKinds(); renderFilters(); renderCat(); renderSide(); }));
 }
 function renderFilters() {
   const inCat = ITEMS.filter(it => it.cat === state.cat);
@@ -877,9 +910,45 @@ $('chkAi').addEventListener('click', () => {
   copy(buildPrompt(null, t), '내 문장을 담은 AI 지시문');
 });
 
+
+/* 사이드바: 왼쪽 목록, 오른쪽 내용 */
+const SECS = [['principle', '!', '먼저 기억할 원칙'], ['wizard', '1', '한자를 써도 될까?'], ['find', '2', '바꾸고 싶은 말 찾기'], ['byKind', '3', '쓰임별로 보기'], ['checker', '4', '내 문장 점검하기'], ['copySec', '5', '한자 빠른 복사'], ['aiSec', '6', 'AI에게 규칙 알려 주기']];
+let curSec = 'principle';
+function renderSide() {
+  $('side').innerHTML = SECS.map(([id, n, t]) => {
+    let h = `<button type="button" class="nv" data-sec="${id}" aria-current="${curSec === id}"><span class="num">${n}</span>${esc(t)}</button>`;
+    if (id === 'byKind') h += '<div class="sub-nv">' + CATS.map(c => `<button type="button" class="nv" data-sec="byKind" data-c="${c.id}" aria-current="${curSec === 'byKind' && state.cat === c.id}"><i>${c.icon}</i>${esc(c.name)}<small>${ITEMS.filter(it => it.cat === c.id).length}</small></button>`).join('') + '</div>';
+    return h;
+  }).join('');
+  $('side').querySelectorAll('.nv').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.c) { state.cat = b.dataset.c; state.filter = 'all'; renderKinds(); renderFilters(); renderCat(); }
+    showSec(b.dataset.sec);
+  }));
+  const cur = $('side').querySelector('.nv[aria-current="true"]:not([data-c])');
+  if (cur && $('side').scrollWidth > $('side').clientWidth) $('side').scrollLeft = cur.offsetLeft - 40;
+}
+
+function showSec(id) {
+  curSec = id;
+  document.querySelectorAll('.main > .step').forEach(s => s.classList.toggle('on', s.id === id));
+  history.replaceState(null, '', '#' + (id === 'byKind' ? state.cat : id));
+  renderSide(); renderPager();
+  const top = $('main').getBoundingClientRect().top + window.scrollY - 12;
+  if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+}
+function renderPager() {
+  document.querySelectorAll('.pager').forEach(x => x.remove());
+  const i = SECS.findIndex(x => x[0] === curSec), sec = $(curSec);
+  const pv = SECS[i - 1], nx = SECS[i + 1];
+  const d = document.createElement('div'); d.className = 'pager';
+  d.innerHTML = (pv ? `<button type="button" data-to="${pv[0]}">← ${esc(pv[2])}</button>` : '<span></span>') + (nx ? `<button type="button" data-to="${nx[0]}">${esc(nx[2])} →</button>` : '');
+  d.querySelectorAll('button').forEach(b => b.addEventListener('click', () => showSec(b.dataset.to)));
+  sec.appendChild(d);
+}
 const h0 = location.hash.slice(1);
-if (CATS.some(c => c.id === h0)) state.cat = h0;
-renderQs(); renderVerdict(); renderQuick(); renderKinds(); renderFilters(); renderCat(); renderPalette();
+if (CATS.some(c => c.id === h0)) { state.cat = h0; curSec = 'byKind'; }
+else if (SECS.some(x => x[0] === h0)) curSec = h0;
+renderQs(); renderVerdict(); renderQuick(); renderKinds(); renderFilters(); renderCat(); renderPalette(); showSec(curSec);
 $('prompt').textContent = buildPrompt();
 $('copyPrompt').addEventListener('click', () => copy($('prompt').textContent, 'AI용 규칙 전체'));
 </script>
