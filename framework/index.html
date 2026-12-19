@@ -268,9 +268,6 @@ dialog.guide::backdrop { background: rgba(15, 20, 30, .45); }
 </ol>
 <h3>표시 읽는 법</h3>
 <div class="table-wrap"><table><thead><tr><th>표시</th><th>뜻</th></tr></thead><tbody>
-<tr><td><span class="badge">원본</span></td><td>정리표에 있던 프레임입니다. 겹치는 것은 하나로 묶고, 오탈자와 잘못된 풀이는 바로잡은 뒤 카드 아래에 적었습니다.</td></tr>
-<tr><td><span class="badge add">보완</span></td><td>정리표에 없어 새로 더한 프레임입니다. PDCA, DMAIC, BSC처럼 기획에 자주 쓰는 표준 틀입니다.</td></tr>
-<tr><td><span class="badge new">신규</span></td><td>2026년 12월에 더한 프레임입니다. 우선순위·의사결정, 고객 관점(JTBD·고객 여정), 애자일·회고, AI 과제 선정·에이전트·위험관리처럼 최근 기업에서 많이 쓰는 틀입니다.</td></tr>
 <tr><td><span class="star">★</span></td><td>목적마다 먼저 알아 둘 핵심 틀입니다.</td></tr>
 <tr><td><span class="case-k">공개 사례</span></td><td>기업이 발표했거나 언론·문헌에 널리 알려진 실제 사례입니다. 숫자는 꼭 필요한 것만 넣었으니, 보고서에 인용할 때는 원 출처를 한 번 더 확인하세요.</td></tr>
 <tr><td><span class="case-k">적용 예시</span></td><td>제조 현장에서 이 틀을 쓰는 모습을 보여 주려고 만든 예시입니다. 실제 회사의 사례가 아닙니다.</td></tr>
@@ -1901,7 +1898,7 @@ function hl(text) {
   return t.replace(new RegExp(q, 'gi'), m => '<mark>' + m + '</mark>');
 }
 const hay = f => [f.n, f.s, f.w, f.ct, f.cb, f.note, ...f.st.flat(), ...f.f.map(k => FIELDS[k]), PMAP[f.p].n].join(' ').toLowerCase();
-FW.forEach(f => { f.k = CORE.has(f.n); f.h = hay(f) + (f.k ? ' 핵심' : '') + (f.o === 'n' ? ' 신규' : ''); });
+FW.forEach(f => { f.k = CORE.has(f.n); f.h = hay(f) + (f.k ? ' 핵심' : ''); });
 
 // 「AI에게 맡기기」 지시문: 프롬프트 6요소(역할·맥락·과업·형식·예시·제약)로 짠다
 function promptOf(f) {
@@ -1983,7 +1980,7 @@ function renderFilters() {
   $('#filters').innerHTML = '<span class="lbl">업무 분야</span>' +
     chips.map(([k, v]) => '<button type="button" class="chipf" data-field="' + k + '" aria-pressed="' + (state.field === k) + '">' + v + '</button>').join('') +
     '<span class="gap"></span><span class="lbl">구분</span>' +
-    [['', '모두'], ['k', '★ 핵심만'], ['o', '원본'], ['a', '보완'], ['n', '신규']].map(([k, v]) => '<button type="button" class="chipf" data-src="' + k + '" aria-pressed="' + (state.src === k) + '">' + v + '</button>').join('') +
+    [['', '모두'], ['k', '★ 핵심만']].map(([k, v]) => '<button type="button" class="chipf" data-src="' + k + '" aria-pressed="' + (state.src === k) + '">' + v + '</button>').join('') +
     '<span class="gap"></span><span class="lbl">내 목록</span><button type="button" class="chipf" data-favfilter="1" aria-pressed="' + state.favOnly + '">⭐ 즐겨찾기</button>';
 }
 
@@ -2005,7 +2002,6 @@ function card(f) {
     '<button type="button" class="fw-head" data-open="' + f.id + '" aria-expanded="' + open + '">' +
     '<span class="more">' + (open ? '접기 ▲' : '펼치기 ▼') + '</span>' +
     '<span class="fw-title">' + (f.k ? '<span class="star" title="먼저 볼 핵심 틀">★</span>' : '') + '<b>' + hl(f.n) + '</b>' +
-    (f.o === 'n' ? '<span class="badge new">신규</span>' : f.o === 'a' ? '<span class="badge add">보완</span>' : '<span class="badge">원본</span>') +
     (state.q ? '<span class="badge pur">' + PMAP[f.p].n + '</span>' : '') + '</span>' +
     '<span class="fw-sub">' + hl(f.s) + '</span>' +
     (open ? '' : '<span class="flow">' + f.st.map(x => '<span>' + hl(x[0]) + '</span>').join('') + '</span>') +
@@ -2032,7 +2028,7 @@ function render() {
   renderFilters();
   const items = current();
   const nA = items.filter(f => f.o === 'a').length, nN = items.filter(f => f.o === 'n').length, nK = items.filter(f => f.k).length;
-  const cnt = '<b class="tot">총 ' + items.length + '개</b> <span class="all">(전체 ' + FW.length + '개 중)</span> · ★ 핵심 ' + nK + ' · 원본 ' + (items.length - nA - nN) + ' · 보완 ' + nA + ' · 신규 ' + nN;
+  const cnt = '<b class="tot">총 ' + items.length + '개</b> <span class="all">(전체 ' + FW.length + '개 중)</span> · ★ 핵심 ' + nK;
   if (state.q) {
     $('#catHead').innerHTML = '<b>「' + esc(state.q) + '」 찾은 결과</b><span class="cnt">' + cnt + '</span>';
   } else {
