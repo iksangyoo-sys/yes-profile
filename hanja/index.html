@@ -132,6 +132,83 @@ dialog.guide::backdrop { background: rgba(15, 20, 30, .45); }
   .rule { font-size: 16.5px; }
   .items { grid-template-columns: 1fr; }
 }
+
+/* ── 2차 개선 추가 스타일 ── */
+.top-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.rule-sub { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; word-break: keep-all; }
+.trend { margin-top: 14px; padding: 12px 14px; border-radius: 10px; border: 1px dashed #c9d8ec; background: #fbfcfe; font-size: 14.5px; color: var(--ink-2); word-break: keep-all; }
+.trend b { color: var(--accent); }
+
+/* 3문항 추천 */
+.q { margin: 0 0 12px; }
+.q > b { display: block; font-size: 15px; margin-bottom: 6px; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 13px; cursor: pointer; font-size: 14.5px; }
+.opt:hover { border-color: var(--accent); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+.verdict { margin-top: 6px; padding: 14px 16px; border-radius: 10px; background: var(--accent-soft); font-size: 15px; word-break: keep-all; }
+.verdict.stop { background: var(--warn-soft); }
+.verdict .lv { display: inline-block; font-weight: 700; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 9px; margin-right: 6px; font-size: 14px; }
+.verdict.stop .lv { background: var(--warn); }
+.verdict ul { margin: 8px 0 0; padding-left: 20px; }
+.verdict li { margin: 3px 0; }
+.verdict .go { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+.linkbtn { border: 1px solid var(--accent); background: #fff; color: var(--accent); border-radius: 999px; padding: 3px 12px; font-size: 13.5px; cursor: pointer; }
+.linkbtn:hover { background: var(--accent-soft); }
+
+/* 필터 줄 */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 0; }
+.chipf { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 12px; font-size: 13.5px; cursor: pointer; color: var(--ink-2); }
+.chipf[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+
+/* 카드 보강 */
+.item { position: relative; }
+.item.n { background: #fffaf7; border-color: #f0d9cc; }
+.fav { position: absolute; top: 6px; right: 6px; border: 0; background: transparent; cursor: pointer; font-size: 17px; color: #c5cad3; line-height: 1; padding: 2px 4px; }
+.fav[aria-pressed="true"] { color: #e0a100; }
+.star { color: #e0a100; font-size: 12px; margin-left: 2px; }
+.item .hz { font-family: var(--hanja); font-size: 13px; color: var(--ink-3); }
+.subhead { grid-column: 1 / -1; margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+.subhead.n { color: var(--warn); }
+.subhead span { font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+.ai-cat { margin-top: 8px; }
+.ai-cat .btn { font-size: 13.5px; padding: 4px 12px; }
+
+/* 문장 점검 */
+textarea#chk { width: 100%; min-height: 120px; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 15px; line-height: 1.6; resize: vertical; font-family: var(--font); }
+textarea#chk:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.chk-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+#chkOut:empty { display: none; }
+#chkOut { margin-top: 12px; display: grid; gap: 8px; }
+.ck { padding: 10px 12px; border-radius: 10px; background: #f8f9fb; font-size: 14.5px; word-break: keep-all; }
+.ck b { margin-right: 6px; }
+.ck.ok b { color: #1d7a46; }
+.ck.warn { background: var(--warn-soft); }
+.ck.warn b { color: var(--warn); }
+.ck.tip b { color: var(--accent); }
+.ck .toks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.ck .toks span { font-family: var(--hanja); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; font-size: 14px; }
+.ck ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* 인쇄용 한 장 요약 */
+#sheet { display: none; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; font-size: 10.5px; }
+  .page, dialog, .toast { display: none !important; }
+  #sheet { display: block; color: #000; }
+  #sheet h1 { font-size: 17px; margin: 0 0 2px; }
+  #sheet .p { margin: 0 0 8px; font-size: 11px; }
+  #sheet .cols { columns: 2; column-gap: 8mm; }
+  #sheet h2 { font-size: 12px; margin: 6px 0 3px; padding: 2px 6px; background: #eaf1fa; border-left: 3px solid #1f4f8a; break-after: avoid; }
+  #sheet .r { display: flex; gap: 6px; padding: 1px 0; border-bottom: 1px dotted #ccc; break-inside: avoid; }
+  #sheet .r .k { flex: 1; color: #333; }
+  #sheet .r .h { font-family: var(--hanja); font-weight: 700; }
+  #sheet .note { font-size: 10px; color: #a8431a; margin: 2px 0 4px; }
+}
+@media (max-width: 560px) {
+  .top-btns { justify-content: flex-start; }
+}
 </style>
 </head>
 <body>
@@ -139,48 +216,75 @@ dialog.guide::backdrop { background: rgba(15, 20, 30, .45); }
   <div class="top">
     <div>
       <h1>보고서 한자 사용법</h1>
-      <p class="lead">언제, 어떤 한자를, 어떻게 쓰는지 사례로 찾고 눌러서 복사합니다.</p>
+      <p class="lead">우리말과 한글이 기본입니다. 한자는 필요할 때만 꺼내 쓰는 도구입니다. 내 상황에 써도 되는지 확인하고, 사례를 찾아 눌러서 복사하고, 쓴 문장을 점검합니다.</p>
     </div>
-    <button type="button" class="guide-btn" id="openGuide" aria-haspopup="dialog">📘 사용안내</button>
+    <div class="top-btns">
+      <button type="button" class="guide-btn" id="printBtn">🖨 한 장 요약</button>
+      <button type="button" class="guide-btn" id="openGuide" aria-haspopup="dialog">📘 사용안내</button>
+    </div>
   </div>
 
   <section class="step">
     <h2><span class="num">!</span>먼저 기억할 원칙</h2>
-    <p class="rule"><em>한글이 원칙</em>입니다. 한자는 문장을 줄여야 하거나 임팩트를 주고 싶을 때처럼 <em>꼭 필요할 때만</em> 씁니다.</p>
+    <p class="rule"><em>우리말과 한글 표기가 기본</em>입니다. 한자는 문장을 짧게 하고, 리듬을 맞추고, 메시지를 또렷하게 할 때만 꺼내는 <em>도구</em>입니다.</p>
+    <p class="rule-sub">한자는 쓰지 말아야 할 대상도, 써야 할 미덕도 아닙니다. 멋내기는 더더욱 아닙니다.</p>
     <ul class="checks">
-      <li><b>1</b><span>한자를 쓰기 전에 <strong>꼭 필요한가</strong> 묻습니다. 아래 다섯 가지 쓰임 가운데 하나에 해당할 때만 씁니다.</span></li>
-      <li class="no"><b>2</b><span>한자를 <strong>남발하면</strong> 복잡해 보이고 가독성이 떨어집니다. 키워드 강조는 보고서 하나에 1~2회만 씁니다.</span></li>
-      <li class="no"><b>3</b><span>특히 <strong>독자가 한자를 싫어하면 쓰지 않습니다.</strong></span></li>
+      <li><b>1</b><span>쓰기 전에 <strong>꼭 필요한가</strong> 묻습니다. 아래 다섯 가지 쓰임(줄이기, 끝맺기, 강조, 헷갈림 막기, 사자성어) 가운데 하나에 해당할 때만 씁니다.</span></li>
+      <li><b>2</b><span><strong>독자가 기준</strong>입니다. 같은 문장도 독자의 취향과 조직 문화에 따라 한자가 득이 되기도, 독이 되기도 합니다.</span></li>
+      <li class="no"><b>3</b><span><strong>남발하지 않습니다.</strong> 한자가 많으면 복잡해 보이고 가독성이 떨어집니다. 강조용 한자는 보고서 하나에 1~2회만 씁니다.</span></li>
+      <li class="no"><b>4</b><span><strong>독자가 한자를 싫어하거나 잘 모르면 쓰지 않습니다.</strong> 이때는 기호(↑, ↓, vs)나 한글로 줄입니다.</span></li>
+      <li class="no"><b>5</b><span><strong>실패를 돌아보는 보고서, 반성 성격의 문서</strong>에는 사자성어와 강조 한자를 쓰지 않습니다. 진지한 반성 앞에서 멋을 부리는 꼴이 됩니다.</span></li>
     </ul>
+    <p class="trend"><b>요즘 흐름</b> 한자에 익숙하지 않은 젊은 직원, 외국인 동료, 고객사 실무자까지 보고서를 함께 읽는 일이 늘었습니다. 회사마다 한글 전용으로 바꾸는 곳도 많고, 숫자의 증감은 한자 대신 <strong>↑ ↓ ▲ ▼, YoY, %p</strong> 같은 기호로 줄이는 경우가 늘고 있습니다. 그래서 이 자료에 <strong>기호로 대신하기</strong>를 함께 넣었습니다.</p>
+  </section>
+
+  <section class="step" id="wizard">
+    <h2><span class="num">1</span>내 보고서에 한자를 써도 될까?</h2>
+    <p class="sub">세 가지만 고르면 한자를 얼마나, 어떻게 쓸지 알려 줍니다.</p>
+    <div id="qs"></div>
+    <div id="verdict"></div>
   </section>
 
   <section class="step">
-    <h2><span class="num">1</span>바꾸고 싶은 말 찾기</h2>
+    <h2><span class="num">2</span>바꾸고 싶은 말 찾기</h2>
     <div class="find-row">
-      <input type="search" id="findQ" placeholder="예: 높다, 제철소, 반드시, 상반기, 高" autocomplete="off" aria-label="찾을 말" />
+      <input type="search" id="findQ" placeholder="예: 필요하다, 대비, 반드시, 상반기, 증가, 高" autocomplete="off" aria-label="찾을 말" />
     </div>
     <div class="quick" id="quick"><span>자주 찾는 말</span></div>
     <div id="findResults" aria-live="polite"></div>
     <p class="find-note" id="findNote">한글이나 한자 어느 쪽으로 찾아도 됩니다. 파란 한자를 누르면 복사됩니다.</p>
   </section>
 
-  <section class="step">
-    <h2><span class="num">2</span>쓰임별로 보기</h2>
-    <p class="sub">한자는 이 다섯 가지 경우에만 씁니다. 쓰임을 고르면 사례가 나옵니다.</p>
+  <section class="step" id="byKind">
+    <h2><span class="num">3</span>쓰임별로 보기</h2>
+    <p class="sub">한자는 다섯 가지 경우에만 씁니다. 한자가 맞지 않는 독자라면 여섯째 「기호로 대신하기」를 쓰세요. ★은 가장 자주 쓰는 사례, ☆을 누르면 내 즐겨찾기에 담깁니다.</p>
     <div id="kinds" class="kinds"></div>
+    <div class="filters" id="filters"></div>
     <div id="catHead" class="cat-head"></div>
     <div id="items" class="items"></div>
   </section>
 
+  <section class="step" id="checker">
+    <h2><span class="num">4</span>내 문장 점검하기</h2>
+    <p class="sub">보고서 문장을 붙여 넣으면 한자가 너무 많은지, 강조를 몇 번 썼는지, 피해야 할 사자성어가 있는지, 줄일 수 있는 말이 있는지 바로 알려 줍니다. 입력한 글은 이 화면 안에서만 쓰이고 어디로도 보내지 않습니다.</p>
+    <textarea id="chk" placeholder="예) 전년 대비 매출이 12% 증가했고 고객 만족도가 높다. 신규 인력은 많고 고숙련자는 적어 교육과정 개발이 필요하다."></textarea>
+    <div class="chk-btns">
+      <button type="button" class="btn" id="chkBtn">점검하기</button>
+      <button type="button" class="btn ghost" id="chkAi">🤖 이 문장 AI에게 맡기기</button>
+      <button type="button" class="btn ghost" id="chkSample">예시 넣기</button>
+    </div>
+    <div id="chkOut" aria-live="polite"></div>
+  </section>
+
   <section class="step">
-    <h2><span class="num">3</span>한자 빠른 복사</h2>
-    <p class="sub">한자 변환이 번거로울 때 여기서 눌러 복사하세요. 이 자료에 나오는 한자만 모았습니다.</p>
+    <h2><span class="num">5</span>한자 빠른 복사</h2>
+    <p class="sub">한자 변환이 번거로울 때 여기서 눌러 복사하세요. 이 자료에 나오는 한자만 모았고, ★ 핵심 사례의 한자를 앞에 두었습니다.</p>
     <div id="palette" class="palette"></div>
   </section>
 
   <section class="step ai">
-    <h2><span class="num">4</span>AI에게 이 규칙 알려 주기</h2>
-    <p>생성형 AI는 보고서에서 한자를 언제 써야 하는지 잘 모릅니다. 아래 버튼으로 이 자료의 규칙과 사례 전체를 복사해 AI 대화창에 먼저 붙여 넣고, 고칠 보고서 문장을 이어 붙이세요.</p>
+    <h2><span class="num">6</span>AI에게 이 규칙 알려 주기</h2>
+    <p>생성형 AI는 보고서에서 한자를 언제 써야 하는지 잘 모르고, 사례에 없는 한자를 지어내기도 합니다. 아래 버튼으로 규칙과 사례 전체를 복사해 AI 대화창에 먼저 붙여 넣고, 고칠 문장을 이어 붙이세요. 쓰임 하나만 맡기려면 3번에서 쓰임을 고른 뒤 「이 쓰임으로 AI에게 맡기기」를 누르세요.</p>
     <button type="button" class="btn" id="copyPrompt">규칙 전체 복사</button>
     <details>
       <summary>복사되는 내용 미리 보기</summary>
@@ -191,6 +295,8 @@ dialog.guide::backdrop { background: rgba(15, 20, 30, .45); }
   <footer>함께 보기: <a href="https://iksangyoo-sys.github.io/koreport-skill/assets/sentence-patterns.html">보고서 문장 공식</a> · <a href="../framework/">기획 프레임워크 지도</a></footer>
 </div>
 
+<div id="sheet" aria-hidden="true"></div>
+
 <dialog class="guide" id="guide" aria-labelledby="guideTitle">
   <div class="guide-head">
     <h2 id="guideTitle">보고서 한자 사용법 사용안내</h2>
@@ -198,53 +304,262 @@ dialog.guide::backdrop { background: rgba(15, 20, 30, .45); }
   </div>
   <div class="guide-body">
 <h3>이 자료는 무엇인가</h3>
-<p>업무 보고서를 쓰다 보면 한자를 어느 경우에 어떻게 써야 할지 헷갈립니다. 이 자료는 보고서에서 한자를 쓰는 다섯 가지 경우와 실제 사례 136개를 모아, 찾아보고 바로 복사할 수 있게 만든 것입니다.</p>
+<p>업무 보고서를 쓰다 보면 한자를 언제, 어떻게 써야 할지 헷갈립니다. 이 자료는 보고서에서 한자를 쓰는 다섯 가지 경우와 실제 사례를 모으고, 한자 대신 쓸 수 있는 기호까지 더해 찾아보고 바로 복사할 수 있게 만든 것입니다. 일반 기업 직원 누구나 쓸 수 있게 특정 회사 전용 표현은 일반 표현으로 바꿨습니다.</p>
 <h3>사용법</h3>
 <ol>
-<li><strong>바꾸고 싶은 말 찾기:</strong> 보고서에 쓰려는 말을 입력합니다. 예: <code>높다</code>를 넣으면 <span class="hj">高</span>를 어디에, 어떤 모양으로 쓰는지 사례가 나옵니다. <code>높은</code>, <code>많이</code>처럼 활용한 말을 넣어도 찾습니다.</li>
-<li><strong>쓰임별로 보기:</strong> 다섯 가지 쓰임 가운데 하나를 누르면 그 쓰임의 규칙과 사례가 한꺼번에 나옵니다.</li>
-<li><strong>복사:</strong> 파란 글자를 누르면 복사됩니다. 보고서에 붙여 넣으세요.</li>
+<li><strong>내 보고서에 한자를 써도 될까:</strong> 문서 성격, 독자, 하고 싶은 일 세 가지를 고르면 한자를 얼마나 쓸지(적극·절제·쓰지 않음)와 맞는 쓰임을 알려 줍니다.</li>
+<li><strong>바꾸고 싶은 말 찾기:</strong> 쓰려는 말을 입력합니다. <code>필요하다</code>를 넣으면 <span class="hj">要</span>를 어디에, 어떤 모양으로 쓰는지 나옵니다. <code>높은</code>, <code>많이</code>처럼 활용한 말을 넣어도 찾습니다.</li>
+<li><strong>쓰임별로 보기:</strong> 쓰임을 고르면 규칙과 사례가 나옵니다. <strong>★ 핵심만</strong>을 누르면 가장 자주 쓰는 것만, <strong>☆ 즐겨찾기</strong>를 누르면 내가 담아 둔 것만 봅니다. 즐겨찾기는 이 브라우저에 저장됩니다.</li>
+<li><strong>내 문장 점검하기:</strong> 쓴 문장을 붙여 넣고 점검하면 한자 비율, 강조 횟수, 피해야 할 사자성어, 줄일 수 있는 말을 알려 줍니다.</li>
+<li><strong>한 장 요약:</strong> 위쪽 🖨 버튼을 누르면 전체 사례가 A4 한 장 분량의 요약표로 인쇄됩니다. 인쇄 창에서 PDF로 저장할 수도 있습니다.</li>
 </ol>
-<h3>다섯 가지 쓰임 한눈에 보기</h3>
-<div class="table-wrap"><table><thead><tr><th>쓰임</th><th>이럴 때 씁니다</th><th>예</th></tr></thead><tbody><tr><td>문장 줄이기</td><td>자주 나오는 긴 말을 줄여 문장 길이를 줄일 때</td><td>포항제철소 현황 → 포항所 현황</td></tr><tr><td>문장 끝맺기</td><td>명사나 동사로 마치는 다른 문장과 끝맺음 모양을 통일할 때</td><td>만족도가 높은 편이다 → 만족도 高</td></tr><tr><td>뜻 분명히 하기</td><td>한글로만 쓰면 뜻이 헷갈릴 때</td><td>미충족시 → 未 충족 時</td></tr><tr><td>키워드 강조</td><td>핵심 키워드에 힘을 줄 때 (보고서당 1~2회)</td><td>先조치 後보고</td></tr><tr><td>사자성어</td><td>풀어 쓴 표현을 넉 자로 압축할 때</td><td>나쁜 본보기 → 반면교사</td></tr></tbody></table></div>
+<h3>여섯 가지 쓰임 한눈에 보기</h3>
+<div class="table-wrap"><table><thead><tr><th>쓰임</th><th>이럴 때 씁니다</th><th>예</th></tr></thead><tbody>
+<tr><td>줄이기</td><td>한두 단어 때문에 줄이 넘어갈 때 문장 길이를 줄입니다</td><td>E사 대비 경쟁력 확보 추진 필요 → E社 比 경쟁력 확보 要</td></tr>
+<tr><td>끝맺기</td><td>다른 문장이 모두 명사로 끝나는데 한 문장만 ‘~다’로 끝날 때</td><td>교육만족도가 높다 → 교육만족도 高</td></tr>
+<tr><td>강조</td><td>핵심 키워드나 상반된 개념을 뚜렷하게 대비할 때 (보고서당 1~2회)</td><td>신규인력 多, 고숙련자 少</td></tr>
+<tr><td>헷갈림 막기</td><td>한글로만 쓰면 뜻이 둘로 읽힐 때, 한글 뒤 괄호에 한자를 붙입니다</td><td>입사 동기(同期) / 입사 동기(動機)</td></tr>
+<tr><td>사자성어</td><td>독자가 설명 없이 아는 말을, 긍정적인 상황에서만</td><td>몰라보게 나아짐 → 괄목상대</td></tr>
+<tr><td>기호로 대신하기</td><td>독자가 한자에 익숙하지 않거나 숫자 증감을 보여 줄 때</td><td>매출 12% 증가 → 매출 12%↑</td></tr>
+</tbody></table></div>
 <h3>쓸 때 주의</h3>
 <ul>
-<li>한글 사용이 원칙입니다. 한자는 문장을 줄여야 하거나 임팩트를 주고 싶을 때처럼 꼭 필요할 때만 씁니다.</li>
-<li>한자를 너무 남발하면 복잡해 보이고 가독성이 떨어집니다.</li>
-<li>독자가 한자를 싫어하면 쓰지 않습니다.</li>
-<li>키워드 강조용 한자는 보고서 하나에 1~2회만 씁니다.</li>
-<li>문장 끝을 한자로 맺는 것은 명사나 동사로 마치는 다른 문장과 끝맺음 모양을 맞추려는 것입니다.</li>
+<li>보고서는 문장 하나로 읽히지 않고 문장 묶음으로 읽힙니다. 끝맺음 모양을 한자로 맞출 때는 같은 묶음 안의 다른 문장도 함께 확인합니다.</li>
+<li>사자성어는 변화관리 맥락이거나, 고전에서 빌려 와 누구나 아는 표현일 때만 효과가 있습니다. 해석이 필요하면 쓰지 않습니다.</li>
+<li>문제를 꼬집는 사자성어(용두사미, 수수방관 등)는 남을 평가하는 말로 읽혀 결례가 되기 쉽습니다. 이 자료에서는 「피하는 편이 나은 사자성어」로 따로 모아 한글 표현을 함께 보여 줍니다.</li>
+<li>재무·회계 표에서 <strong>△</strong>는 마이너스(감소)를 뜻하는 경우가 많습니다. 증가 표시는 ▲ 또는 ↑로 쓰고, 문서 안에서 한 가지로 통일합니다.</li>
+<li>MSG는 적당량만 뿌려야 합니다. 너무 많이 치면 느끼합니다.</li>
 </ul>
 <h3>한자를 직접 입력하려면</h3>
 <ul>
-<li><strong>Windows:</strong> 한글로 <code>고</code>를 입력한 뒤 키보드의 <strong>한자</strong> 키(노트북은 오른쪽 Ctrl인 경우가 많음)를 누르고 <span class="hj">高</span>를 고릅니다.</li>
+<li><strong>Windows:</strong> 한글로 <code>고</code>를 입력한 뒤 <strong>한자</strong> 키(노트북은 오른쪽 Ctrl인 경우가 많음)를 누르고 <span class="hj">高</span>를 고릅니다.</li>
 <li><strong>Mac:</strong> 한글로 입력한 뒤 <strong>Option + Enter</strong>를 누르고 고릅니다.</li>
 <li>번거로우면 이 화면의 <strong>한자 빠른 복사</strong>에서 눌러 복사하는 편이 빠릅니다.</li>
 </ul>
 <h3>AI와 함께 쓰기</h3>
-<p>맨 아래 <strong>규칙 전체 복사</strong>를 누르면 이 자료의 원칙과 사례가 AI용 지시문으로 복사됩니다. ChatGPT, Claude 등 대화창에 붙여 넣고, 그 아래에 고칠 보고서 문장을 붙이면 됩니다. AI가 고친 결과도 마지막에는 사람이 원칙에 맞는지 확인합니다.</p>
+<p><strong>규칙 전체 복사</strong>, <strong>이 쓰임으로 AI에게 맡기기</strong>, <strong>이 문장 AI에게 맡기기</strong> 버튼은 이 자료의 원칙과 사례를 담은 지시문을 복사합니다. ChatGPT, Claude, Gemini, Copilot 같은 대화창에 붙여 넣으면 됩니다. 회사 기밀과 개인정보는 넣지 말고, AI가 고친 결과는 마지막에 사람이 원칙과 숫자를 확인합니다.</p>
   </div>
 </dialog>
 <div id="toast" class="toast" role="status"></div>
 
 <script>
-const DATA = {"head":{"rule":"■ 한글 사용을 원칙으로 하되, 문장을 줄여야 하거나, 임팩트를 주고 싶을 때 등 꼭 필요한 경우에만 한자 사용","warn":"주의) 한자를 너무 남발하면 복잡해 보이고, 가독성이 떨어진다. 특히, 독자가 한자를 싫어하면 사용금지!","h":["한자를 사용하여 문장 길이를 줄이기","한자로 문장 종결하기(명사나 동사로 마치는 다른 문장과 종결 패턴을 통일하는 목적)","한자로 의미를 명확하게 만들기","한자로 키워드 강조하기(하나의 보고서에 1~2회만 사용)","사자성어"]},"items":[{"cat":"short","ko":"포항제철소","hj":"포항所","ex":["포항제철소 현황","포항所 현황"],"rd":"포항소"},{"cat":"end","ko":"높다","hj":"高","ex":["만족도가 높은 편이다","만족도 高"],"rd":"고"},{"cat":"clear","ko":"원직원","hj":"院 직원","note":"경영연구원 직원이라는 뜻","rd":"원 직원"},{"cat":"key","ko":"신시스템 구시스템","hj":"新시스템 舊시스템","rd":"신시스템 구시스템"},{"cat":"short","ko":"광양제철소","hj":"광양所","ex":["광양제철소 여건","광양所 여건"],"rd":"광양소"},{"cat":"end","ko":"낮다","hj":"低","ex":["낮은 불량률","불량률低"],"rd":"저"},{"cat":"clear","ko":"미충족시","hj":"未 충족 時","rd":"미 충족 시"},{"cat":"key","ko":"고품질 저비용","hj":"高품질 低비용","rd":"고품질 저비용"},{"cat":"short","ko":"포항제철소","hj":"浦)","ex":["포항제철소 100명","浦)100명"],"rd":"포)"},{"cat":"end","ko":"많다","hj":"多","ex":["아이디어가 많이 도출되었다","아이디어 도출 多"],"rd":"다"},{"cat":"clear","ko":"전후 공정","hj":"前·後 공정","rd":"전·후 공정"},{"cat":"key","ko":"선조치 후보고","hj":"先조치 後보고","rd":"선조치 후보고"},{"cat":"short","ko":"광양제철소","hj":"光)","ex":["광양제철소 100명","光)100명"],"rd":"광)"},{"cat":"end","ko":"적다","hj":"少","ex":["품질불량이 적게 발생했다","품질불량 少"],"rd":"소"},{"cat":"clear","ko":"회사별","hj":"회사 別","rd":"회사 별"},{"cat":"key","ko":"양보다 질","hj":"量보다 質","rd":"양보다 질"},{"cat":"short","ko":"포항/광양제철소","hj":"兩所","ex":["포항/광양제철소","兩所"],"rd":"양소"},{"cat":"end","ko":"크다","hj":"大","ex":["잠재시장이 크다","잠재시장 大"],"rd":"대"},{"cat":"clear","ko":"형식지화","hj":"형식지 化","rd":"형식지 화"},{"cat":"key","ko":"신규인력은 많고 고숙련자는 적다","hj":"신규인력 多 고숙련자 少","rd":"신규인력 다 고숙련자 소"},{"cat":"short","ko":"산업체·학교·연구소","hj":"産·學·硏","ex":["산업체·학교·연구소","産·學·硏"],"rd":"산·학·연"},{"cat":"end","ko":"없다","hj":"無","ex":["제안 4등급 이상이 없다","제안 4등급 이상 無"],"rd":"무"},{"cat":"clear","ko":"제로화","hj":"Zero 化","rd":"Zero 화"},{"cat":"key","ko":"창의는 무한 자원은 유한","hj":"創意는 무한 資源은 유한","rd":"창의는 무한 자원은 유한"},{"cat":"short","ko":"전체","hj":"全","ex":["전체 사업회사","全 사업회사"],"rd":"전"},{"cat":"end","ko":"어렵다","hj":"難","ex":["공급초과 전환 불가피, 역외 수출도 어렵다","역외 수출 難"],"rd":"난"},{"cat":"clear","ko":"고객사용","hj":"고객사 用","rd":"고객사 용"},{"cat":"key","ko":"집중","hj":"集中","rd":"집중"},{"cat":"short","ko":"예시","hj":"例","ex":["사례)","例)"],"rd":"예"},{"cat":"end","ko":"강하다","hj":"强","ex":["시장 지배력이 강하다","시장지배력 强"],"rd":"강"},{"cat":"clear","ko":"소재업","hj":"소재 業","note":"‘Up’인지 ‘業’인지 헷갈리는 말","rd":"소재 업"},{"cat":"key","ko":"중심","hj":"中心","rd":"중심"},{"cat":"short","ko":"가운데","hj":"中","ex":["고객사 가운데","고객사 中"],"rd":"중"},{"cat":"end","ko":"약하다","hj":"弱","ex":["환율변동에 제대로 대응하지 못한다","환율변동 대응력 弱"],"rd":"약"},{"cat":"clear","ko":"파트내","hj":"파트 內","rd":"파트 내"},{"cat":"key","ko":"동일","hj":"同一","rd":"동일"},{"cat":"short","ko":"필수, 반드시","hj":"必","ex":["요건을 반드시 충족해야 한다","요건충족 必"],"rd":"필"},{"cat":"end","ko":"완료","hj":"完","ex":["과제수행을 마쳤다","과제수행 完"],"rd":"완"},{"cat":"clear","ko":"과제외","hj":"과제 外","rd":"과제 외"},{"cat":"key","ko":"혁신","hj":"革新","rd":"혁신"},{"cat":"short","ko":"현재","hj":"現","ex":["현재 직무를 수행하는 부서는","現 직무수행 부서"],"rd":"현"},{"cat":"end","ko":"가능","hj":"可","ex":["역량을 확보할 수 있다","역량 확보 可"],"rd":"가"},{"cat":"clear","ko":"부서간","hj":"부서 間","rd":"부서 간"},{"cat":"key","ko":"창의","hj":"創意","rd":"창의"},{"cat":"short","ko":"신규","hj":"新","ex":["신규 프로세스","新 공정"],"rd":"신"},{"cat":"end","ko":"있다","hj":"有","ex":["교육과정 개발을 요구하고 있다","교육과정 개발 니즈 有"],"rd":"유"},{"cat":"clear","ko":"타부서","hj":"他 부서","rd":"타 부서"},{"cat":"key","ko":"공감","hj":"共感","rd":"공감"},{"cat":"short","ko":"기존","hj":"舊","ex":["기존 프로세스","舊 공정"],"rd":"구"},{"cat":"end","ko":"존재, 상존","hj":"存","ex":["잠재 리스크가 상존한다","잠재 리스크 存"],"rd":"존"},{"cat":"clear","ko":"포스코형","hj":"포스코 型","rd":"포스코 형"},{"cat":"key","ko":"상시","hj":"常時","rd":"상시"},{"cat":"short","ko":"이미","hj":"旣","ex":["이미 완료한 부서","旣 완료부서"],"rd":"기"},{"cat":"end","ko":"필요","hj":"要","ex":["새로운 사업개발이 필요하다","新 사업개발 要"],"rd":"요"},{"cat":"clear","ko":"수료하지 못했다","hj":"未 수료","rd":"미 수료"},{"cat":"key","ko":"상이","hj":"相異","rd":"상이"},{"cat":"short","ko":"다시","hj":"再","ex":["다시 가공","再 가공"],"rd":"재"},{"cat":"clear","ko":"고부가가치","hj":"高 부가가치","rd":"고 부가가치"},{"cat":"short","ko":"회사","hj":"社","ex":["소재 사업회사","소재 社"],"rd":"사"},{"cat":"clear","ko":"대 사업회사","hj":"對 사업회사","rd":"대 사업회사"},{"cat":"short","ko":"대비","hj":"比","ex":["포스코 대비 협력사","포스코 比 협력사"],"rd":"비"},{"cat":"clear","ko":"중국 성별","hj":"중국 城별","rd":"중국 성별"},{"cat":"short","ko":"방안","hj":"案","ex":["개선방안 마련","개선案 마련"],"rd":"안"},{"cat":"clear","ko":"전문가군","hj":"전문가群","rd":"전문가군"},{"cat":"short","ko":"상반기","hj":"上","ex":["2024년 상반기","'24.上"],"rd":"상"},{"cat":"clear","ko":"토론장","hj":"토론 場","rd":"토론 장"},{"cat":"short","ko":"하반기","hj":"下","ex":["2024년 하반기","'24.下"],"rd":"하"},{"cat":"clear","ko":"기도출","hj":"旣 도출","rd":"기 도출"},{"cat":"short","ko":"안에","hj":"內","ex":["부서안에","부서 內"],"rd":"내"},{"cat":"clear","ko":"시스템화","hj":"시스템 化","rd":"시스템 화"},{"cat":"short","ko":"속에서, 아래에서","hj":"下","ex":["글로벌 사업환경 속에서","글로벌 사업환경 下"],"rd":"하"},{"cat":"clear","ko":"조선사향","hj":"조선사 向","rd":"조선사 향"},{"cat":"short","ko":"진행하면서","hj":"中","ex":["프로젝트를 진행하면서","프로젝트 진행 中"],"rd":"중"},{"cat":"clear","ko":"개선후","hj":"개선 後","rd":"개선 후"},{"cat":"short","ko":"아직 하지 않았다","hj":"未","ex":["아직 수행하지 않았다","未 수행"],"rd":"미"},{"cat":"clear","ko":"발생건","hj":"발생 件","rd":"발생 건"},{"cat":"short","ko":"까지","hj":"限","ex":["5.11까지","5.11. 限"],"rd":"한"},{"cat":"short","ko":"먼저","hj":"先","ex":["먼저 학습","先 학습"],"rd":"선"},{"cat":"short","ko":"나중, 다음","hj":"後","ex":["추진한 다음","추진 後"],"rd":"후"},{"cat":"short","ko":"이름","hj":"名","ex":["과정 이름","과정名"],"rd":"명"},{"cat":"short","ko":"높다","hj":"高","ex":["높은 성과","高성과"],"rd":"고"},{"cat":"short","ko":"낮다","hj":"低","ex":["가치가 낮은 업무","低 가치업무"],"rd":"저"},{"cat":"short","ko":"길다, 오래","hj":"長","ex":["시간이 오래 걸린다","長 시간 소요"],"rd":"장"},{"cat":"short","ko":"짧다","hj":"短","ex":["짧은 기간","短기간"],"rd":"단"},{"cat":"idiom","ko":"여러 분야","idioms":["각계각층"]},{"cat":"idiom","ko":"한목소리로","idioms":["만장일치"]},{"cat":"idiom","ko":"나쁜 본보기","idioms":["반면교사"]},{"cat":"idiom","ko":"벼랑 끝","idioms":["풍전등화","백척간두"]},{"cat":"idiom","ko":"빼도 박도 못하다","idioms":["사면초가","진퇴양난"]},{"cat":"idiom","ko":"군데군데, 여기저기","idioms":["사방팔방","방방곡곡"]},{"cat":"idiom","ko":"눈 깜짝할 사이","idioms":["전광석화"]},{"cat":"idiom","ko":"딱 맞음, 최적","idioms":["안성맞춤","적재적소"]},{"cat":"idiom","ko":"죽기 살기로","idioms":["진검승부"]},{"cat":"idiom","ko":"여러 가지, 이런저런","idioms":["형형색색","각양각색"]},{"cat":"idiom","ko":"한마음, 한뜻","idioms":["혼연일체"]},{"cat":"idiom","ko":"급격히 발전하다","idioms":["괄목상대"]},{"cat":"idiom","ko":"엇비슷하다","idioms":["대동소이"]},{"cat":"idiom","ko":"뻔하다, 분명하다","idioms":["명약관화"]},{"cat":"idiom","ko":"이름과 어울리다","idioms":["명실상부"]},{"cat":"idiom","ko":"재미가 없다, 지루하다","idioms":["무미건조"]},{"cat":"idiom","ko":"뿌리를 뽑다","idioms":["발본색원"]},{"cat":"idiom","ko":"매우 많다, 수많다","idioms":["비일비재"]},{"cat":"idiom","ko":"불필요하다","idioms":["불요불급"]},{"cat":"idiom","ko":"서로 돕다","idioms":["상부상조"]},{"cat":"idiom","ko":"서로 기대다","idioms":["상호의존"]},{"cat":"idiom","ko":"모범을 보이다","idioms":["솔선수범"]},{"cat":"idiom","ko":"때에 맞다, 적절하다","idioms":["시의적절"]},{"cat":"idiom","ko":"곰곰이, 깊게, 신중하게 생각하다","idioms":["심사숙고"]},{"cat":"idiom","ko":"알 듯 말 듯하다","idioms":["애매모호","오리무중"]},{"cat":"idiom","ko":"입장을 바꾸다","idioms":["역지사지"]},{"cat":"idiom","ko":"완벽하다","idioms":["완전무결"]},{"cat":"idiom","ko":"허울뿐이다, 이름뿐이다","idioms":["유명무실"]},{"cat":"idiom","ko":"엇비슷하다","idioms":["유유상종"]},{"cat":"idiom","ko":"하나뿐이다","idioms":["유일무이"]},{"cat":"idiom","ko":"서로 통하다","idioms":["일맥상통"]},{"cat":"idiom","ko":"분명하다","idioms":["일목요연"]},{"cat":"idiom","ko":"흐트러짐이 없다","idioms":["일사불란"]},{"cat":"idiom","ko":"가려내다, 고르다","idioms":["취사선택"]},{"cat":"idiom","ko":"겉과 속이 다르다","idioms":["표리부동"]},{"cat":"idiom","ko":"마음을 터놓다","idioms":["허심탄회"]},{"cat":"idiom","ko":"돈독하다","idioms":["화기애애"]},{"cat":"idiom","ko":"늘, 언제나, 항상","idioms":["불철주야"]},{"cat":"idiom","ko":"빨리빨리","idioms":["속전속결","즉시즉시"]},{"cat":"idiom","ko":"처음부터 끝까지, 내내, 한결같이","idioms":["수미일관","시종일관","초지일관"]},{"cat":"idiom","ko":"본체만체","idioms":["수수방관"]},{"cat":"idiom","ko":"흐지부지","idioms":["용두사미"]},{"cat":"idiom","ko":"한목소리로, 한결같이","idioms":["이구동성"]},{"cat":"idiom","ko":"그때그때, 땜질, 얼렁뚱땅","idioms":["임기응변","임시변통"]},{"cat":"idiom","ko":"자유로이","idioms":["자유자재"]},{"cat":"idiom","ko":"대충대충, 설렁설렁, 어설피","idioms":["주마간산"]},{"cat":"idiom","ko":"뒤범벅, 뒤죽박죽, 엉망진창","idioms":["중구난방"]},{"cat":"idiom","ko":"하는 둥 마는 둥","idioms":["지지부진"]},{"cat":"idiom","ko":"비슷비슷, 어슷비슷","idioms":["천편일률"]},{"cat":"idiom","ko":"철저히","idioms":["철두철미"]},{"cat":"idiom","ko":"술술, 줄줄","idioms":["청산유수"]},{"cat":"idiom","ko":"말없이","idioms":["묵묵부답"]}]};
+/* ───────── 데이터 ─────────
+   I(쓰임, 한글, 한자 표기, 바꾸기 전, 바꾼 뒤, 주석, ★핵심)
+   D(풀어 쓴 말, 사자성어, 한자, 'p' 써도 됨 | 'n' 피하는 편이 나음, ★핵심)            */
+const ITEMS = [];
+const I = (cat, ko, hj, a, b, note, k) => ITEMS.push({ cat, ko, hj, ex: a ? [a, b] : null, note: note || '', k: !!k });
+const D = (ko, w, hz, tone, k, note) => ITEMS.push({ cat: 'idiom', ko, hj: w, hz, tone, k: !!k, note: note || '' });
+
+/* 1. 줄이기 */
+I('short', '대비', '比', 'E사 대비 양극재 가격 경쟁력', 'E社 比 양극재 가격 경쟁력', '', 1);
+I('short', '필요', '要', '가격·품질 경쟁력 확보 추진 필요', '가격·품질 경쟁력 확보 要', '한두 글자 때문에 줄이 넘어갈 때 쓰기 좋습니다.', 1);
+I('short', '회사', '社', '소재 사업회사', '소재 社', '', 1);
+I('short', '전체', '全', '전체 사업회사', '全 사업회사', '', 1);
+I('short', '가운데', '中', '고객사 가운데', '고객사 中');
+I('short', '진행하면서', '中', '프로젝트를 진행하면서', '프로젝트 진행 中', '', 1);
+I('short', '필수, 반드시', '必', '요건을 반드시 충족해야 한다', '요건 충족 必');
+I('short', '현재', '現', '현재 직무를 수행하는 부서', '現 직무수행 부서');
+I('short', '신규', '新', '신규 프로세스', '新 프로세스', '', 1);
+I('short', '기존', '舊', '기존 프로세스', '舊 프로세스', '', 1);
+I('short', '이미', '旣', '이미 완료한 부서', '旣 완료 부서');
+I('short', '다시', '再', '다시 가공', '再 가공');
+I('short', '방안', '案', '개선방안 마련', '개선案 마련');
+I('short', '상반기', '上', '2026년 상반기', "'26.上", '', 1);
+I('short', '하반기', '下', '2026년 하반기', "'26.下", '', 1);
+I('short', '안에', '內', '부서 안에서', '부서 內');
+I('short', '속에서, 아래에서', '下', '글로벌 사업환경 속에서', '글로벌 사업환경 下');
+I('short', '아직 하지 않았다', '未', '아직 수행하지 않았다', '未 수행', '', 1);
+I('short', '까지', '限', '5.11까지 제출', '5.11. 限 제출', '기호로 줄이려면 ‘~5.11’도 됩니다.', 1);
+I('short', '먼저', '先', '먼저 학습', '先 학습');
+I('short', '나중, 다음', '後', '추진한 다음', '추진 後');
+I('short', '이름', '名', '과정 이름', '과정名');
+I('short', '높다', '高', '높은 성과', '高성과');
+I('short', '낮다', '低', '가치가 낮은 업무', '低 가치업무');
+I('short', '길다, 오래', '長', '시간이 오래 걸린다', '長시간 소요');
+I('short', '짧다', '短', '짧은 기간', '短기간');
+I('short', '예시', '例', '사례)', '例)');
+I('short', '각각의', '各', '각 부서별 목표', '各 부서 목표');
+I('short', '두 곳 모두', '兩', '두 사업장 모두', '兩 사업장', '사업장, 공장, 법인이 두 곳일 때 씁니다.');
+I('short', '○○사업소·○○연구소', '○○所', '울산사업소 현황', '울산所 현황', '‘소’로 끝나는 사업장 이름을 줄일 때 씁니다.');
+I('short', '산업체·학교·연구소', '産·學·硏', '산업체·학교·연구소 협력', '産·學·硏 협력');
+I('short', '나라 이름', '韓·美·中·日', '미국 관세 정책 변화', '美 관세 정책 변화', '한국 韓, 미국 美, 중국 中, 일본 日. 유럽은 보통 EU로 씁니다.', 1);
+I('short', '~에 대한, ~를 상대로', '對', '중국을 상대로 한 수출', '對中 수출');
+I('short', '전년 대비', '前年 比', '전년 대비 매출', '前年 比 매출', '기호로 쓰면 YoY입니다.');
+
+/* 2. 끝맺기 */
+I('end', '높다', '高', '신규설립 사업회사는 직무 교육만족도가 높다', '신규설립 사업회사 직무 교육만족도 高', '다른 문장이 모두 명사로 끝날 때 끝맺음 모양을 맞춥니다.', 1);
+I('end', '낮다', '低', '불량률이 낮다', '불량률 低', '', 1);
+I('end', '많다', '多', '아이디어가 많이 도출되었다', '아이디어 도출 多', '', 1);
+I('end', '적다', '少', '품질불량이 적게 발생했다', '품질불량 少', '', 1);
+I('end', '크다', '大', '잠재시장이 크다', '잠재시장 大');
+I('end', '없다', '無', '제안 4등급 이상이 없다', '제안 4등급 이상 無', '', 1);
+I('end', '있다', '有', '교육과정 개발을 요구하고 있다', '교육과정 개발 니즈 有', '', 1);
+I('end', '어렵다', '難', '역외 수출도 어렵다', '역외 수출 難');
+I('end', '강하다', '强', '시장 지배력이 강하다', '시장 지배력 强');
+I('end', '약하다', '弱', '환율변동에 제대로 대응하지 못한다', '환율변동 대응력 弱');
+I('end', '마쳤다, 완료', '完', '과제수행을 마쳤다', '과제수행 完');
+I('end', '할 수 있다, 가능', '可', '역량을 확보할 수 있다', '역량 확보 可');
+I('end', '할 수 없다, 불가', '不可', '기한 내 납품할 수 없다', '기한 내 납품 不可');
+I('end', '필요하다', '要', '새로운 사업 개발이 필요하다', '新 사업 개발 要', '', 1);
+I('end', '존재, 상존', '存', '잠재 리스크가 상존한다', '잠재 리스크 存');
+I('end', '늘었다, 증가했다', '增', '수주 물량이 늘었다', '수주 물량 增', '숫자와 함께라면 기호 ↑가 더 읽기 쉽습니다.');
+I('end', '줄었다, 감소했다', '減', '재고가 줄었다', '재고 減', '숫자와 함께라면 기호 ↓가 더 읽기 쉽습니다.');
+I('end', '정해지지 않았다', '未定', '시행 일정은 아직 정해지지 않았다', '시행 일정 未定', '기호로는 TBD입니다.');
+I('end', '진행하고 있다', '中', '공급사와 협의하고 있다', '공급사 협의 中', '', 1);
+
+/* 3. 강조 */
+I('key', '많고 적음 대비', '多 / 少', '신규인력은 많은 반면 고숙련자는 적다', '신규인력 多, 고숙련자 少', '상반된 개념을 뚜렷하게 드러낼 때 가장 효과가 큽니다.', 1);
+I('key', '신·구 대비', '新 / 舊', '신시스템과 구시스템', '新시스템 vs 舊시스템', '', 1);
+I('key', '높고 낮음 대비', '高 / 低', '고품질 저비용', '高품질 低비용', '', 1);
+I('key', '선후 대비', '先 / 後', '선조치 후보고', '先조치 後보고', '', 1);
+I('key', '양과 질', '量 / 質', '양보다 질', '量보다 質');
+I('key', '무한과 유한', '創意 / 資源', '창의는 무한 자원은 유한', '創意는 무한, 資源은 유한');
+I('key', '첫째, 가장 먼저', '第一', '안전이 가장 우선', '안전 第一');
+I('key', '현장', '現場', '현장 중심으로 일한다', '現場 중심');
+I('key', '선택과 집중', '集中', '선택과 집중', '선택과 集中');
+I('key', '혁신', '革新', '업무방식 혁신', '업무방식 革新', '단어 하나를 통째로 한자로 쓰는 강조는 낡아 보일 수 있습니다. 대비 구조(多/少, 先/後)를 먼저 쓰세요.');
+I('key', '공감', '共感', '고객 공감', '고객 共感');
+I('key', '상시', '常時', '상시 점검 체계', '常時 점검 체계');
+
+/* 4. 헷갈림 막기: 한글 뒤 괄호 병기 또는 한자 표기 */
+I('clear', '입사 동기', '동기(同期) / 동기(動機)', '입사 동기 모임', '입사 동기(同期) 모임', '같이 들어온 사람인지, 들어온 이유인지 헷갈립니다.', 1);
+I('clear', '소재업', '소재 業', '소재업 확대', '소재 業 확대', '‘Up’인지 ‘業’인지 헷갈립니다.', 1);
+I('clear', '고객사용', '고객사 用', '고객사용 샘플', '고객사 用 샘플', '고객사를 위한 용도인지, 고객이 사용한다는 건지 헷갈립니다.', 1);
+I('clear', '사고', '사고(事故) / 사고(思考)', '사고 전환 필요', '사고(思考) 전환 필요', '안전사고인지, 생각하는 방식인지 헷갈립니다.', 1);
+I('clear', '부정', '부정(不正) / 부정(否定)', '부정 사례 점검', '부정(不正) 사례 점검', '올바르지 않은 일인지, 아니라고 하는 것인지 헷갈립니다.');
+I('clear', '전기', '전기(前期) / 전기(電氣)', '전기 실적', '전기(前期) 실적', '지난 회계기간인지, 전력인지 헷갈립니다.');
+I('clear', '원직원', '院 직원 / 原 직원', '원직원 대상 교육', '院 직원 대상 교육', '연구원·교육원 소속 직원인지, 원래 직원인지 헷갈립니다.');
+I('clear', '중국 성별', '중국 省별', '중국 성별 판매량', '중국 省별 판매량', '성별(性別, 남녀)로 읽힐 수 있습니다.');
+I('clear', '미충족시', '未 충족 時', '미충족시 재교육', '未 충족 時 재교육', '', 1);
+I('clear', '전후 공정', '前·後 공정', '전후 공정 연계', '前·後 공정 연계');
+I('clear', '대 사업회사', '對 사업회사', '대 사업회사 지원', '對 사업회사 지원', '큰(大) 사업회사로 읽힐 수 있습니다.');
+I('clear', '수료하지 못했다', '未 수료', '미수료자', '未 수료자');
+I('clear', '고부가가치', '高 부가가치', '고부가가치 제품', '高 부가가치 제품');
+I('clear', '기도출', '旣 도출', '기도출 과제', '旣 도출 과제');
+I('clear', '자사형', '자사 型', '자사형 모델', '자사 型 모델', '‘~형’이 型(틀)인지 形(모양)인지 분명히 합니다.');
+I('clear', '회사별', '회사 別', '회사별 실적', '회사 別 실적');
+I('clear', '부서간', '부서 間', '부서간 협업', '부서 間 협업');
+I('clear', '파트내', '파트 內', '파트내 공유', '파트 內 공유');
+I('clear', '과제외', '과제 外', '과제외 업무', '과제 外 업무');
+I('clear', '타부서', '他 부서', '타부서 지원', '他 부서 지원');
+I('clear', '형식지화', '형식지 化', '노하우 형식지화', '노하우 형식지 化');
+I('clear', '제로화', 'Zero 化', '불량 제로화', '불량 Zero 化');
+I('clear', '시스템화', '시스템 化', '업무 시스템화', '업무 시스템 化');
+I('clear', '조선사향', '조선사 向', '조선사향 판매', '조선사 向 판매');
+I('clear', '개선후', '개선 後', '개선후 효과', '개선 後 효과');
+I('clear', '발생건', '발생 件', '불량 발생건', '불량 발생 件');
+I('clear', '전문가군', '전문가 群', '사내 전문가군', '사내 전문가 群');
+I('clear', '토론장', '토론 場', '열린 토론장', '열린 토론 場');
+
+/* 5. 사자성어: 써도 되는 것 (독자가 아는 말, 긍정적 상황) */
+D('여러 분야의 사람들', '각계각층', '各界各層', 'p');
+D('모두 같은 의견', '만장일치', '滿場一致', 'p', 1);
+D('여러 사람이 같은 말을 하다', '이구동성', '異口同聲', 'p', 1);
+D('여기저기 모든 곳', '방방곡곡', '坊坊曲曲', 'p');
+D('사방 여러 곳', '사방팔방', '四方八方', 'p');
+D('매우 빠르게', '전광석화', '電光石火', 'p');
+D('빠르게 끝내다', '속전속결', '速戰速決', 'p', 1);
+D('알맞은 사람을 알맞은 자리에', '적재적소', '適材適所', 'p', 1);
+D('여러 가지 모양', '각양각색', '各樣各色', 'p');
+D('차이가 매우 크다', '천차만별', '千差萬別', 'p');
+D('한마음 한뜻', '혼연일체', '渾然一體', 'p');
+D('몰라보게 나아지다', '괄목상대', '刮目相對', 'p', 1);
+D('나날이 발전하다', '일취월장', '日就月將', 'p', 1);
+D('완전히 새롭게 바뀌다', '환골탈태', '換骨奪胎', 'p', 1, '변화관리·혁신 보고서에 잘 맞습니다.');
+D('옛것을 익혀 새것을 알다', '온고지신', '溫故知新', 'p');
+D('미리 준비하면 걱정이 없다', '유비무환', '有備無患', 'p', 1);
+D('한 번에 두 가지 이득', '일석이조', '一石二鳥', 'p', 1);
+D('여럿이 조금씩 힘을 모으다', '십시일반', '十匙一飯', 'p');
+D('고생 끝에 이룬 성과', '형설지공', '螢雪之功', 'p');
+D('큰 차이가 없다', '대동소이', '大同小異', 'p');
+D('불 보듯 분명하다', '명약관화', '明若觀火', 'p');
+D('이름과 실제가 들어맞다', '명실상부', '名實相符', 'p', 1);
+D('뿌리째 없애다', '발본색원', '拔本塞源', 'p');
+D('급하지도 필요하지도 않다', '불요불급', '不要不急', 'p');
+D('서로 돕다', '상부상조', '相扶相助', 'p');
+D('앞장서 모범을 보이다', '솔선수범', '率先垂範', 'p', 1);
+D('때에 알맞다', '시의적절', '時宜適切', 'p');
+D('깊이 생각하다', '심사숙고', '深思熟考', 'p');
+D('입장을 바꿔 생각하다', '역지사지', '易地思之', 'p', 1);
+D('흠 없이 완벽하다', '완전무결', '完全無缺', 'p');
+D('둘도 없다', '유일무이', '唯一無二', 'p');
+D('서로 통하다', '일맥상통', '一脈相通', 'p');
+D('한눈에 분명하다', '일목요연', '一目瞭然', 'p', 1);
+D('질서 있게 한 몸처럼 움직이다', '일사불란', '一絲不亂', 'p');
+D('골라서 쓰다', '취사선택', '取捨選擇', 'p');
+D('마음을 터놓다', '허심탄회', '虛心坦懷', 'p', 1);
+D('분위기가 화목하다', '화기애애', '和氣靄靄', 'p');
+D('밤낮없이 애쓰다', '불철주야', '不撤晝夜', 'p');
+D('처음과 끝이 같다', '시종일관', '始終一貫', 'p');
+D('처음 뜻을 끝까지 지키다', '초지일관', '初志一貫', 'p');
+D('마음대로 다루다', '자유자재', '自由自在', 'p');
+D('빈틈없이 철저하다', '철두철미', '徹頭徹尾', 'p');
+D('말을 막힘없이 잘하다', '청산유수', '靑山流水', 'p');
+D('정면으로 맞붙다', '진검승부', '眞劍勝負', 'p');
+
+/* 5-2. 사자성어: 피하는 편이 나은 것 (문제를 꼬집거나 남을 평가하는 말) */
+D('나쁜 본보기에서 배우다', '반면교사', '反面敎師', 'n', 0, '반성 보고서에 쓰면 남 탓으로 읽힙니다.');
+D('몹시 위태롭다', '풍전등화', '風前燈火', 'n');
+D('더 갈 데 없이 위험하다', '백척간두', '百尺竿頭', 'n');
+D('사방이 막혀 도움이 없다', '사면초가', '四面楚歌', 'n');
+D('나아가지도 물러서지도 못하다', '진퇴양난', '進退兩難', 'n');
+D('한두 번이 아니다', '비일비재', '非一非再', 'n');
+D('재미없고 딱딱하다', '무미건조', '無味乾燥', 'n');
+D('이름뿐이고 실속이 없다', '유명무실', '有名無實', 'n');
+D('겉과 속이 다르다', '표리부동', '表裏不同', 'n');
+D('보고만 있다', '수수방관', '袖手傍觀', 'n');
+D('시작은 거창하나 끝이 흐지부지', '용두사미', '龍頭蛇尾', 'n');
+D('그때그때 땜질하다', '임시변통', '臨時變通', 'n');
+D('대충 훑어보다', '주마간산', '走馬看山', 'n');
+D('의견이 제각각 쏟아지다', '중구난방', '衆口難防', 'n');
+D('일이 잘 나아가지 않다', '지지부진', '遲遲不進', 'n');
+D('모두 엇비슷해 개성이 없다', '천편일률', '千篇一律', 'n');
+D('알쏭달쏭하다', '애매모호', '曖昧模糊', 'n');
+D('어찌 된 일인지 알 수 없다', '오리무중', '五里霧中', 'n');
+D('묻는데 대답이 없다', '묵묵부답', '默默不答', 'n');
+D('끼리끼리 어울리다', '유유상종', '類類相從', 'n');
+
+/* 6. 기호로 대신하기 */
+I('sym', '증가, 늘었다', '↑', '매출이 12% 증가했다', '매출 12%↑', '', 1);
+I('sym', '감소, 줄었다', '↓', '불량률이 0.3%p 감소했다', '불량률 0.3%p↓', '', 1);
+I('sym', '증감 표시(표 안)', '▲ / ▼', '전월 대비 증가 3건', '전월比 ▲3건', '재무·회계 표에서 △는 마이너스를 뜻하는 경우가 많으니 문서 안에서 한 가지로 통일합니다.', 1);
+I('sym', '퍼센트포인트', '%p', '불량률 2%에서 1.5%로', '불량률 0.5%p↓', '비율끼리의 차이는 %가 아니라 %p로 씁니다.', 1);
+I('sym', '전년 같은 기간 대비', 'YoY', '전년 동기 대비 15% 증가', 'YoY +15%', '처음 나올 때 한 번은 ‘전년 동기 대비(YoY)’로 풀어 씁니다.', 1);
+I('sym', '전 분기 대비', 'QoQ', '전 분기 대비 3% 감소', 'QoQ −3%', '처음 한 번은 풀어 씁니다.');
+I('sym', 'A와 B 비교', 'vs', 'A안과 B안을 비교하면', 'A안 vs B안', '', 1);
+I('sym', '그 결과, 따라서', '→', '원가가 올라 그 결과 이익이 줄었다', '원가↑ → 이익↓', '인과가 한눈에 보이지만 한 문장에 두 번 넘게 쓰지 않습니다.', 1);
+I('sym', '범위, ~부터 ~까지', '~', '3월부터 5월까지', '3~5월');
+I('sym', '약, 대략', '≒', '약 30억 원', '≒30억 원', '‘약’이 더 친숙한 독자도 많습니다. 표 안에서만 쓰기를 권합니다.');
+I('sym', '아직 정해지지 않음', 'TBD', '일정 미정', '일정 TBD', '영문 약어에 익숙한 조직에서만 씁니다.');
+I('sym', '곱하기, 배', '×', '생산성이 두 배가 되었다', '생산성 ×2', '');
+
+const DATA_HEAD = ['한두 단어로 줄이 넘어갈 때 한자로 문장 길이를 줄인다', '문장 종결 패턴을 명사로 맞추고 싶을 때 한글 술어를 한자로 바꾼다', '핵심 단어를 강조하거나 상반된 개념을 뚜렷하게 드러낼 때 쓴다 (보고서 하나에 1~2회)', '한글로 쓰면 뜻이 혼동될 말은 한글 뒤 괄호에 한자를 붙이거나 한자로 쓴다', '추가 설명이 없어도 독자가 아는 사자성어를, 긍정적인 상황에서만 쓴다', '독자가 한자에 익숙하지 않거나 숫자 증감을 보여 줄 때 기호로 대신한다'];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const HANJA = /[㐀-鿿豈-﫿]/;
+const HANJA = /[\u3400-\u9FFF\uF900-\uFAFF]/;
+const HANJA_G = /[\u3400-\u9FFF\uF900-\uFAFF]+/g;
 const CATS = [
-  { id: 'short', name: '문장 줄이기', icon: '所', hint: '긴 말을 한 글자로', why: '자주 나오는 긴 말을 한자 한 글자로 줄여 문장 길이를 줄입니다.' },
-  { id: 'end', name: '문장 끝맺기', icon: '高', hint: '~하다를 한자로 맺기', why: '명사나 동사로 마치는 다른 문장과 끝맺음 모양을 통일하려고 씁니다.' },
-  { id: 'clear', name: '뜻 분명히 하기', icon: '未', hint: '헷갈리는 말 구분', why: '한글로만 쓰면 뜻이 헷갈리는 말을 한자로 구분해 줍니다.' },
-  { id: 'key', name: '키워드 강조', icon: '新', hint: '보고서당 1~2회', why: '보고서의 핵심 키워드에 힘을 줄 때 씁니다.', caution: '보고서 하나에 1~2회만 씁니다. 많이 쓰면 강조가 되지 않습니다.' },
-  { id: 'idiom', name: '사자성어', icon: '四', hint: '풀어 쓴 말을 넉 자로', why: '여러 말로 풀어 쓴 표현을 사자성어 하나로 압축합니다.' },
+  { id: 'short', name: '줄이기', icon: '比', hint: '긴 말을 한 글자로', why: '한두 단어 때문에 줄이 넘어가면 시각적 리듬이 무너집니다. 이때 한자 한 글자로 문장 길이를 줄입니다.' },
+  { id: 'end', name: '끝맺기', icon: '高', hint: '~다를 한자로 맺기', why: '다른 문장은 모두 명사로 끝나는데 한 문장만 ‘~하다’로 끝나면 리듬이 깨집니다. 보고서는 문장 묶음으로 읽히므로 끝맺음 모양을 맞춥니다.' },
+  { id: 'key', name: '강조', icon: '多', hint: '보고서당 1~2회', why: '성과, 쟁점, 키워드를 대비시킬 때 한자는 시각적으로 힘이 있습니다.', caution: '보고서 하나에 1~2회만 씁니다. 많이 쓰면 강조가 되지 않습니다.' },
+  { id: 'clear', name: '헷갈림 막기', icon: '業', hint: '뜻이 둘로 읽힐 때', why: '한글로 쓰면 뜻이 알쏭달쏭한 말은 한글 뒤 괄호에 한자를 붙이거나 한자로 써서 구분합니다.' },
+  { id: 'idiom', name: '사자성어', icon: '四', hint: '긍정적 상황에서만', why: '추가 설명이 없어도 독자가 아는 말만 골라, 긍정적인 상황에서만 씁니다. 변화관리 맥락이나 누구나 아는 고전 표현일 때 효과가 있습니다.', caution: '실패를 돌아보는 보고서, 반성 성격의 문서에는 쓰지 않습니다.' },
+  { id: 'sym', name: '기호로 대신하기', icon: '↑', hint: '요즘 방식', why: '독자가 한자에 익숙하지 않거나 숫자의 증감을 보여 줄 때는 한자보다 기호가 빠르게 읽힙니다.', caution: '영문 약어(YoY, QoQ, TBD)는 처음 나올 때 한 번 풀어 씁니다.' },
 ];
-const READ = {"一":"일","上":"상","下":"하","中":"중","他":"타","件":"건","低":"저","先":"선","光":"광","內":"내","全":"전","共":"공","再":"재","別":"별","前":"전","創":"창","化":"화","可":"가","同":"동","名":"명","向":"향","型":"형","城":"성","場":"장","外":"외","多":"다","大":"대","存":"존","學":"학","完":"완","對":"대","少":"소","常":"상","弱":"약","强":"강","後":"후","心":"심","必":"필","意":"의","感":"감","所":"소","新":"신","旣":"기","時":"시","有":"유","未":"미","案":"안","業":"업","比":"비","浦":"포","源":"원","無":"무","現":"현","産":"산","用":"용","異":"이","相":"상","短":"단","硏":"연","社":"사","群":"군","舊":"구","要":"요","資":"자","質":"질","長":"장","間":"간","限":"한","院":"원","集":"집","難":"난","革":"혁","高":"고","兩":"양","量":"양","例":"예"};
-const state = { cat: 'short' };
+const READ = {"一":"일","上":"상","下":"하","中":"중","他":"타","件":"건","低":"저","先":"선","內":"내","全":"전","共":"공","再":"재","別":"별","前":"전","創":"창","化":"화","可":"가","名":"명","向":"향","型":"형","省":"성","場":"장","外":"외","多":"다","大":"대","存":"존","學":"학","完":"완","對":"대","少":"소","常":"상","弱":"약","强":"강","後":"후","必":"필","意":"의","感":"감","所":"소","新":"신","旣":"기","時":"시","有":"유","未":"미","案":"안","業":"업","比":"비","源":"원","無":"무","現":"현","産":"산","用":"용","社":"사","群":"군","舊":"구","要":"요","資":"자","質":"질","長":"장","間":"간","限":"한","院":"원","原":"원","集":"집","難":"난","革":"혁","高":"고","兩":"양","量":"양","例":"예","短":"단","硏":"연","各":"각","韓":"한","美":"미","日":"일","年":"년","不":"불","定":"정","增":"증","減":"감","第":"제","同":"동","期":"기","動":"동","機":"기","事":"사","故":"고","思":"사","考":"고","正":"정","否":"부","電":"전","氣":"기"};
+
+/* 즐겨찾기 */
+const FKEY = 'hanja-fav-v1';
+let FAV = new Set();
+try { FAV = new Set(JSON.parse(localStorage.getItem(FKEY) || '[]')); } catch (e) {}
+function saveFav() { try { localStorage.setItem(FKEY, JSON.stringify([...FAV])); } catch (e) {} }
+ITEMS.forEach((it, i) => { it.id = it.cat + ':' + it.ko + ':' + it.hj; });
+
+const state = { cat: 'short', filter: 'all', ans: {} };
 
 /* 복사 */
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1400); }
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1500); }
 async function copy(text, label) {
   try { await navigator.clipboard.writeText(text); }
   catch (e) {
@@ -253,9 +568,24 @@ async function copy(text, label) {
   }
   toast(`복사했습니다: ${label ?? text}`);
 }
+function readOf(s) { return [...s].map(ch => READ[ch] || ch).join(''); }
+
 document.addEventListener('click', e => {
+  const f = e.target.closest('[data-fav]');
+  if (f) {
+    const id = f.dataset.fav;
+    if (FAV.has(id)) FAV.delete(id); else FAV.add(id);
+    saveFav();
+    document.querySelectorAll('[data-fav]').forEach(b => { if (b.dataset.fav === id) { b.setAttribute('aria-pressed', FAV.has(id)); b.textContent = FAV.has(id) ? '★' : '☆'; } });
+    renderFilters();
+    if (state.filter === 'fav') renderCat();
+    toast(FAV.has(id) ? '즐겨찾기에 담았습니다' : '즐겨찾기에서 뺐습니다');
+    return;
+  }
   const b = e.target.closest('[data-copy]');
   if (b) copy(b.dataset.copy);
+  const g = e.target.closest('[data-goto]');
+  if (g) { state.cat = g.dataset.goto; state.filter = 'all'; renderKinds(); renderFilters(); renderCat(); $('byKind').scrollIntoView({ behavior: 'smooth' }); }
 });
 
 /* 사례 카드 */
@@ -265,40 +595,89 @@ function hl(s, q) {
   const qe = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return s.replace(new RegExp(qe, 'g'), m => `<mark>${m}</mark>`);
 }
+function catName(id) { return CATS.find(c => c.id === id).name; }
 function card(it, q, withTag) {
-  const cat = CATS.find(c => c.id === it.cat);
-  const tag = withTag ? `<span class="tag">${esc(cat.name)}</span>` : '';
+  const tag = withTag ? `<span class="tag">${esc(catName(it.cat))}${it.tone === 'n' ? ' · 피하는 편' : ''}</span>` : '';
+  const fav = `<button type="button" class="fav" data-fav="${esc(it.id)}" aria-pressed="${FAV.has(it.id)}" title="즐겨찾기" aria-label="즐겨찾기">${FAV.has(it.id) ? '★' : '☆'}</button>`;
+  const star = it.k ? '<span class="star" title="핵심">★핵심</span>' : '';
   if (it.cat === 'idiom') {
-    return `<div class="item">${tag}<div class="ko">${hl(it.ko, q)}</div><div class="idioms">` +
-      it.idioms.map(w => `<button type="button" class="hjbtn" data-copy="${esc(w)}" title="눌러서 복사">${hl(w, q)}</button>`).join('') + `</div></div>`;
+    return `<div class="item${it.tone === 'n' ? ' n' : ''}">${fav}${tag}
+      <div class="row"><button type="button" class="hjbtn" style="font-family:var(--font);font-size:18px" data-copy="${esc(it.hj)}" title="눌러서 복사">${hl(it.hj, q)}</button><span class="hz">${esc(it.hz)}</span>${star}</div>
+      <div class="ko">${it.tone === 'n' ? '한글로: ' : '뜻: '}${hl(it.ko, q)}</div>
+      ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+    </div>`;
   }
-  const showRd = it.rd.replace(/\s/g, '') !== it.ko.replace(/\s/g, '') && it.rd !== it.hj;
-  return `<div class="item">${tag}
+  const rd = readOf(it.hj);
+  const showRd = it.cat !== 'sym' && HANJA.test(it.hj) && rd.replace(/\s/g, '') !== it.ko.replace(/\s/g, '');
+  return `<div class="item">${fav}${tag}
     <div class="row"><span class="ko">${hl(it.ko, q)}</span><span class="arrow">→</span>
-      <button type="button" class="hjbtn" data-copy="${esc(it.hj)}" title="눌러서 복사">${hl(it.hj, q)}</button></div>
-    ${showRd ? `<div class="rd">읽기: ${esc(it.rd)}</div>` : ''}
-    ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+      <button type="button" class="hjbtn" data-copy="${esc(it.hj.split(' / ')[0])}" title="눌러서 복사">${hl(it.hj, q)}</button>${star}</div>
+    ${showRd ? `<div class="rd">읽기: ${esc(rd)}</div>` : ''}
     ${it.ex ? `<div class="ex"><s>${hl(it.ex[0], q)}</s> → <strong>${hl(it.ex[1], q)}</strong></div>` : ''}
+    ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
   </div>`;
 }
 
-/* ① 찾기 */
-function textOf(it) {
-  return [it.ko, it.hj, it.rd, it.note, ...(it.ex || []), ...(it.idioms || [])].filter(Boolean).join(' ');
+/* 1. 3문항 추천 */
+const QS = [
+  { id: 'doc', q: '① 어떤 문서인가요?', o: [['in', '내부 실무 보고'], ['exec', '경영진 보고'], ['out', '고객·대외 문서'], ['sorry', '사고·실패·반성 보고']] },
+  { id: 'reader', q: '② 읽는 사람은?', o: [['like', '한자에 익숙함'], ['mix', '잘 모르는 사람도 있음 (젊은 직원·외국인 등)'], ['hate', '한자를 싫어함']] },
+  { id: 'goal', q: '③ 무엇을 하고 싶나요?', o: [['short', '줄 넘침 줄이기'], ['end', '끝맺음 맞추기'], ['key', '핵심 강조하기'], ['clear', '헷갈리는 말 구분하기'], ['num', '숫자 증감 보여 주기']] },
+];
+function renderQs() {
+  $('qs').innerHTML = QS.map(x => `<div class="q"><b>${x.q}</b><div class="opts">` +
+    x.o.map(([v, t]) => `<button type="button" class="opt" data-q="${x.id}" data-v="${v}" aria-pressed="${state.ans[x.id] === v}">${esc(t)}</button>`).join('') + '</div></div>').join('');
+  $('qs').querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => { state.ans[b.dataset.q] = b.dataset.v; renderQs(); renderVerdict(); }));
 }
+function renderVerdict() {
+  const a = state.ans;
+  if (!a.doc || !a.reader || !a.goal) {
+    const left = QS.filter(x => !a[x.id]).length;
+    $('verdict').innerHTML = `<div class="verdict" style="background:#f8f9fb;color:var(--ink-3)">${left}개 더 고르면 추천이 나옵니다.</div>`;
+    return;
+  }
+  let lv, cls = '', tips = [], go = [];
+  if (a.reader === 'hate') {
+    lv = '한자 쓰지 않음'; cls = 'stop';
+    tips.push('독자가 한자를 싫어하면 쓰지 않는 것이 원칙입니다.');
+    tips.push('줄이기와 증감 표시는 기호(↑ ↓ vs →)로, 헷갈리는 말은 다른 한글 표현으로 바꿉니다.');
+    go = ['sym'];
+  } else if (a.doc === 'sorry') {
+    lv = '최소한만'; cls = 'stop';
+    tips.push('사고·실패·반성 문서에는 사자성어와 강조 한자를 쓰지 않습니다. 진지한 반성 앞에서 멋을 부리는 꼴이 됩니다.');
+    tips.push('뜻이 헷갈리는 말을 괄호로 구분하는 정도만 씁니다.');
+    go = ['clear', 'sym'];
+  } else if (a.doc === 'out' || a.reader === 'mix') {
+    lv = '절제';
+    tips.push(a.doc === 'out' ? '고객·대외 문서는 상대 조직의 문화를 모르므로 한자를 최소로 씁니다.' : '한자를 잘 모르는 독자가 섞여 있으면, 누구나 아는 한자(多·少·高·低·比·要 정도)만 씁니다.');
+    tips.push('숫자 증감은 한자 대신 기호(↑ ↓ %p)로 보여 줍니다.');
+    tips.push('사자성어는 쓰지 않거나, 누구나 아는 것 하나 정도만 씁니다.');
+    go = [a.goal === 'num' ? 'sym' : a.goal, 'sym'];
+  } else {
+    lv = a.doc === 'exec' ? '필요한 곳에 적극' : '필요한 곳에';
+    tips.push(a.doc === 'exec' ? '경영진 보고는 한 장에 담아야 하므로 줄이기·끝맺기 한자가 특히 쓸모 있습니다.' : '실무 보고에서는 반복되는 말(比·要·中·限)을 줄이는 데 쓰면 좋습니다.');
+    tips.push('그래도 강조 한자는 보고서 하나에 1~2회만 씁니다.');
+    go = [a.goal === 'num' ? 'sym' : a.goal];
+  }
+  const goalTip = { short: '줄 넘침이 한두 글자 차이라면 比, 要, 中처럼 한 글자로 바꿉니다.', end: '같은 묶음의 다른 문장이 명사로 끝나는지 먼저 확인하고, 술어만 高·多·無·要 등으로 바꿉니다.', key: '대비 구조(多/少, 先/後, 高/低)가 단어 하나를 통째로 한자로 쓰는 것보다 힘이 있습니다.', clear: '한글 뒤 괄호에 한자를 붙입니다. 예: 입사 동기(同期)', num: '증감은 ↑ ↓, 비율 차이는 %p, 전년 대비는 YoY로 씁니다.' }[a.goal];
+  if (!(cls === 'stop' && (a.goal === 'key'))) tips.push(goalTip);
+  go = [...new Set(go)];
+  $('verdict').innerHTML = `<div class="verdict ${cls}"><span class="lv">${esc(lv)}</span>
+    <ul>${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <div class="go">${go.map(id => `<button type="button" class="linkbtn" data-goto="${id}">「${esc(catName(id))}」 사례 보기</button>`).join('')}</div></div>`;
+}
+
+/* 2. 찾기 */
+function textOf(it) { return [it.ko, it.hj, it.hz, it.note, it.cat !== 'sym' ? readOf(it.hj) : '', ...(it.ex || [])].filter(Boolean).join(' '); }
 function search(q) {
   const qq = q.replace(/\s+/g, '');
-  return DATA.items.filter(it => {
-    const t = textOf(it);
-    return t.includes(q) || t.replace(/\s+/g, '').includes(qq);
-  });
+  return ITEMS.filter(it => { const t = textOf(it); return t.includes(q) || t.replace(/\s+/g, '').includes(qq); });
 }
 function renderFind() {
   const raw = $('findQ').value.normalize('NFC').trim();
   const note = $('findNote');
   if (!raw) { $('findResults').innerHTML = ''; note.textContent = '한글이나 한자 어느 쪽으로 찾아도 됩니다. 파란 한자를 누르면 복사됩니다.'; return; }
   let q = raw, list = search(q);
-  /* 높은 → 높, 많이 → 많처럼 어미를 떼고 한 번 더 찾는다 */
   const END = /(합니다|입니다|하였다|했다|하다|하게|하고|하는|하지|이다|으로|한|할|다|은|는|이|히|게|고|을|를|로)$/;
   if (!list.length && END.test(q) && q.replace(END, '')) { q = q.replace(END, ''); list = search(q); }
   if (!list.length && raw.length >= 3) { q = raw.slice(0, -1); list = search(q); }
@@ -308,12 +687,12 @@ function renderFind() {
     return;
   }
   const order = CATS.map(c => c.id);
-  list.sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat));
+  list.sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat) || (b.k - a.k));
   $('findResults').innerHTML = list.map(it => card(it, q, true)).join('');
   note.innerHTML = (q !== raw ? `‘${esc(raw)}’ 대신 ‘${esc(q)}’로 찾았습니다. ` : '') + `사례 ${list.length}개. 파란 글자를 누르면 복사됩니다.`;
 }
 function renderQuick() {
-  ['높다', '많다', '없다', '제철소', '반드시', '상반기', '아직', '필요', '엇비슷하다'].forEach(w => {
+  ['필요', '대비', '높다', '없다', '증가', '상반기', '아직', '반드시', '동기', '대동소이'].forEach(w => {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = w;
     b.addEventListener('click', () => { $('findQ').value = w; renderFind(); });
     $('quick').appendChild(b);
@@ -321,54 +700,165 @@ function renderQuick() {
   $('findQ').addEventListener('input', renderFind);
 }
 
-/* ② 쓰임별 */
+/* 3. 쓰임별 */
 function renderKinds() {
   $('kinds').innerHTML = CATS.map(c => {
-    const n = DATA.items.filter(it => it.cat === c.id).length;
+    const n = ITEMS.filter(it => it.cat === c.id).length;
     return `<button type="button" class="kind" data-cat="${c.id}" aria-pressed="${c.id === state.cat}"><b><i>${c.icon}</i>${esc(c.name)}</b><span>${esc(c.hint)} · ${n}개</span></button>`;
   }).join('');
-  $('kinds').querySelectorAll('.kind').forEach(b => b.addEventListener('click', () => { state.cat = b.dataset.cat; renderKinds(); renderCat(); }));
+  $('kinds').querySelectorAll('.kind').forEach(b => b.addEventListener('click', () => { state.cat = b.dataset.cat; history.replaceState(null, '', '#' + state.cat); renderKinds(); renderFilters(); renderCat(); }));
+}
+function renderFilters() {
+  const inCat = ITEMS.filter(it => it.cat === state.cat);
+  const nk = inCat.filter(it => it.k).length, nf = ITEMS.filter(it => FAV.has(it.id)).length;
+  const F = [['all', `전체 ${inCat.length}`], ['core', `★ 핵심만 ${nk}`], ['fav', `☆ 내 즐겨찾기 ${nf} (모든 쓰임)`]];
+  $('filters').innerHTML = F.map(([v, t]) => `<button type="button" class="chipf" data-f="${v}" aria-pressed="${state.filter === v}">${esc(t)}</button>`).join('');
+  $('filters').querySelectorAll('.chipf').forEach(b => b.addEventListener('click', () => { state.filter = b.dataset.f; renderFilters(); renderCat(); }));
 }
 function renderCat() {
   const c = CATS.find(x => x.id === state.cat);
-  $('catHead').innerHTML = `<b>${esc(c.name)}</b><span class="why">${esc(c.why)}</span>` + (c.caution ? `<span class="caution">⚠ ${esc(c.caution)}</span>` : '');
-  $('items').innerHTML = DATA.items.filter(it => it.cat === c.id).map(it => card(it)).join('');
+  let list;
+  if (state.filter === 'fav') list = ITEMS.filter(it => FAV.has(it.id));
+  else { list = ITEMS.filter(it => it.cat === c.id); if (state.filter === 'core') list = list.filter(it => it.k); }
+  if (state.filter === 'fav') {
+    $('catHead').innerHTML = `<b>☆ 내 즐겨찾기</b><span class="why">카드 오른쪽 위 ☆을 눌러 담은 사례입니다. 이 브라우저에만 저장됩니다.</span>`;
+  } else {
+    $('catHead').innerHTML = `<b>${esc(c.name)}</b><span class="why">${esc(c.why)}</span>` + (c.caution ? `<span class="caution">⚠ ${esc(c.caution)}</span>` : '') +
+      `<div class="ai-cat"><button type="button" class="btn ghost" id="catAi">🤖 이 쓰임으로 AI에게 맡기기</button></div>`;
+    $('catAi').addEventListener('click', () => copy(buildPrompt([c.id]), `「${c.name}」 AI 지시문`));
+  }
+  if (!list.length) { $('items').innerHTML = `<p class="find-note" style="grid-column:1/-1">${state.filter === 'fav' ? '아직 담은 사례가 없습니다. 카드의 ☆을 눌러 보세요.' : '해당 사례가 없습니다.'}</p>`; return; }
+  if (state.filter !== 'fav' && c.id === 'idiom') {
+    const p = list.filter(it => it.tone === 'p'), n = list.filter(it => it.tone === 'n');
+    $('items').innerHTML =
+      (p.length ? `<div class="subhead">써도 되는 사자성어<span>독자가 아는 말, 긍정적 상황 · ${p.length}개</span></div>` + p.map(it => card(it)).join('') : '') +
+      (n.length ? `<div class="subhead n">피하는 편이 나은 사자성어<span>문제를 꼬집거나 남을 평가하는 말로 읽힘. 한글로 풀어 쓰세요 · ${n.length}개</span></div>` + n.map(it => card(it)).join('') : '');
+    return;
+  }
+  $('items').innerHTML = list.map(it => card(it, '', state.filter === 'fav')).join('');
 }
 
-/* ③ 한자 빠른 복사 */
+/* 4. 문장 점검 */
+const KEYHJ = ITEMS.filter(it => it.cat === 'key').flatMap(it => it.hj.split(' / ').map(s => s.trim()));
+const SAMPLE = '전년 대비 매출이 12% 증가했고 고객 만족도가 높다.\n신규 인력은 많고 고숙련자는 적어 교육과정 개발이 필요하다.\n그동안 추진한 과제는 용두사미로 끝난 경우가 비일비재했다.\n先조치 後보고, 現場 중심, 安全 第一, 革新을 원칙으로 한다.';
+function checkText() {
+  const t = $('chk').value.normalize('NFC').trim();
+  const out = $('chkOut');
+  if (!t) { out.innerHTML = '<div class="ck"><b>안내</b>점검할 문장을 먼저 붙여 넣으세요.</div>'; return; }
+  const R = [];
+  const chars = t.replace(/\s/g, '');
+  const toks = t.match(HANJA_G) || [];
+  const nH = toks.join('').length, ratio = chars.length ? nH / chars.length * 100 : 0;
+  const lines = t.split(/\n+/).filter(s => s.trim()).length;
+  if (!toks.length) R.push(['ok', '한자 없음', '한자를 쓰지 않았습니다. 아래 「줄일 수 있는 말」이 있으면 필요한 곳에만 써 보세요.']);
+  else if (ratio > 8 || toks.length > Math.max(6, lines * 2)) R.push(['warn', '한자 과다', `한자 ${toks.length}곳, 글자 비율 ${ratio.toFixed(1)}%입니다. 많으면 복잡해 보이고 가독성이 떨어집니다. 꼭 필요한 곳만 남기세요.`]);
+  else R.push(['ok', '한자 양 적절', `한자 ${toks.length}곳, 글자 비율 ${ratio.toFixed(1)}%입니다.`]);
+  if (toks.length) {
+    const cnt = {}; toks.forEach(x => cnt[x] = (cnt[x] || 0) + 1);
+    R.push(['', '쓴 한자', '', Object.entries(cnt).map(([k, v]) => k + (v > 1 ? ' ×' + v : ''))]);
+  }
+  const keyUsed = KEYHJ.filter(k => k.length >= 2 && t.includes(k));
+  const pairUsed = ['多', '少', '先', '後', '新', '舊', '高', '低'].filter(ch => toks.some(x => x === ch || x.startsWith(ch)));
+  const kc = keyUsed.length + Math.floor(pairUsed.length / 2);
+  if (kc > 2) R.push(['warn', '강조 과다', `강조 한자로 보이는 표현이 ${kc}곳입니다(${[...keyUsed, ...(pairUsed.length ? [pairUsed.join('·')] : [])].join(', ')}). 강조는 보고서 하나에 1~2회만 써야 힘이 있습니다.`]);
+  const known = new Set(); ITEMS.forEach(it => [...(it.hj || '') + (it.ex ? it.ex[1] : '')].forEach(ch => HANJA.test(ch) && known.add(ch)));
+  const unk = [...new Set(toks.join(''))].filter(ch => !known.has(ch));
+  if (unk.length) R.push(['warn', '사례에 없는 한자', `${unk.join(' ')} — 이 자료의 사례에 없는 한자입니다. 독자가 바로 읽을 수 있는지 확인하고, 아니면 한글로 쓰세요.`]);
+  const idioms = ITEMS.filter(it => it.cat === 'idiom' && (t.includes(it.hj) || t.includes(it.hz)));
+  const bad = idioms.filter(it => it.tone === 'n'), good = idioms.filter(it => it.tone === 'p');
+  if (bad.length) R.push(['warn', '피할 사자성어', '', bad.map(it => `${it.hj} → 한글로: ${it.ko}`), 'list']);
+  if (good.length > 1) R.push(['warn', '사자성어 여러 개', `${good.map(it => it.hj).join(', ')} — 한 보고서에 여러 번 쓰면 멋내기로 보입니다. 하나만 남기세요.`]);
+  if (/반성|재발\s*방지|사고\s*경위|실패\s*원인|사과/.test(t) && (idioms.length || kc)) R.push(['warn', '문서 성격', '반성·사고 성격의 문서로 보입니다. 사자성어와 강조 한자는 빼는 편이 좋습니다.']);
+  if (/△/.test(t) && /▲|↑/.test(t)) R.push(['warn', '증감 기호 섞임', '△와 ▲(↑)가 함께 있습니다. 회계 표에서 △는 마이너스로 읽히니 한 가지로 통일하세요.']);
+  const sug = [];
+  const sentences = t.split(/(?<=[.!?。])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+  sentences.forEach(s => {
+    const body = s.replace(/[.!?。\s]+$/, '');
+    ITEMS.filter(it => it.cat === 'end').forEach(it => {
+      it.ko.split(/,\s*/).forEach(w => {
+        const stem = w.replace(/(하다|다)$/, '').replace(/\s/g, '');
+        if (stem.length && new RegExp(stem + '[가-힣]{0,4}(다|음)$').test(body.replace(/\s/g, '')) && w.endsWith('다')) sug.push(`문장 끝 ‘…${body.slice(-8)}’ → 끝맺기 <b class="hj">${esc(it.hj)}</b> (다른 문장이 명사로 끝날 때)`);
+      });
+    });
+  });
+  [['대비', '比'], ['필요', '要'], ['반드시', '必'], ['상반기', '上'], ['하반기', '下'], ['아직', '未'], ['까지', '限'], ['진행 중', '中'], ['증가', '↑'], ['감소', '↓'], ['전년 동기 대비', 'YoY'], ['전년 대비', '前年 比 / YoY']].forEach(([w, h]) => {
+    if (t.includes(w)) sug.push(`‘${esc(w)}’ → <b class="hj">${esc(h)}</b> (줄이 넘어갈 때만)`);
+  });
+  [['동기', '동기(同期) / 동기(動機)'], ['사고', '사고(事故) / 사고(思考)'], ['부정', '부정(不正) / 부정(否定)'], ['고객사용', '고객사 用'], ['소재업', '소재 業']].forEach(([w, h]) => {
+    if (t.includes(w) && !t.includes(w + '(')) sug.push(`‘${esc(w)}’ → 뜻이 둘로 읽히면 <b class="hj">${esc(h)}</b>`);
+  });
+  const uniq = [...new Set(sug)].slice(0, 10);
+  if (uniq.length) R.push(['tip', '줄일 수 있는 말', '', uniq, 'html']);
+  out.innerHTML = R.map(([cls, title, msg, arr, mode]) => {
+    let extra = '';
+    if (arr && mode === 'html') extra = `<ul>${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+    else if (arr && mode === 'list') extra = `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    else if (arr) extra = `<div class="toks">${arr.map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
+    return `<div class="ck ${cls}"><b>${esc(title)}</b>${esc(msg)}${extra}</div>`;
+  }).join('');
+}
+
+/* 5. 빠른 복사 */
 function renderPalette() {
   const seen = new Set(), chars = [];
-  DATA.items.forEach(it => [...(it.hj || '')].forEach(ch => { if (HANJA.test(ch) && !seen.has(ch)) { seen.add(ch); chars.push(ch); } }));
+  const add = s => [...(s || '')].forEach(ch => { if (HANJA.test(ch) && !seen.has(ch)) { seen.add(ch); chars.push(ch); } });
+  ITEMS.filter(it => it.k && it.cat !== 'idiom').forEach(it => add(it.hj));
+  ITEMS.filter(it => it.cat !== 'idiom').forEach(it => add(it.hj));
   $('palette').innerHTML = chars.map(ch =>
     `<button type="button" class="chip" data-copy="${ch}" title="${ch} (${READ[ch] || ''}) 복사"><span class="c">${ch}</span><span class="r">${esc(READ[ch] || '')}</span></button>`).join('');
 }
 
-/* ④ AI 지시문 */
-function buildPrompt() {
+/* 6. AI 지시문 */
+function buildPrompt(only, text) {
+  const cats = only ? CATS.filter(c => only.includes(c.id)) : CATS;
   const L = [];
-  L.push('너는 한국 기업 업무 보고서의 한자 사용을 교정하는 편집자다. 아래 규칙과 사례에 맞춰 내가 붙여 넣는 문장을 고쳐 줘.');
+  L.push('# 역할');
+  L.push('너는 한국 기업 업무 보고서의 문장을 다듬는 편집자다. 아래 원칙과 사례에 맞춰 내가 붙여 넣는 문장에서 한자와 기호 사용을 고쳐 줘.');
   L.push('');
-  L.push('[원칙]');
-  L.push('- 한글 사용을 원칙으로 하되, 문장을 줄여야 하거나 임팩트를 주고 싶을 때 등 꼭 필요한 경우에만 한자를 쓴다.');
-  L.push('- 한자를 너무 남발하면 복잡해 보이고 가독성이 떨어진다. 독자가 한자를 싫어하면 쓰지 않는다.');
-  L.push('- 한자는 아래 다섯 가지 경우에만 쓰고, 사례에 없는 한자를 새로 만들어 쓰지 않는다.');
-  CATS.forEach((c, i) => {
+  L.push('# 원칙');
+  L.push('- 우리말과 한글 표기가 기본이다. 한자는 문장을 짧게 하고, 리듬을 맞추고, 메시지를 또렷하게 할 때만 쓰는 도구다.');
+  L.push('- 한자가 많으면 복잡해 보이고 가독성이 떨어진다. 독자가 한자를 싫어하거나 잘 모르면 쓰지 않고 기호나 한글로 줄인다.');
+  L.push('- 강조용 한자는 보고서 하나에 1~2회만 쓴다.');
+  L.push('- 사자성어는 독자가 설명 없이 아는 것만, 긍정적인 상황에서만 쓴다. 실패·사고·반성 문서에는 사자성어와 강조 한자를 쓰지 않는다.');
+  L.push('- 아래 사례에 없는 한자를 새로 만들어 쓰지 않는다.');
+  if (!only) L.push('- 회계 표에서 △는 마이너스를 뜻하는 경우가 많으니, 증가는 ▲ 또는 ↑로 쓰고 한 문서에서 통일한다.');
+  cats.forEach(c => {
+    const i = CATS.indexOf(c);
     L.push('');
-    L.push(`[${i + 1}. ${c.name}] ${DATA.head.h[i]}`);
+    L.push(`# ${i + 1}. ${c.name}: ${DATA_HEAD[i]}`);
     if (c.caution) L.push(`- 주의: ${c.caution}`);
-    DATA.items.filter(it => it.cat === c.id).forEach(it => {
-      if (it.cat === 'idiom') L.push(`- ${it.ko} → ${it.idioms.join(', ')}`);
-      else L.push(`- ${it.ko} → ${it.hj}` + (it.note ? ` (${it.note})` : '') + (it.ex ? ` / 예: ${it.ex[0]} → ${it.ex[1]}` : ''));
+    ITEMS.filter(it => it.cat === c.id).forEach(it => {
+      if (it.cat === 'idiom') L.push(`- ${it.tone === 'n' ? '[쓰지 말고 한글로] ' : ''}${it.ko} → ${it.hj}(${it.hz})`);
+      else L.push(`- ${it.ko} → ${it.hj}` + (it.ex ? ` / 예: ${it.ex[0]} → ${it.ex[1]}` : '') + (it.note ? ` (${it.note})` : ''));
     });
   });
   L.push('');
-  L.push('[답하는 방식]');
-  L.push('- 고친 문장을 먼저 보여 주고, 한자를 쓴 곳마다 위 다섯 가지 가운데 어느 경우인지 짧게 밝혀 줘.');
-  L.push('- 한자를 쓰지 않는 편이 나은 곳은 한글로 되돌려 줘.');
-  L.push('- 원문의 뜻과 숫자는 바꾸지 마.');
+  L.push('# 답하는 방식');
+  L.push('1. 문서 성격(내부 실무·경영진·대외·반성)과 독자가 한자에 익숙한지를 문장에서 짐작해 한 줄로 밝힌다. 판단이 어려우면 한자를 줄이는 쪽으로 고친다.');
+  L.push('2. 고친 문장을 먼저 보여 준다.');
+  L.push('3. 바꾼 곳마다 어느 쓰임인지(줄이기·끝맺기·강조·헷갈림 막기·사자성어·기호) 표로 밝힌다.');
+  L.push('4. 한자를 쓰지 않는 편이 나은 곳은 한글로 되돌리고 이유를 적는다.');
+  L.push('5. 원문의 뜻과 숫자는 바꾸지 않는다.');
   L.push('');
-  L.push('고칠 문장: (여기에 붙여 넣기)');
+  L.push('# 고칠 문장');
+  L.push(text || '(여기에 붙여 넣기)');
   return L.join('\n');
+}
+
+/* 인쇄용 한 장 요약 */
+function buildSheet() {
+  let h = `<h1>보고서 한자 사용법 · 한 장 요약</h1><p class="p">우리말과 한글이 기본. 한자는 줄이기·끝맺기·강조·헷갈림 막기·사자성어 다섯 경우에만, 독자가 싫어하면 쓰지 않음. 강조는 보고서당 1~2회.</p><div class="cols">`;
+  CATS.forEach((c, i) => {
+    h += `<h2>${i + 1}. ${esc(c.name)}</h2>`;
+    if (c.caution) h += `<div class="note">⚠ ${esc(c.caution)}</div>`;
+    const list = ITEMS.filter(it => it.cat === c.id && (c.id !== 'idiom' || it.tone === 'p'));
+    list.forEach(it => {
+      if (it.cat === 'idiom') h += `<div class="r"><span class="k">${esc(it.ko)}</span><span class="h">${esc(it.hj)}</span></div>`;
+      else h += `<div class="r"><span class="k">${esc(it.ex ? it.ex[0] : it.ko)}</span><span class="h">${esc(it.ex ? it.ex[1] : it.hj)}</span></div>`;
+    });
+    if (c.id === 'idiom') h += `<div class="note">피할 것: ${ITEMS.filter(it => it.tone === 'n').map(it => esc(it.hj)).join(', ')}</div>`;
+  });
+  $('sheet').innerHTML = h + '</div>';
 }
 
 /* 사용안내 */
@@ -376,8 +866,20 @@ const guide = $('guide');
 $('openGuide').addEventListener('click', () => guide.showModal());
 $('closeGuide').addEventListener('click', () => guide.close());
 guide.addEventListener('click', e => { if (e.target === guide) guide.close(); });
+$('printBtn').addEventListener('click', () => { buildSheet(); window.print(); });
+window.addEventListener('beforeprint', buildSheet);
 
-renderQuick(); renderKinds(); renderCat(); renderPalette();
+$('chkBtn').addEventListener('click', checkText);
+$('chkSample').addEventListener('click', () => { $('chk').value = SAMPLE; checkText(); });
+$('chkAi').addEventListener('click', () => {
+  const t = $('chk').value.trim();
+  if (!t) { toast('먼저 점검할 문장을 붙여 넣으세요'); $('chk').focus(); return; }
+  copy(buildPrompt(null, t), '내 문장을 담은 AI 지시문');
+});
+
+const h0 = location.hash.slice(1);
+if (CATS.some(c => c.id === h0)) state.cat = h0;
+renderQs(); renderVerdict(); renderQuick(); renderKinds(); renderFilters(); renderCat(); renderPalette();
 $('prompt').textContent = buildPrompt();
 $('copyPrompt').addEventListener('click', () => copy($('prompt').textContent, 'AI용 규칙 전체'));
 </script>
