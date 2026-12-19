@@ -74,6 +74,9 @@ h1 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
 .cat-head b { color: var(--accent); }
 .cat-head .why { display: block; margin-top: 2px; color: var(--ink-2); font-size: 14px; }
 .cat-head .cnt { display: block; margin-top: 4px; color: var(--ink-3); font-size: 13px; }
+.cat-head .cnt .tot { color: var(--accent); font-size: 14.5px; }
+.cat-head .cnt .all { color: var(--ink-2); }
+.side-total { font-size: 13px; font-weight: 600; color: var(--ink-3); margin-left: 4px; }
 
 /* 프레임 카드 */
 .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
@@ -210,7 +213,7 @@ dialog.guide::backdrop { background: rgba(15, 20, 30, .45); }
 
   <div class="layout">
     <aside class="side" id="browse" aria-label="무엇을 기획하나요">
-      <h2>무엇을 기획하나요?</h2>
+      <h2>무엇을 기획하나요? <small class="side-total" id="sideTotal"></small></h2>
       <p class="sub">기획의 흐름대로 목적을 묶었습니다. 목적을 고르면 그 일에 맞는 틀이 나옵니다.</p>
       <div id="stages"></div>
     </aside>
@@ -2029,7 +2032,7 @@ function render() {
   renderFilters();
   const items = current();
   const nA = items.filter(f => f.o === 'a').length, nN = items.filter(f => f.o === 'n').length, nK = items.filter(f => f.k).length;
-  const cnt = items.length + '개 · ★ 핵심 ' + nK + ' · 원본 ' + (items.length - nA - nN) + ' · 보완 ' + nA + ' · 신규 ' + nN;
+  const cnt = '<b class="tot">총 ' + items.length + '개</b> <span class="all">(전체 ' + FW.length + '개 중)</span> · ★ 핵심 ' + nK + ' · 원본 ' + (items.length - nA - nN) + ' · 보완 ' + nA + ' · 신규 ' + nN;
   if (state.q) {
     $('#catHead').innerHTML = '<b>「' + esc(state.q) + '」 찾은 결과</b><span class="cnt">' + cnt + '</span>';
   } else {
@@ -2125,6 +2128,7 @@ guide.addEventListener('click', e => { if (e.target === guide) guide.close(); })
   if (PMAP[h]) state.p = h;
   else { const f = FW.find(x => x.id === h); if (f) { state.p = f.p; state.open = f.id; } }
   render();
+  const stt = $('#sideTotal'); if (stt) stt.textContent = '전체 ' + FW.length + '개';
   const sl = $('#statLine');
   if (sl) sl.textContent = '틀 ' + FW.length + '개 · 목적 ' + PURPOSES.length + '개 · 업무 분야 ' + Object.keys(FIELDS).length + '개 · ★ 핵심 ' + FW.filter(f => f.k).length + '개';
   if (state.open) document.getElementById(state.open).scrollIntoView({ block: 'start' });
