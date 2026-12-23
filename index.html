@@ -122,7 +122,7 @@ const HUBS = [
     ]
   },
   {
-    key: "b", x: 900, y: 420, title: "데이터<br>리터러시", tag: "데이터 분석에서<br>AI Agent 개발까지",
+    key: "b", x: 900, y: 420, title: "Agent<br>리터러시", tag: "데이터 분석에서<br>업무 자동화까지",
     leaves: [
       // url이 없는 항목은 눌리지 않는다. 웹이 생기면 url만 넣으면 된다.
       { x: 900,  y: 65,  title: "AI Agent·<br>머신러닝 교육",                  url: "edu/",   desc: "AI Agent, 머신러닝∙딥러닝<br>교육과 개발" },
@@ -159,7 +159,7 @@ HUBS.forEach((h) => {
       : '<div class="leaf-wrap soon g' + h.key + '" ' + pos + '><span class="leaf" style="position:relative">' + l.title + '</span><span class="desc">' + l.desc + "</span></div>";
   });
 });
-html += '<div class="bridge" style="left:' + pct((HUBS[0].x + HUBS[1].x) / 2, W) + ";top:" + pct(HUBS[0].y, H) + '"><span>글</span> × <em>데이터</em></div>';
+html += '<div class="bridge" style="left:' + pct((HUBS[0].x + HUBS[1].x) / 2, W) + ";top:" + pct(HUBS[0].y, H) + '"><span>보고서</span> × <em>Agent</em></div>';
 document.getElementById("map").innerHTML = html;
 
 // 좁은 화면: 세로 배치
@@ -170,7 +170,7 @@ document.getElementById("stack").innerHTML = HUBS.map((h) =>
       ? '<li><a class="s-item" href="' + l.url + '" target="_blank" rel="noopener"><span class="s-dot">↗</span><span><b>' + plain(l.title) + "</b><span>" + plain(l.desc) + "</span></span></a></li>"
       : '<li><div class="s-item soon"><span class="s-dot"></span><span><b>' + plain(l.title) + '</b><span>' + l.desc + "</span></span></div></li>")
   ).join("") + "</ul></section>"
-).join('<div class="s-bridge" aria-hidden="true"><span><b>글</b> × <em>데이터</em></span></div>');
+).join('<div class="s-bridge" aria-hidden="true"><span><b>보고서</b> × <em>Agent</em></span></div>');
 </script>
 <a class="fab-brand" href="https://iksangyoo-sys.github.io/brand_design/" target="_blank" rel="noopener" aria-label="브랜드 디자인 룩북 모음 열기">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="7.8" r="1.2" fill="currentColor"/></svg>
