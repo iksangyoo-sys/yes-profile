@@ -112,7 +112,7 @@ a.leaf-wrap:focus-visible { outline: none; }
 const GH = "https://iksangyoo-sys.github.io";
 const HUBS = [
   {
-    key: "a", x: 340, y: 420, title: "프롬프트<br>엔지니어링", tag: "보고서를 잘 쓰게 하는 AI",
+    key: "a", x: 340, y: 420, title: "AI와 함께<br>쓰는 보고서", tag: "기획부터 교정까지,<br>단계별 실전 프롬프트",
     leaves: [
       { x: 340, y: 65,  title: "골라 쓰는<br>프롬프트",       url: GH + "/yes_prom/",       desc: "보고서 단계별, 유형별로 골라 고쳐 쓰는 프롬프트 템플릿 301가지" },
       { x: 145, y: 160, title: "만들어 주는<br>프롬프트",     url: "https://report-prompt-agent.onrender.com/", desc: "보고서를 설명하면 RAG과 LLM으로 프롬프트를 설계" },
@@ -164,7 +164,7 @@ document.getElementById("map").innerHTML = html;
 
 // 좁은 화면: 세로 배치
 document.getElementById("stack").innerHTML = HUBS.map((h) =>
-  '<section class="g' + h.key + '"><div class="s-hub"><i></i><div><b>' + plain(h.title) + "</b><span>" + h.tag + "</span></div></div>" +
+  '<section class="g' + h.key + '"><div class="s-hub"><i></i><div><b>' + plain(h.title) + "</b><span>" + plain(h.tag) + "</span></div></div>" +
   '<ul class="s-list">' + h.leaves.map((l) =>
     (l.url
       ? '<li><a class="s-item" href="' + l.url + '" target="_blank" rel="noopener"><span class="s-dot">↗</span><span><b>' + plain(l.title) + "</b><span>" + plain(l.desc) + "</span></span></a></li>"
