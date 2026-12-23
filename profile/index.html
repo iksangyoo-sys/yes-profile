@@ -119,10 +119,11 @@
 
   /* ---------- 섹션 공통 ---------- */
   section { padding: 96px 0; }
-  .label { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-  .label::before { content: ""; width: 18px; height: 2px; background: currentColor; border-radius: 2px; }
+  .label { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 20px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .label::before { content: ""; width: 24px; height: 2px; background: currentColor; border-radius: 2px; }
   .title { margin: 0; font-size: clamp(32px, 4.6vw, 56px); line-height: 1.12; font-weight: 800; letter-spacing: -0.035em; }
   .sub { margin: 14px 0 0; max-width: 640px; font-size: 18px; color: var(--muted); }
+  .sub.one-line { max-width: none; }
   .head-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 44px; }
 
   /* ---------- 벤토 (소개·숫자) ---------- */
@@ -366,8 +367,7 @@
   <div class="wrap">
     <div class="head-row">
       <div>
-        <p class="label">Expertise</p>
-        <h2 class="title">전문 분야.</h2>
+        <h2 class="label">Expertise</h2>
         <p class="sub">AI리터러시를 가르치고, 설계하고, 현장에 심습니다.</p>
       </div>
     </div>
@@ -404,9 +404,8 @@
   <div class="wrap">
     <div class="head-row">
       <div>
-        <p class="label">Courses</p>
-        <h2 class="title">지금 강의실에서.</h2>
-        <p class="sub">AI리터러시연구원 교수로서 진행하는 과정입니다. 우리 회사 업무와 데이터에 맞춰 구성해 드립니다.</p>
+        <h2 class="label">Courses</h2>
+        <p class="sub one-line">AI리터러시연구원 교수로서 진행하는 과정입니다. 우리 회사 업무와 데이터에 맞춰 구성해 드립니다.</p>
       </div>
       <a class="btn btn-glass" href="../edu/">AI교육 페이지 <span aria-hidden="true">↗</span></a>
     </div>
@@ -475,8 +474,7 @@
   <div class="wrap">
     <div class="head-row">
       <div>
-        <p class="label">Career</p>
-        <h2 class="title">경력 &amp; 프로젝트.</h2>
+        <h2 class="label">Career</h2>
         <p class="sub">현장에서 쌓고, 강의실에서 나눕니다.</p>
       </div>
     </div>
@@ -561,8 +559,7 @@
   <div class="wrap">
     <div class="head-row">
       <div>
-        <p class="label">Books</p>
-        <h2 class="title">저서.</h2>
+        <h2 class="label">Books</h2>
       </div>
     </div>
     <div class="book-grid">
