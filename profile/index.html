@@ -99,11 +99,11 @@
   .chip b { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, .15); }
   .hero h1 {
     margin: 26px 0 0;
-    font-size: clamp(46px, 8.4vw, 112px);
-    line-height: 1.02; font-weight: 800; letter-spacing: -0.045em;
+    font-size: clamp(30px, 8.2vw, 88px);
+    line-height: 1.08; font-weight: 800; letter-spacing: -0.045em; white-space: nowrap;
   }
   .grad { background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 60%, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lede { margin: 26px 0 0; max-width: 620px; font-size: clamp(18px, 2vw, 22px); line-height: 1.55; color: var(--body); font-weight: 500; }
+  .lede { margin: 24px 0 0; font-size: clamp(16px, 1.6vw, 20px); white-space: nowrap; line-height: 1.55; color: var(--body); font-weight: 500; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 24px;
@@ -280,6 +280,7 @@
     .course-wide .modules { grid-template-columns: 1fr; }
   }
   @media (max-width: 860px) {
+    .lede { white-space: normal; }
     .nav-links { display: none; }
     .course-grid { grid-template-columns: 1fr; }
     .job { grid-template-columns: 1fr; gap: 18px; }
@@ -307,8 +308,8 @@
 <nav class="nav" aria-label="주요 메뉴">
   <a class="brand" href="#top"><i aria-hidden="true"></i>유익상</a>
   <div class="nav-links">
-    <a href="#courses">강의 과정</a>
     <a href="#expertise">전문 분야</a>
+    <a href="#courses">강의 과정</a>
     <a href="#career">경력</a>
     <a href="#books">저서</a>
   </div>
@@ -318,7 +319,7 @@
 <header class="hero" id="top">
   <div class="wrap">
     <span class="chip"><b aria-hidden="true"></b>AI리터러시연구원 교수</span>
-    <h1>AI를<br><span class="grad">일하는 방식</span>으로.</h1>
+    <h1>AI를 <span class="grad">일하는 방식</span>으로.</h1>
     <p class="lede">AI Agent부터 통계, 보고서까지. 현장에서 바로 쓰는 AI 역량을 가르치고, 회사의 교육체계로 심습니다.</p>
     <div class="actions">
       <a class="btn btn-main" href="#courses">강의 과정 보기 <span aria-hidden="true">→</span></a>
@@ -357,6 +358,44 @@
         <div class="num">35<sup>년</sup></div>
         <p>KT · 포스코경영연구원 · 포스코인재창조원</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="expertise" id="expertise">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <p class="label">Expertise</p>
+        <h2 class="title">전문 분야.</h2>
+        <p class="sub">AI리터러시를 가르치고, 설계하고, 현장에 심습니다.</p>
+      </div>
+    </div>
+    <div class="exp-grid">
+      <article class="exp reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M9 9h6v6H9z"></path><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"></path></svg></span>
+        <p class="kicker">교육과정 개발 · 강의</p>
+        <h3>AI Agent와 데이터사이언스</h3>
+        <p>랭그래프, 파인튜닝, 머신러닝·딥러닝, 그리고 실험계획(DOE)·공정관리(SPC)를 포함한 통계심화까지 가치를 전달합니다.</p>
+      </article>
+      <article class="exp reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path><path d="M8 9h8M8 12h5"></path></svg></span>
+        <p class="kicker">교육과정 개발 · 강의</p>
+        <h3>AI 기반 보고서 작성</h3>
+        <p>AX 역량은 분석력, 논리력, 표현력에서 나옵니다. 실제 보고서와 프롬프트 사례의 Before &amp; After로 실전기법을 공유합니다.</p>
+      </article>
+      <article class="exp reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+        <p class="kicker">교육과정 개발 · 강의</p>
+        <h3>AI 시대의 일머리 리터러시</h3>
+        <p>AI 시대 3대 역량인 눈(분석력)·머리(논리력)·손발(실행력)을 기릅니다. 진짜 문제를 찾고, 논리로 설득하고, 바이브코딩으로 끝까지 실행하는 일하는 방식을 전합니다.</p>
+      </article>
+      <article class="exp reveal">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"></path><path d="M6 16V10M11 16V6M16 16v-4"></path><path d="M14 5l3-2 3 2"></path></svg></span>
+        <p class="kicker">컨설팅</p>
+        <h3>이차전지소재·철강 교육체계 구축</h3>
+        <p>AI를 활용한 업스킬링·리스킬링 과정 개발부터 암묵지의 형식지화까지, 회사 맞춤 교육체계를 개발합니다.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -428,44 +467,6 @@
         <span class="tool-name">나만의 엑셀 리본</span>
         <span class="tool-desc">자주 쓰는 기능을 모아 나만의 엑셀 리본메뉴를 만드는 도구 개발</span>
       </a>
-    </div>
-  </div>
-</section>
-
-<section class="expertise" id="expertise">
-  <div class="wrap">
-    <div class="head-row">
-      <div>
-        <p class="label">Expertise</p>
-        <h2 class="title">전문 분야.</h2>
-        <p class="sub">AI리터러시를 가르치고, 설계하고, 현장에 심습니다.</p>
-      </div>
-    </div>
-    <div class="exp-grid">
-      <article class="exp reveal">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M9 9h6v6H9z"></path><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"></path></svg></span>
-        <p class="kicker">교육과정 개발 · 강의</p>
-        <h3>AI Agent와 데이터사이언스</h3>
-        <p>랭그래프, 파인튜닝, 머신러닝·딥러닝, 그리고 실험계획(DOE)·공정관리(SPC)를 포함한 통계심화까지 가치를 전달합니다.</p>
-      </article>
-      <article class="exp reveal">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path><path d="M8 9h8M8 12h5"></path></svg></span>
-        <p class="kicker">교육과정 개발 · 강의</p>
-        <h3>AI 기반 보고서 작성</h3>
-        <p>AX 역량은 분석력, 논리력, 표현력에서 나옵니다. 실제 보고서와 프롬프트 사례의 Before &amp; After로 실전기법을 공유합니다.</p>
-      </article>
-      <article class="exp reveal">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
-        <p class="kicker">교육과정 개발 · 강의</p>
-        <h3>AI 시대의 일머리 리터러시</h3>
-        <p>AI 시대 3대 역량인 눈(분석력)·머리(논리력)·손발(실행력)을 기릅니다. 진짜 문제를 찾고, 논리로 설득하고, 바이브코딩으로 끝까지 실행하는 일하는 방식을 전합니다.</p>
-      </article>
-      <article class="exp reveal">
-        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"></path><path d="M6 16V10M11 16V6M16 16v-4"></path><path d="M14 5l3-2 3 2"></path></svg></span>
-        <p class="kicker">컨설팅</p>
-        <h3>이차전지소재·철강 교육체계 구축</h3>
-        <p>AI를 활용한 업스킬링·리스킬링 과정 개발부터 암묵지의 형식지화까지, 회사 맞춤 교육체계를 개발합니다.</p>
-      </article>
     </div>
   </div>
 </section>
