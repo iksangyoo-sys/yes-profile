@@ -7,7 +7,7 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml" />
 <link rel="icon" href="../favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-<meta name="description" content="AI리터러시연구원 교수 유익상. AI Agent부터 통계까지 가르치고, 현장의 암묵지를 회사의 교육체계로 만듭니다.">
+<meta name="description" content="AI리터러시연구원 교수 유익상. 현장의 문제를 푸는 AI Agent를 개발·지도하고, AI Agent부터 통계, 보고서까지 가르칩니다.">
 <meta name="theme-color" content="#f6f5f1">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -213,6 +213,32 @@
   .exp h3 { margin: 0; font-size: 20px; line-height: 1.35; font-weight: 750; letter-spacing: -0.03em; }
   .exp p { margin: 0; font-size: 15px; color: var(--body); line-height: 1.6; }
 
+  /* ---------- Agent 개발 레퍼런스 ---------- */
+  .refs { padding-top: 24px; }
+  .refs .title { font-size: clamp(26px, 3.4vw, 40px); }
+  .refs .title em { font-style: normal; color: var(--accent); }
+  .ref-proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+  .ref-proof div { min-width: 0; padding: 24px 26px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+  .ref-proof b { display: block; font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; }
+  .ref-proof b i { font-style: normal; color: var(--accent); margin: 0 4px; }
+  .ref-proof b small { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0; vertical-align: middle; }
+  .ref-proof span { display: block; margin-top: 8px; font-size: 14.5px; color: var(--body); }
+  .ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ref { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+  .ref:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(17, 17, 20, .35); }
+  .ref img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; display: block; background: #e9e7e0; border-bottom: 1px solid var(--line); }
+  .ref-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
+  .ref-ind { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .ref-ind em { font-style: normal; padding: 2px 8px; border-radius: 999px; background: var(--lime); color: #2b3110; font-size: 11.5px; }
+  .ref h3 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 750; letter-spacing: -0.03em; }
+  .ref-ba { margin-top: auto; font-size: 13.5px; color: var(--muted); }
+  .ref-ba b { color: var(--ink); font-weight: 700; }
+  .ref-more { grid-column: span 2; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px; border-radius: 22px; background: var(--dark); color: #f3f3f5; }
+  .ref-more p { margin: 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.45; font-weight: 650; letter-spacing: -0.025em; }
+  .ref-more p em { font-style: normal; color: var(--lime); }
+  .ref-more .actions { margin-top: 4px; }
+  .ref-note { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
+
   /* ---------- 경력 ---------- */
   .career { padding-top: 24px; }
   .timeline { position: relative; display: grid; gap: 16px; }
@@ -268,7 +294,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .course, .tool, .exp, .book, .btn { transition: none; }
+    .course, .tool, .exp, .book, .btn, .ref { transition: none; }
   }
 
   /* ---------- 반응형 ---------- */
@@ -277,6 +303,7 @@
     .tile-photo { grid-row: span 2; }
     .tile-intro { grid-column: span 1; }
     .exp-grid { grid-template-columns: repeat(2, 1fr); }
+    .ref-proof { grid-template-columns: repeat(2, 1fr); }
     .tools, .tools-4 { grid-template-columns: repeat(3, 1fr); }
     .course-wide .modules { grid-template-columns: 1fr; }
   }
@@ -286,6 +313,8 @@
     .course-grid { grid-template-columns: 1fr; }
     .job { grid-template-columns: 1fr; gap: 18px; }
     .book-grid { grid-template-columns: 1fr; }
+    .ref-grid { grid-template-columns: repeat(2, 1fr); }
+    .ref-more { grid-column: span 1; padding: 24px; }
   }
   @media (max-width: 600px) {
     section { padding: 72px 0; }
@@ -296,6 +325,11 @@
     .tile-photo { grid-column: 1 / -1; grid-row: auto; height: 380px; padding: 0; }
     .tile-intro { grid-column: 1 / -1; }
     .exp-grid { grid-template-columns: 1fr; }
+    .ref-proof { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ref-proof div { padding: 18px; border-radius: 22px; }
+    .ref-proof b { font-size: 21px; }
+    .ref-grid { grid-template-columns: 1fr; }
+    .ref-more { grid-column: auto; }
     .tools, .tools-4 { grid-template-columns: repeat(2, 1fr); }
     .course { padding: 24px; }
     .courses { margin: 0 6px; border-radius: 28px; }
@@ -310,6 +344,7 @@
   <a class="brand" href="#top"><i aria-hidden="true"></i>유익상</a>
   <div class="nav-links">
     <a href="#expertise">전문 분야</a>
+    <a href="#refs">개발 레퍼런스</a>
     <a href="#courses">강의 과정</a>
     <a href="#career">경력</a>
     <a href="#books">저서</a>
@@ -323,11 +358,12 @@
     <h1>AI를 <span class="grad">일하는 방식</span>으로.</h1>
     <p class="lede">AI Agent부터 통계, 보고서까지. 현장에서 바로 쓰는 AI 역량을 가르치고, 회사의 교육체계로 심습니다.</p>
     <div class="actions">
-      <a class="btn btn-main" href="#courses">강의 과정 보기 <span aria-hidden="true">→</span></a>
-      <a class="btn btn-line" href="#contact">강의·컨설팅 문의</a>
+      <a class="btn btn-main" href="#refs">AI Agent 개발 레퍼런스 <span aria-hidden="true">→</span></a>
+      <a class="btn btn-line" href="#courses">강의 과정 보기</a>
+      <a class="btn btn-line" href="#contact">개발·강의 문의</a>
     </div>
     <div class="tags" aria-label="주요 키워드">
-      <span>AI Agent</span><span>머신러닝·딥러닝</span><span>일머리 리터러시</span><span>AI 보고서 작성</span><span>통계적공정관리(SPC)</span><span>교육체계 컨설팅</span>
+      <span>AI Agent 개발·지도</span><span>AI Agent 리터러시</span><span>AI 보고서 리터러시</span><span>머신러닝·딥러닝</span><span>통계적공정관리(SPC)</span><span>교육체계 컨설팅</span>
     </div>
   </div>
 </header>
@@ -400,6 +436,27 @@
   </div>
 </section>
 
+<section class="refs" id="refs">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <h2 class="label">Agent References</h2>
+        <p class="title">현장의 문제를 푸는 AI Agent <em>100+α건</em> 개발·지도</p>
+        <p class="sub one-line">그중 대표 사례 13건입니다. 철강·이차전지소재·건설·에너지·항만·사무 현장에서 문제 정의부터 검증까지 직접 이끌었습니다.</p>
+      </div>
+      <a class="btn btn-line" href="../agent-dev/">현장 개발 레퍼런스 페이지 <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="ref-proof reveal" aria-label="대표 성과">
+      <div><b>3일<i>→</i>2시간<small>예상</small></b><span>정비 일정 수립 (철강)</span></div>
+      <div><b>12<i>→</i>3분</b><span>안전작업허가서 건당 작성 (이차전지소재)</span></div>
+      <div><b>54일<i>→</i>6일<small>목표</small></b><span>추진계획서 작성 (건설)</span></div>
+      <div><b>월 120<i>→</i>36시간</b><span>생산량 예측 (에너지)</span></div>
+    </div>
+    <div class="ref-grid" id="refGrid"></div>
+    <p class="ref-note">※ 고객사 보안을 위해 기업명과 수치는 비식별화(각색)했습니다. 「목표」는 도입 목표치, 「예상」은 교육용 가정치입니다.</p>
+  </div>
+</section>
+
 <section class="courses" id="courses">
   <div class="wrap">
     <div class="head-row">
@@ -413,11 +470,11 @@
     <div class="course-grid" id="courseGrid"></div>
 
     <div class="tools-head">
-      <h3>강의에서 쓰는 도구</h3>
-      <p>눌러서 바로 써 보세요</p>
+      <h3>강의와 개발에서 쓰는 자료</h3>
+      <p>첫 화면과 같은 구성입니다</p>
     </div>
-    <p class="tools-group">AI 보고서 리터러시 <span>AI 초안을 결정을 이끄는 보고서로</span></p>
-    <div class="tools">
+    <p class="tools-group">AI 보고서 리터러시 <span>초안에서 결정을 이끄는 보고서로</span></p>
+    <div class="tools tools-4">
       <a class="tool reveal" href="https://iksangyoo-sys.github.io/yes_prom/" target="_blank" rel="noopener">
         <span class="tool-icon i-hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
         <span class="tool-name">골라 쓰는 프롬프트</span>
@@ -425,46 +482,41 @@
       </a>
       <a class="tool reveal" href="https://report-prompt-agent.onrender.com/" target="_blank" rel="noopener">
         <span class="tool-icon i-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span>
-        <span class="tool-name">프롬프트 설계 에이전트</span>
+        <span class="tool-name">프롬프트 설계 Agent</span>
         <span class="tool-desc">보고서를 설명하면 RAG과 LLM으로 프롬프트를 설계</span>
       </a>
       <a class="tool reveal" href="https://iksangyoo-sys.github.io/koreport-skill/" target="_blank" rel="noopener">
         <span class="tool-icon i-rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></span>
         <span class="tool-name">보고서 문장 공식</span>
-        <span class="tool-desc">업무용 보고서 제목 패턴 4개, 문장 패턴 22개, 중복해결 Tip</span>
+        <span class="tool-desc">제목 패턴 4개, 문장 패턴 22개, 중복해결 Tip·한자 사용법</span>
       </a>
       <a class="tool reveal" href="../framework/">
         <span class="tool-icon i-fw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
         <span class="tool-name">기획 프레임워크</span>
         <span class="tool-desc">기획 목적과 업무 분야로 찾아 쓰는 기획 프레임워크 지도</span>
       </a>
-      <a class="tool reveal" href="../hanja/">
-        <span class="tool-icon i-hj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M12 3v18M7 12l-3 6M17 12l3 6"/></svg></span>
-        <span class="tool-name">보고서 한자 사용법</span>
-        <span class="tool-desc">보고서 문장을 짧고 단단하게 만드는 한자 쓰임과 사례</span>
-      </a>
     </div>
-    <p class="tools-group">AI Agent 리터러시 <span>데이터 분석에서 업무 자동화까지</span></p>
+    <p class="tools-group">AI Agent 리터러시 <span>묻는 AI에서 일을 맡기는 AI로</span></p>
     <div class="tools tools-4">
+      <a class="tool reveal" href="../edu/">
+        <span class="tool-icon i-gen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></span>
+        <span class="tool-name">AI 교육</span>
+        <span class="tool-desc">AI Agent, 머신러닝, 딥러닝, 통계 교육과정</span>
+      </a>
+      <a class="tool reveal" href="../agent-dev/">
+        <span class="tool-icon i-pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8.2M16 7.5l-3 8.2M8.5 6h7"/></svg></span>
+        <span class="tool-name">Agent 개발</span>
+        <span class="tool-desc">현장 개발 레퍼런스와 우리 회사 적용 방안</span>
+      </a>
       <a class="tool reveal" href="https://ml-navigator.onrender.com/" target="_blank" rel="noopener">
         <span class="tool-icon i-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
-        <span class="tool-name">데이터분석 네비게이터</span>
+        <span class="tool-name">머신러닝 체험</span>
         <span class="tool-desc">데이터만 바꾸면 16단계 예측·인과 분석을 자동으로 진행</span>
       </a>
-      <a class="tool reveal" href="https://gen.yesana.workers.dev/" target="_blank" rel="noopener">
-        <span class="tool-icon i-gen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
-        <span class="tool-name">제조 데이터 대시보드</span>
-        <span class="tool-desc">제조 데이터를 넣으면 지표와 차트가 자동으로 바뀌는 분석 대시보드 개발</span>
-      </a>
-      <a class="tool reveal" href="https://project-planner-j6xg.onrender.com/" target="_blank" rel="noopener">
-        <span class="tool-icon i-pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg></span>
-        <span class="tool-name">프로젝트 일정관리</span>
-        <span class="tool-desc">프로젝트 일정과 진행 상황을 한눈에 관리하는 일정관리 도구 개발</span>
-      </a>
-      <a class="tool reveal" href="https://iksangyoo-sys.github.io/RibBuilder/" target="_blank" rel="noopener">
+      <a class="tool reveal" href="../excel/">
         <span class="tool-icon i-xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span>
-        <span class="tool-name">나만의 엑셀 리본</span>
-        <span class="tool-desc">자주 쓰는 기능을 모아 나만의 엑셀 리본메뉴를 만드는 도구 개발</span>
+        <span class="tool-name">엑셀 업무 자동화</span>
+        <span class="tool-desc">버튼과 대시보드로 업무를 더 빠르고 더 간편하게</span>
       </a>
     </div>
   </div>
@@ -580,7 +632,7 @@
   <div class="wrap">
     <div class="contact-card reveal">
       <h2>함께 배우고 싶다면.</h2>
-      <p>강의, 교육과정 개발, 교육체계 컨설팅 문의를 기다립니다.</p>
+      <p>AI Agent 개발, 강의, 교육과정 개발, 교육체계 컨설팅 문의를 기다립니다.</p>
       <div class="actions">
         <a class="btn btn-white" href="mailto:yes100@kakao.com">yes100@kakao.com</a>
         <a class="btn btn-glass" href="tel:01096699234">010-9669-9234</a>
@@ -668,6 +720,32 @@ document.getElementById("courseGrid").innerHTML = COURSES.map((c) =>
       (m[2] ? '<p>' + esc(m[2]).replace(/\n/g, "<br>") + '</p>' : '') + '</li>').join("") + '</ul>' +
     (c.link ? '<a class="more" href="' + c.link[0] + '">' + esc(c.link[1]) + '</a>' : '') +
   '</article>').join("");
+
+// Agent 개발 레퍼런스 카드. agent-dev/ 페이지 REFS와 같은 순서다(#ref번호가 그 순서). 사례를 고칠 때는 agent-dev/와 함께 바꾼다.
+// [이미지 번호, 산업·분야, 제목, 도입 전, 도입 후, 구현 모델 여부]
+const REFS = [
+  ["01", "철강 · 공정관리", "일정·자원 배분 및 관리 Agent", "일정 수립 3일", "2시간 (예상)", 1],
+  ["08", "이차전지소재 · 품질", "생산 데이터 분석 Agent", "수집만 하루 2~4시간", "말로 요청해 바로 분석", 1],
+  ["03", "에너지", "가스 생산량 일괄 예측 플랫폼", "월 120시간", "월 36시간", 1],
+  ["07", "철강 · 출하", "코일 슬리브 충돌 예방 AI", "부딪친 뒤 복구", "부딪치기 전 정지"],
+  ["09", "철강 · 마케팅", "제품 추천·납기 예측 스마트 챗봇", "반복 문의·대기", "즉시 답변·주문서 초안"],
+  ["04", "이차전지소재 · 안전", "안전작업허가 누락 예방 AI 조언자", "건당 12분", "건당 3분"],
+  ["10", "이차전지소재 · 정비", "도면 기반 위험성 평가 Agent", "도면 해석에 절반 이상", "평가표 초안 자동 작성"],
+  ["02", "건설 · 사업관리", "요청서 기반 추진계획서 작성 Agent", "평균 54일", "6일 (목표)"],
+  ["11", "건설 · 설계", "2D 도면 → 3D BIM 자동 변환 Agent", "2D 도면·손 검토", "3D BIM 자동 생성"],
+  ["05", "건설 · 플랜트설계", "플랜트 설계 자동화 AI", "사람이 그린다", "배관 물량 35% 절감"],
+  ["06", "항만 · 하역", "부두 선석 운영 플랫폼", "엑셀 손작업 115분", "모바일 웹 13분"],
+  ["12", "사무 · 총무", "원스톱 출장관리 Agent", "묻고 찾을 곳이 여럿", "Agent 하나로 끝"],
+  ["13", "사무 · 기획", "경영기획 Agent", "적당한 보고서", "전략 판단에 집중"]
+];
+document.getElementById("refGrid").innerHTML = REFS.map((r, i) =>
+  '<a class="ref reveal" href="../agent-dev/#ref' + String(i + 1).padStart(2, "0") + '">' +
+    '<img src="../agent-dev/img/ref-' + r[0] + '.jpg" alt="" loading="lazy" decoding="async">' +
+    '<div class="ref-body"><div class="ref-ind">' + esc(r[1]) + (r[5] ? '<em>구현 모델</em>' : '') + '</div>' +
+    '<h3>' + esc(r[2]) + '</h3>' +
+    '<p class="ref-ba">' + esc(r[3]) + ' → <b>' + esc(r[4]) + '</b></p></div></a>').join("") +
+  '<div class="ref-more reveal"><p>우리 회사 업무에 맞는 AI Agent,<br><em>레퍼런스를 만든 사람이 직접 설계합니다.</em></p>' +
+    '<div class="actions"><a class="btn btn-white" href="../agent-dev/#check">우리 회사 30초 진단 ↗</a><a class="btn btn-glass" href="#contact">개발 상담</a></div></div>';
 
 // 스크롤 등장 효과
 document.body.classList.remove("no-js");
