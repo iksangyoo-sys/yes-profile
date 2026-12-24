@@ -929,10 +929,11 @@ function renderSide() {
   if (cur && $('side').scrollWidth > $('side').clientWidth) $('side').scrollLeft = cur.offsetLeft - 40;
 }
 
-function showSec(id) {
+function showSec(id, init) {
   curSec = id;
   document.querySelectorAll('.main > .step').forEach(s => s.classList.toggle('on', s.id === id));
-  history.replaceState(null, '', '#' + (id === 'byKind' ? state.cat : id));
+  // 처음 열 때 주소에 #이 없으면 붙이지 않는다 (붙이면 브라우저가 그 섹션으로 내려가 제목이 가려짐)
+  if (!init || location.hash) history.replaceState(null, '', '#' + (id === 'byKind' ? state.cat : id));
   renderSide(); renderPager();
   const top = $('main').getBoundingClientRect().top + window.scrollY - 12;
   if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
@@ -949,7 +950,7 @@ function renderPager() {
 const h0 = location.hash.slice(1);
 if (CATS.some(c => c.id === h0)) { state.cat = h0; curSec = 'byKind'; }
 else if (SECS.some(x => x[0] === h0)) curSec = h0;
-renderQs(); renderVerdict(); renderQuick(); renderKinds(); renderFilters(); renderCat(); renderPalette(); showSec(curSec);
+renderQs(); renderVerdict(); renderQuick(); renderKinds(); renderFilters(); renderCat(); renderPalette(); showSec(curSec, true);
 $('prompt').textContent = buildPrompt();
 $('copyPrompt').addEventListener('click', () => copy($('prompt').textContent, 'AI용 규칙 전체'));
 </script>
