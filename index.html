@@ -28,12 +28,14 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-rad
 .page { max-width: 1240px; margin: 0 auto; padding: 48px 24px 56px; }
 
 /* 제목 */
-.hello { display: inline-flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 4vw, 44px); letter-spacing: -.02em; line-height: 1.25; }
+.hello { display: inline-flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-family: var(--serif); font-weight: 700; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; line-height: 1.25; }
 .hello small { font-family: var(--sans); font-weight: 500; font-size: 15px; color: var(--a); letter-spacing: 0; white-space: nowrap; }
 .hello .by { font-family: var(--serif); font-weight: 500; font-size: max(14px, .5em); color: var(--ink-2); letter-spacing: 0; white-space: nowrap; }
 .hello:hover small { text-decoration: underline; }
 .hello-logo { width: 1.35em; height: 1.35em; align-self: center; flex: none; }
-.sub { margin: 10px 0 0; color: var(--ink-2); font-size: 16px; }
+.sub { margin: 18px 0 0; color: var(--ink-2); font-size: 16px; }
+.sub .hint { white-space: nowrap; }
+.sub b { font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 2.2vw, 26px); color: var(--ink); letter-spacing: -.02em; margin-right: 4px; }
 
 /* 마인드맵 (넓은 화면) */
 .map { position: relative; width: 100%; aspect-ratio: 1240 / 820; margin: 12px 0 5cqw; container-type: inline-size; }
@@ -113,8 +115,8 @@ button.leaf { font: inherit; font-weight: 700; cursor: pointer; }
 </head>
 <body>
 <div class="page">
-  <a class="hello" href="profile/" target="_blank" rel="noopener"><img class="hello-logo" src="icon.svg" alt="" />AI에게 맡기고, 사람이 판단합니다.<span class="by">— AI리터러시연구원</span><small>연구원 소개 ↗</small></a>
-  <p class="sub">원을 누르면 해당 자료가 새 창으로 열립니다.</p>
+  <a class="hello" href="profile/" target="_blank" rel="noopener"><img class="hello-logo" src="icon.svg" alt="" />AI리터러시연구원<small>연구원 소개 ↗</small></a>
+  <p class="sub"><b>AI에게 맡기고, 사람이 판단합니다.</b> <span class="hint">(원을 누르면 해당 자료가 새 창으로 열립니다.)</span></p>
 
   <div class="map" id="map" aria-hidden="false"></div>
   <div class="stack" id="stack"></div>
