@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>엑셀 업무 자동화 · AI리터러시연구원</title>
+<meta name="description" content="엑셀 데이터를 웹 대시보드로, 반복 작업을 리본 버튼 하나로 바꾸는 매뉴얼과 도구" />
+<link rel="icon" href="../icon.svg" type="image/svg+xml" />
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root {
+  color-scheme: light;
+  --bg: #faf9f5; --paper: #ffffff; --line: #e8e6dc;
+  --ink: #141413; --ink-2: #5e5d59; --ink-3: #8f8d86;
+  --g: #5f7a52; --g-deep: #3f5636; --g-soft: #e5ecdf;
+  --a: #c96442; --a-soft: #f6e7df;
+  --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--g); outline-offset: 3px; border-radius: 12px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.top { border-bottom: 1px solid var(--line); background: rgba(250,249,245,.9); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.brand img { width: 26px; height: 26px; }
+.top .home { font-size: 14.5px; color: var(--ink-2); padding: 6px 12px; border-radius: 8px; }
+.top .home:hover { background: var(--paper); color: var(--ink); }
+
+.hero { padding: 48px 0 28px; }
+.hero h1 { margin: 0; font-size: clamp(26px, 3.6vw, 40px); letter-spacing: -.03em; line-height: 1.25; }
+.hero p { margin: 10px 0 0; color: var(--ink-2); font-size: clamp(15.5px, 1.6vw, 18px); }
+
+/* 2단 × 2줄: 왼쪽 매뉴얼, 오른쪽 도구 */
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
+.row-label { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 6px 0 -4px; font-size: 14px; font-weight: 700; color: var(--g); letter-spacing: .02em; }
+.row-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--g); box-shadow: 0 0 0 4px var(--g-soft); }
+.card { display: flex; flex-direction: column; background: var(--paper); border: 1.5px solid var(--line); border-radius: 18px; padding: 24px 24px 22px; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.card:hover { border-color: var(--g); transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(20,20,19,.35); }
+.card .kind { font-size: 13px; font-weight: 700; color: var(--ink-3); }
+.card h2 { margin: 4px 0 0; font-size: 22px; letter-spacing: -.02em; line-height: 1.35; }
+.card .what { margin: 8px 0 0; color: var(--ink-2); font-size: 15.5px; }
+.card ol { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; counter-reset: s; }
+.card ol li { position: relative; padding-left: 30px; font-size: 14.8px; color: var(--ink); }
+.card ol li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 1px; width: 21px; height: 21px; border-radius: 50%; background: var(--g-soft); color: var(--g-deep); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.card .go { margin-top: auto; padding-top: 18px; }
+.card .go span { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 15px; border: 1.5px solid var(--g); color: var(--g); background: var(--paper); }
+.card:hover .go span { background: var(--g-soft); }
+.card.tool { border-color: #c9d6c0; background: linear-gradient(180deg, #fbfcf9, #fff); }
+.card.tool .go span { background: var(--g); color: #fff; }
+.card.tool:hover .go span { background: var(--g-deep); border-color: var(--g-deep); }
+.card .note { margin: 10px 0 0; font-size: 13px; color: var(--ink-3); }
+
+footer { padding: 26px 0 48px; color: var(--ink-3); font-size: 13.5px; }
+@media (max-width: 760px) {
+  .row { grid-template-columns: 1fr; }
+  .hero { padding-top: 32px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icon.svg" alt="" />AI리터러시연구원</a>
+    <a class="home" href="../">← 첫 화면</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>엑셀 업무 자동화</h1>
+    <p>왼쪽 매뉴얼로 따라 배우고, 오른쪽 도구로 바로 만들어 보세요.</p>
+  </section>
+
+  <div class="row">
+    <div class="row-label">엑셀 데이터를 한눈에 보는 웹 대시보드로</div>
+    <a class="card" href="dashboard-manual.html">
+      <span class="kind">매뉴얼 · 11단계 실습</span>
+      <h2>대시보드 제작 매뉴얼</h2>
+      <p class="what">엑셀 표를 AI에게 맡겨 차트가 있는 웹 화면으로 만들고, 인터넷 주소로 공유하는 방법을 알려 줍니다.</p>
+      <ol>
+        <li>AI와 함께 넣을 숫자와 차트를 정합니다.</li>
+        <li>프롬프트를 복사해 붙여 대시보드 파일을 받습니다.</li>
+        <li>Cloudflare에 올리고, 엑셀 버튼으로 최신 데이터를 보냅니다.</li>
+      </ol>
+      <div class="go"><span>매뉴얼 보기 →</span></div>
+    </a>
+    <a class="card tool" href="https://gen.yesana.workers.dev/" target="_blank" rel="noopener">
+      <span class="kind">도구 · 완성 예시</span>
+      <h2>대시보드</h2>
+      <p class="what">매뉴얼대로 만든 설비정비 대시보드 예시입니다. 완성하면 어떤 화면이 되는지 먼저 확인할 수 있습니다.</p>
+      <ol>
+        <li>버튼을 누르면 새 창에서 대시보드가 열립니다.</li>
+        <li>위쪽 필터를 바꿔 보세요.</li>
+        <li>숫자 카드와 차트가 함께 바뀌는지 확인합니다.</li>
+      </ol>
+      <div class="go"><span>대시보드 열기 ↗</span></div>
+    </a>
+  </div>
+
+  <div class="row">
+    <div class="row-label">반복 작업을 엑셀 리본 버튼 하나로</div>
+    <a class="card" href="ribbon-manual.html">
+      <span class="kind">매뉴얼 · 14개 실습</span>
+      <h2>자동화 버튼 매뉴얼</h2>
+      <p class="what">공백 지우기, 빈 행 삭제, PDF 저장, 메일 보내기 같은 반복 작업을 엑셀 위쪽 리본 버튼으로 만드는 방법을 알려 줍니다.</p>
+      <ol>
+        <li>프롬프트를 AI에 붙여 VBA 코드를 받습니다.</li>
+        <li>코드를 엑셀(Alt+F11)에 붙여 넣습니다.</li>
+        <li>리본 버튼을 눌러 결과를 확인합니다.</li>
+      </ol>
+      <div class="go"><span>매뉴얼 보기 →</span></div>
+    </a>
+    <a class="card tool" href="https://iksangyoo-sys.github.io/RibBuilder/" target="_blank" rel="noopener">
+      <span class="kind">도구 · 바로 만들기</span>
+      <h2>자동화 버튼 빌더</h2>
+      <p class="what">엑셀 위쪽 리본에 나만의 탭과 버튼을 끌어다 놓아 만들고, 버튼이 들어간 엑셀 파일로 받아 주는 도구입니다.</p>
+      <ol>
+        <li>탭·그룹·버튼을 끌어다 놓고 이름을 붙입니다.</li>
+        <li>[저장하기]로 엑셀 파일(.xlsm)을 받습니다.</li>
+        <li>파일 속성에서 차단 해제 후 열고, Alt+F11에서 코드를 채웁니다.</li>
+      </ol>
+      <div class="go"><span>빌더 열기 ↗</span></div>
+    </a>
+  </div>
+</main>
+
+<footer class="wrap">© AI리터러시연구원 · 실습 예시의 회사명과 데이터는 가상입니다.</footer>
+</body>
+</html>

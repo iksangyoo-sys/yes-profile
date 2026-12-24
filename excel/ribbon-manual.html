@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>엑셀 리본 업무자동화 VBA</title>
+
+  <!-- Pretendard (한글 폴백) -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+  <style>
+    :root {
+      /* Claude 톤: 따뜻한 크림 + 테라코타 */
+      --accent: #C96442;
+      --accent-strong: #A9502F;
+      --accent-soft: #F3E3DA;
+      --bg-base: #F5F4EE;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #FAF9F5;
+      --bg-code: #F7F5EF;
+      --text-primary: #1F1E1B;
+      --text-secondary: #3D3A35;
+      --text-tertiary: #7A766D;
+      --border-default: #E6E2D8;
+      --border-strong: #D3CDBF;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --shadow: 0 1px 2px rgba(31, 30, 27, .04), 0 4px 16px rgba(31, 30, 27, .04);
+
+      /* syntax (밝은 배경용) */
+      --syn-kw: #2F5BB7;
+      --syn-str: #A6501F;
+      --syn-cm: #6F7B63;
+      --syn-num: #8A4FB0;
+      --syn-text: #2A2824;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+
+    /* ── Header ───────────────────────────── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mark {
+      width: 44px;
+      height: 44px;
+      flex: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font: 700 15px/1 'JetBrains Mono', monospace;
+      letter-spacing: -.02em;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .title .sub {
+      font-size: 13.5px;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+    }
+
+    .topbar .spacer {
+      flex: 1;
+    }
+
+    .period {
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-full);
+      padding: 7px 15px;
+      white-space: nowrap;
+    }
+
+    .period b {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ── TOC ──────────────────────────────── */
+    .toc {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      background: rgba(250, 249, 245, .92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-full);
+      padding: 6px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      scrollbar-width: none;
+    }
+
+    .toc::-webkit-scrollbar {
+      display: none;
+    }
+
+    .toc a {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-full);
+      padding: 8px 14px;
+      transition: .2s;
+      white-space: nowrap;
+    }
+
+    .toc a b {
+      color: var(--text-tertiary);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc a:hover {
+      background: #EFEDE5;
+      color: var(--text-primary);
+    }
+
+    .toc a.on {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .toc a.on b {
+      color: var(--accent);
+    }
+
+    /* ── Example card ─────────────────────── */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .ex-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .ex-head .num {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      border-radius: var(--radius-full);
+      padding: 4px 11px;
+    }
+
+    .ex-head h2 {
+      margin: 0;
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .ex-head .tag {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-full);
+      padding: 3px 10px;
+    }
+
+    .block {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .block+.block {
+      margin-top: 16px;
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-default);
+      padding: 8px 10px 8px 14px;
+    }
+
+    .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      border-radius: 6px;
+      padding: 3px 8px;
+    }
+
+    .lbl.p {
+      color: #4B6B3C;
+      background: #E7EEDD;
+    }
+
+    .lbl.c {
+      color: var(--syn-kw);
+      background: #E3EAF7;
+    }
+
+    .lbl.cl {
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+    }
+
+    .lbl.g {
+      color: #6B5A2E;
+      background: #F1E9D2;
+    }
+
+    .desc {
+      margin: -6px 0 16px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      word-break: keep-all;
+    }
+
+    .part {
+      margin: 40px 4px 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .part:first-of-type {
+      margin-top: 8px;
+    }
+
+    .part span {
+      font: 700 12px/1 'JetBrains Mono', monospace;
+      letter-spacing: .08em;
+      color: var(--accent);
+    }
+
+    .part h3 {
+      margin: 6px 0 4px;
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .part p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-tertiary);
+      word-break: keep-all;
+    }
+
+    .meta {
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+      flex: 1;
+    }
+
+    .copy {
+      font: 600 12.5px/1 'Pretendard', sans-serif;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 7px 13px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .copy:hover {
+      border-color: var(--accent);
+      color: var(--accent-strong);
+    }
+
+    .copy.done {
+      border-color: #4B8A55;
+      color: #3E7A48;
+      background: #EEF5EC;
+    }
+
+    pre {
+      margin: 0;
+    }
+
+    .prompt {
+      font: 400 14.5px/1.8 'Pretendard', sans-serif;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      padding: 16px 18px;
+      background: var(--bg-elevated);
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    /* 코드: 길면 세로 스크롤바 */
+    .code {
+      background: var(--bg-code);
+      max-height: 480px;
+      overflow: auto;
+      padding: 14px 0;
+      font: 400 13.5px/1.75 'JetBrains Mono', 'D2Coding', 'Consolas', 'Pretendard', monospace;
+      counter-reset: ln;
+      tab-size: 4;
+    }
+
+    .code code {
+      display: inline-block;
+      min-width: 100%;
+    }
+
+    .code .ln {
+      display: block;
+      white-space: pre;
+      padding: 0 20px 0 0;
+      color: var(--syn-text);
+    }
+
+    .code .ln::before {
+      counter-increment: ln;
+      content: counter(ln);
+      display: inline-block;
+      width: 3.2em;
+      padding-right: 1.1em;
+      margin-right: 1em;
+      text-align: right;
+      color: #B4AEA2;
+      border-right: 1px solid var(--border-default);
+      user-select: none;
+    }
+
+    .code .ln:hover {
+      background: rgba(201, 100, 66, .06);
+    }
+
+    .k {
+      color: var(--syn-kw);
+      font-weight: 500;
+    }
+
+    .s {
+      color: var(--syn-str);
+    }
+
+    .cm {
+      color: var(--syn-cm);
+      font-style: italic;
+    }
+
+    .n {
+      color: var(--syn-num);
+    }
+
+    /* 스크롤바 */
+    .code::-webkit-scrollbar,
+    .prompt::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    .code::-webkit-scrollbar-track,
+    .prompt::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .code::-webkit-scrollbar-thumb,
+    .prompt::-webkit-scrollbar-thumb {
+      background: #D6CFC2;
+      border-radius: 10px;
+      border: 2px solid var(--bg-code);
+    }
+
+    .code::-webkit-scrollbar-thumb:hover,
+    .prompt::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    .code::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    .code,
+    .prompt {
+      scrollbar-color: #D6CFC2 transparent;
+    }
+
+    .foot {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-tertiary);
+      margin-top: 32px;
+    }
+
+    .foot b {
+      color: var(--accent-strong);
+    }
+
+    @media(max-width:680px) {
+      .wrap {
+        padding: 24px 16px 48px;
+      }
+
+      .title h1 {
+        font-size: 22px;
+      }
+
+      .card {
+        padding: 18px 16px;
+      }
+
+      .ex-head h2 {
+        font-size: 18px;
+      }
+
+      .prompt {
+        font-size: 14px;
+      }
+
+      .code {
+        max-height: 400px;
+        font-size: 12.5px;
+      }
+
+      .code .ln::before {
+        width: 2.6em;
+        padding-right: .8em;
+        margin-right: .7em;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">VBA</div>
+        <div class="title">
+          <h1>엑셀 리본 업무자동화 VBA</h1>
+          <div class="sub">ChatGPT·Claude 프롬프트 &amp; VBA 코드 · 리본 버튼으로 반복 업무 줄이기 실습</div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <span class="period">총 <b>14</b>개 실습</span>
+    </header>
+
+    <!-- TOC -->
+    <nav class="toc" id="toc">
+      <a href="#ex1"><b>01</b>VBA 기초</a>
+      <a href="#ex2"><b>02</b>폴더 안 엑셀 파일 한 번에 모으기</a>
+      <a href="#ex3"><b>03</b>데이터 정리 리본 만들기</a>
+      <a href="#ex4"><b>04</b>공백 제거</a>
+      <a href="#ex5"><b>05</b>빈 행 삭제</a>
+      <a href="#ex6"><b>06</b>텍스트 숫자 변환</a>
+      <a href="#ex7"><b>07</b>중복 표시</a>
+      <a href="#ex8"><b>08</b>출력 리본 만들기</a>
+      <a href="#ex9"><b>09</b>가로 방향 토글</a>
+      <a href="#ex10"><b>10</b>한 페이지에 맞추기</a>
+      <a href="#ex11"><b>11</b>시트별로 PDF 저장</a>
+      <a href="#ex12"><b>12</b>이메일 한 번에 보내기</a>
+      <a href="#ex13"><b>13</b>웹사이트 바로가기</a>
+      <a href="#ex14"><b>14</b>AI연구소 바로가기</a>
+    </nav>
+
+    <div class="part"><span>PART 1</span>
+      <h3>VBA 맛보기</h3>
+      <p>VBA가 무엇인지 짧은 코드로 감을 잡고, 파일 취합처럼 AI에게 코드를 받아 쓰는 흐름을 익힙니다.</p>
+    </div>
+    <section class="card ex" id="ex1">
+      <div class="ex-head">
+        <span class="num">01 · 기초</span>
+        <h2>VBA 기초</h2>
+        <span class="tag">Sub · MsgBox · Range · 매크로 호출</span>
+      </div>
+      <p class="desc">Alt+F11 → 삽입 → 모듈에 붙여 넣고, 커서를 Sub 안에 둔 채 F5를 누르면 실행됩니다. 세 개를 차례로 해 보세요.</p>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">3줄 · 메시지 상자 띄우기</span><button class="copy"
+            data-t="b1">복사</button></div>
+        <pre class="code"
+          id="b1"><code><span class="ln">Sub Test()</span><span class="ln">    MsgBox &quot;헬로우! 엑셀&quot;</span><span class="ln">End Sub</span></code></pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">3줄 · 셀에 값 입력하기</span><button class="copy"
+            data-t="b2">복사</button></div>
+        <pre class="code"
+          id="b2"><code><span class="ln">Sub SetValue()</span><span class="ln">    Range(&quot;A1&quot;).Value = &quot;현재시간:&quot; &amp; Now</span><span class="ln">End Sub</span></code></pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">4줄 · 다른 매크로 순서대로 실행하기</span><button
+            class="copy" data-t="b3">복사</button></div>
+        <pre class="code"
+          id="b3"><code><span class="ln">Sub TestRun()</span><span class="ln">    Test</span><span class="ln">    SetValue</span><span class="ln">End Sub</span></code></pre>
+      </div>
+    </section>
+    <section class="card ex" id="ex2">
+      <div class="ex-head">
+        <span class="num">02 · 파일 취합</span>
+        <h2>폴더 안 엑셀 파일 한 번에 모으기</h2>
+        <span class="tag">FileDialog · Dir · Workbooks.Open</span>
+      </div>
+      <p class="desc">폴더를 고르면 그 안의 엑셀 파일을 한 시트로 모읍니다. 프롬프트는 AI가 먼저 필요한 것을 묻게 만드는 방법을 보여 줍니다.</p>
+      <div class="block">
+        <div class="bar"><span class="lbl p">PROMPT</span><span class="meta">프롬프트 · ChatGPT·Claude 어디에 붙여도
+            됩니다</span><button class="copy" data-t="b4">복사</button></div>
+        <pre class="prompt" id="b4">폴더를 선택하면 폴더 내 파일을 취합하는 Excel VBA 코드를 작성할거야.
+코드 작성에 필요한 추가 정보를 확인해줘. 나는 VBA 완전 입문자야. 반드시 확인해야 하는 항목만 표로 정리하고, 
+각 항목의 선택지와 설명을 쉽게 작성해줘. 나머지 항목은 일반적인 기본값으로 처리하고, 표 아래에 간단히 안내해줘.
+내가 복사·붙여넣기하여 답변할 수 있도록 작성 예시도 제공해줘.
+먼저 요구사항을 확인하고 검토한 후, 코드 작성을 시작해.</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">261줄 · 폴더 내 엑셀 파일 취합</span><button
+            class="copy" data-t="b5">복사</button></div>
+        <pre class="code"
+          id="b5"><code><span class="ln">Option Explicit</span><span class="ln"> </span><span class="ln">Sub 폴더내엑셀파일취합()</span><span class="ln"> </span><span class="ln">    Dim folderPath As String</span><span class="ln">    Dim fileName As String</span><span class="ln">    Dim sourceWB As Workbook</span><span class="ln">    Dim sourceWS As Worksheet</span><span class="ln">    Dim resultWB As Workbook</span><span class="ln">    Dim resultWS As Worksheet</span><span class="ln">    Dim lastRow As Long</span><span class="ln">    Dim lastCol As Long</span><span class="ln">    Dim nextRow As Long</span><span class="ln">    Dim startRow As Long</span><span class="ln">    Dim firstFile As Boolean</span><span class="ln">    Dim savePath As Variant</span><span class="ln">    Dim dataRange As Range</span><span class="ln"> </span><span class="ln">    On Error GoTo ErrorHandler</span><span class="ln"> </span><span class="ln">    &#x27; 1. 취합할 폴더 선택</span><span class="ln">    With Application.FileDialog(msoFileDialogFolderPicker)</span><span class="ln">        .Title = &quot;취합할 엑셀 파일이 있는 폴더를 선택하세요&quot;</span><span class="ln"> </span><span class="ln">        If .Show &lt;&gt; -1 Then</span><span class="ln">            MsgBox &quot;폴더 선택이 취소되었습니다.&quot;</span><span class="ln">            Exit Sub</span><span class="ln">        End If</span><span class="ln"> </span><span class="ln">        folderPath = .SelectedItems(1) &amp; &quot;\&quot;</span><span class="ln">    End With</span><span class="ln"> </span><span class="ln">    &#x27; 2. 엑셀 실행 속도 개선</span><span class="ln">    Application.ScreenUpdating = False</span><span class="ln">    Application.DisplayAlerts = False</span><span class="ln"> </span><span class="ln">    &#x27; 3. 결과를 저장할 새 엑셀 파일 생성</span><span class="ln">    Set resultWB = Workbooks.Add(xlWBATWorksheet)</span><span class="ln">    Set resultWS = resultWB.Worksheets(1)</span><span class="ln">    resultWS.Name = &quot;취합결과&quot;</span><span class="ln"> </span><span class="ln">    nextRow = 1</span><span class="ln">    firstFile = True</span><span class="ln"> </span><span class="ln">    &#x27; 4. xlsx 파일부터 검색</span><span class="ln">    fileName = Dir(folderPath &amp; &quot;*.xlsx&quot;)</span><span class="ln"> </span><span class="ln">    Do While fileName &lt;&gt; &quot;&quot;</span><span class="ln"> </span><span class="ln">        &#x27; 현재 취합 중인 파일은 제외</span><span class="ln">        If Left(fileName, 2) &lt;&gt; &quot;~$&quot; Then</span><span class="ln"> </span><span class="ln">            Set sourceWB = Workbooks.Open( _</span><span class="ln">                Filename:=folderPath &amp; fileName, _</span><span class="ln">                ReadOnly:=True, UpdateLinks:=0)</span><span class="ln"> </span><span class="ln">            Set sourceWS = sourceWB.Worksheets(1)</span><span class="ln"> </span><span class="ln">            &#x27; 데이터가 있는 마지막 행과 열 확인</span><span class="ln">            Set dataRange = sourceWS.Cells.Find( _</span><span class="ln">                What:=&quot;*&quot;, LookIn:=xlFormulas, _</span><span class="ln">                SearchOrder:=xlByRows, SearchDirection:=xlPrevious)</span><span class="ln"> </span><span class="ln">            If Not dataRange Is Nothing Then</span><span class="ln"> </span><span class="ln">                lastRow = dataRange.Row</span><span class="ln"> </span><span class="ln">                Set dataRange = sourceWS.Cells.Find( _</span><span class="ln">                    What:=&quot;*&quot;, LookIn:=xlFormulas, _</span><span class="ln">                    SearchOrder:=xlByColumns, SearchDirection:=xlPrevious)</span><span class="ln"> </span><span class="ln">                lastCol = dataRange.Column</span><span class="ln"> </span><span class="ln">                &#x27; 첫 번째 파일은 제목 행 포함</span><span class="ln">                If firstFile Then</span><span class="ln">                    startRow = 1</span><span class="ln">                Else</span><span class="ln">                    &#x27; 두 번째 파일부터 제목 행 제외</span><span class="ln">                    startRow = 2</span><span class="ln">                End If</span><span class="ln"> </span><span class="ln">                If lastRow &gt;= startRow Then</span><span class="ln"> </span><span class="ln">                    sourceWS.Range( _</span><span class="ln">                        sourceWS.Cells(startRow, 1), _</span><span class="ln">                        sourceWS.Cells(lastRow, lastCol)).Copy</span><span class="ln"> </span><span class="ln">                    resultWS.Cells(nextRow, 1).PasteSpecial _</span><span class="ln">                        Paste:=xlPasteValues</span><span class="ln"> </span><span class="ln">                    nextRow = nextRow + lastRow - startRow + 1</span><span class="ln">                    firstFile = False</span><span class="ln"> </span><span class="ln">                End If</span><span class="ln"> </span><span class="ln">            End If</span><span class="ln"> </span><span class="ln">            sourceWB.Close SaveChanges:=False</span><span class="ln">            Set dataRange = Nothing</span><span class="ln"> </span><span class="ln">        End If</span><span class="ln"> </span><span class="ln">        fileName = Dir()</span><span class="ln"> </span><span class="ln">    Loop</span><span class="ln"> </span><span class="ln">    &#x27; 5. xls 파일 취합</span><span class="ln">    fileName = Dir(folderPath &amp; &quot;*.xls&quot;)</span><span class="ln"> </span><span class="ln">    Do While fileName &lt;&gt; &quot;&quot;</span><span class="ln"> </span><span class="ln">        If Left(fileName, 2) &lt;&gt; &quot;~$&quot; Then</span><span class="ln"> </span><span class="ln">            Set sourceWB = Workbooks.Open( _</span><span class="ln">                Filename:=folderPath &amp; fileName, _</span><span class="ln">                ReadOnly:=True, UpdateLinks:=0)</span><span class="ln"> </span><span class="ln">            Set sourceWS = sourceWB.Worksheets(1)</span><span class="ln"> </span><span class="ln">            Set dataRange = sourceWS.Cells.Find( _</span><span class="ln">                What:=&quot;*&quot;, LookIn:=xlFormulas, _</span><span class="ln">                SearchOrder:=xlByRows, SearchDirection:=xlPrevious)</span><span class="ln"> </span><span class="ln">            If Not dataRange Is Nothing Then</span><span class="ln"> </span><span class="ln">                lastRow = dataRange.Row</span><span class="ln"> </span><span class="ln">                Set dataRange = sourceWS.Cells.Find( _</span><span class="ln">                    What:=&quot;*&quot;, LookIn:=xlFormulas, _</span><span class="ln">                    SearchOrder:=xlByColumns, SearchDirection:=xlPrevious)</span><span class="ln"> </span><span class="ln">                lastCol = dataRange.Column</span><span class="ln"> </span><span class="ln">                If firstFile Then</span><span class="ln">                    startRow = 1</span><span class="ln">                Else</span><span class="ln">                    startRow = 2</span><span class="ln">                End If</span><span class="ln"> </span><span class="ln">                If lastRow &gt;= startRow Then</span><span class="ln"> </span><span class="ln">                    sourceWS.Range( _</span><span class="ln">                        sourceWS.Cells(startRow, 1), _</span><span class="ln">                        sourceWS.Cells(lastRow, lastCol)).Copy</span><span class="ln"> </span><span class="ln">                    resultWS.Cells(nextRow, 1).PasteSpecial _</span><span class="ln">                        Paste:=xlPasteValues</span><span class="ln"> </span><span class="ln">                    nextRow = nextRow + lastRow - startRow + 1</span><span class="ln">                    firstFile = False</span><span class="ln"> </span><span class="ln">                End If</span><span class="ln"> </span><span class="ln">            End If</span><span class="ln"> </span><span class="ln">            sourceWB.Close SaveChanges:=False</span><span class="ln">            Set dataRange = Nothing</span><span class="ln"> </span><span class="ln">        End If</span><span class="ln"> </span><span class="ln">        fileName = Dir()</span><span class="ln"> </span><span class="ln">    Loop</span><span class="ln"> </span><span class="ln">    &#x27; 6. xlsm 파일 취합</span><span class="ln">    fileName = Dir(folderPath &amp; &quot;*.xlsm&quot;)</span><span class="ln"> </span><span class="ln">    Do While fileName &lt;&gt; &quot;&quot;</span><span class="ln"> </span><span class="ln">        If Left(fileName, 2) &lt;&gt; &quot;~$&quot; Then</span><span class="ln"> </span><span class="ln">            Set sourceWB = Workbooks.Open( _</span><span class="ln">                Filename:=folderPath &amp; fileName, _</span><span class="ln">                ReadOnly:=True, UpdateLinks:=0)</span><span class="ln"> </span><span class="ln">            Set sourceWS = sourceWB.Worksheets(1)</span><span class="ln"> </span><span class="ln">            Set dataRange = sourceWS.Cells.Find( _</span><span class="ln">                What:=&quot;*&quot;, LookIn:=xlFormulas, _</span><span class="ln">                SearchOrder:=xlByRows, SearchDirection:=xlPrevious)</span><span class="ln"> </span><span class="ln">            If Not dataRange Is Nothing Then</span><span class="ln"> </span><span class="ln">                lastRow = dataRange.Row</span><span class="ln"> </span><span class="ln">                Set dataRange = sourceWS.Cells.Find( _</span><span class="ln">                    What:=&quot;*&quot;, LookIn:=xlFormulas, _</span><span class="ln">                    SearchOrder:=xlByColumns, SearchDirection:=xlPrevious)</span><span class="ln"> </span><span class="ln">                lastCol = dataRange.Column</span><span class="ln"> </span><span class="ln">                If firstFile Then</span><span class="ln">                    startRow = 1</span><span class="ln">                Else</span><span class="ln">                    startRow = 2</span><span class="ln">                End If</span><span class="ln"> </span><span class="ln">                If lastRow &gt;= startRow Then</span><span class="ln"> </span><span class="ln">                    sourceWS.Range( _</span><span class="ln">                        sourceWS.Cells(startRow, 1), _</span><span class="ln">                        sourceWS.Cells(lastRow, lastCol)).Copy</span><span class="ln"> </span><span class="ln">                    resultWS.Cells(nextRow, 1).PasteSpecial _</span><span class="ln">                        Paste:=xlPasteValues</span><span class="ln"> </span><span class="ln">                    nextRow = nextRow + lastRow - startRow + 1</span><span class="ln">                    firstFile = False</span><span class="ln"> </span><span class="ln">                End If</span><span class="ln"> </span><span class="ln">            End If</span><span class="ln"> </span><span class="ln">            sourceWB.Close SaveChanges:=False</span><span class="ln">            Set dataRange = Nothing</span><span class="ln"> </span><span class="ln">        End If</span><span class="ln"> </span><span class="ln">        fileName = Dir()</span><span class="ln"> </span><span class="ln">    Loop</span><span class="ln"> </span><span class="ln">    Application.CutCopyMode = False</span><span class="ln"> </span><span class="ln">    &#x27; 7. 결과 저장 위치 선택</span><span class="ln">    savePath = Application.GetSaveAsFilename( _</span><span class="ln">        InitialFileName:=&quot;엑셀취합결과.xlsx&quot;, _</span><span class="ln">        FileFilter:=&quot;Excel 통합 문서 (*.xlsx), *.xlsx&quot;)</span><span class="ln"> </span><span class="ln">    If savePath &lt;&gt; False Then</span><span class="ln"> </span><span class="ln">        resultWB.SaveAs Filename:=savePath, _</span><span class="ln">            FileFormat:=xlOpenXMLWorkbook</span><span class="ln"> </span><span class="ln">        MsgBox &quot;파일 취합이 완료되었습니다.&quot; &amp; vbCrLf &amp; _</span><span class="ln">               &quot;저장 위치: &quot; &amp; savePath, vbInformation</span><span class="ln"> </span><span class="ln">    Else</span><span class="ln"> </span><span class="ln">        MsgBox &quot;저장이 취소되었습니다. 취합 결과는 열린 상태입니다.&quot;, _</span><span class="ln">               vbInformation</span><span class="ln"> </span><span class="ln">    End If</span><span class="ln"> </span><span class="ln">CleanExit:</span><span class="ln">    Application.CutCopyMode = False</span><span class="ln">    Application.DisplayAlerts = True</span><span class="ln">    Application.ScreenUpdating = True</span><span class="ln">    Exit Sub</span><span class="ln"> </span><span class="ln">ErrorHandler:</span><span class="ln">    MsgBox &quot;오류가 발생했습니다.&quot; &amp; vbCrLf &amp; _</span><span class="ln">           &quot;오류 내용: &quot; &amp; Err.Description, vbExclamation</span><span class="ln"> </span><span class="ln">    On Error Resume Next</span><span class="ln">    If Not sourceWB Is Nothing Then sourceWB.Close SaveChanges:=False</span><span class="ln">    On Error GoTo 0</span><span class="ln"> </span><span class="ln">    Resume CleanExit</span><span class="ln"> </span><span class="ln">End Sub</span></code></pre>
+      </div>
+    </section>
+    <div class="part"><span>PART 2</span>
+      <h3>데이터 정리 리본</h3>
+      <p>ERP에서 받은 지저분한 표를 버튼 네 개로 정리합니다. ①→②→③→④ 순서가 중요합니다.</p>
+    </div>
+    <section class="card ex" id="ex3">
+      <div class="ex-head">
+        <span class="num">03 · 준비</span>
+        <h2>데이터 정리 리본 만들기</h2>
+        <span class="tag">버튼 4개 · onAction 이름 · 모듈 1개</span>
+      </div>
+      <p class="desc">버튼 4개를 한 번에 만듭니다. 실습 파일 &#x27;데이터정리_실습데이터.xlsx&#x27;의 &#x27;거래내역&#x27; 시트에서 ①→②→③→④ 순서로 눌러 보세요.
+      </p>
+    </section>
+    <section class="card ex" id="ex4">
+      <div class="ex-head">
+        <span class="num">04 · 버튼 ①</span>
+        <h2>공백 제거</h2>
+        <span class="tag">btn_TrimSpaces · Trim · ChrW(160)</span>
+      </div>
+      <p class="desc">글자 앞뒤 공백, 두 칸 넘는 띄어쓰기, 웹에서 따라 들어온 특수 공백을 지웁니다.</p>
+      <div class="block">
+        <div class="bar"><span class="lbl p">PROMPT</span><span class="meta">프롬프트 (자세히) · 조건을 하나하나 적은 버전</span><button
+            class="copy" data-t="b9">복사</button></div>
+        <pre class="prompt" id="b9">Sub btn_TrimSpaces(control As IRibbonControl)
+    &#x27; TODO: 버튼을 눌렀을 때 할 일
+End Sub
+--
+이 리본 버튼을 클릭했을 때, 지금 보고 있는 시트의 데이터에서 공백을 정리하는 vba코드를 작성하세요.
+- 글자 앞뒤 공백을 지우고, 글자 사이 공백이 여러 칸이면 한 칸으로 줄인다
+- 웹·ERP에서 복사할 때 섞여 들어오는 &#x27;줄바꿈 없는 공백&#x27;(ChrW(160))도 지운다
+- 수식이 들어 있는 칸은 건드리지 않는다
+- 공백만 있던 칸은 완전히 비운다
+- 끝나면 정리한 칸 수를 메시지 상자로 알려 준다
+- 나는 VBA 입문자야. 줄마다 한글 주석을 달아 줘</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl cl">CLAUDE</span><span class="meta">짧은 프롬프트 · Claude에 이것만 붙여도 같은 코드가
+            나옵니다</span><button class="copy" data-t="b10">복사</button></div>
+        <pre class="prompt"
+          id="b10">리본 버튼 btn_TrimSpaces(control As IRibbonControl) VBA: 현재 시트 글자의 앞뒤·겹친 공백과 ChrW(160)을 정리. 수식 칸 제외, 처리 칸 수 MsgBox, 한글 주석.</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">31줄 · 리본 입구 + 공백제거</span><button class="copy"
+            data-t="b11">복사</button></div>
+        <pre class="code"
+          id="b11"><code><span class="ln">Public Sub btn_TrimSpaces(control As IRibbonControl)</span><span class="ln">    공백제거</span><span class="ln">End Sub</span><span class="ln"> </span><span class="ln">&#x27;--- ① 공백 제거 ---------------------------------------------------------</span><span class="ln">&#x27; 글자 앞뒤 공백을 지우고, 글자 사이 공백이 여러 칸이면 한 칸으로 줄인다.</span><span class="ln">&#x27; 웹·ERP에서 복사할 때 섞여 들어오는 &quot;줄바꿈 없는 공백&quot;(ChrW(160))도 지운다.</span><span class="ln">Public Sub 공백제거()</span><span class="ln">    Dim c As Range, before As String, after As String, n As Long</span><span class="ln">    If ActiveSheet.UsedRange.Cells.Count = 1 And IsEmpty(ActiveSheet.UsedRange.Value) Then Exit Sub</span><span class="ln"> </span><span class="ln">    Application.ScreenUpdating = False</span><span class="ln">    For Each c In ActiveSheet.UsedRange.Cells</span><span class="ln">        If Not c.HasFormula And VarType(c.Value) = vbString Then</span><span class="ln">            before = c.Value</span><span class="ln">            after = Replace(before, ChrW(160), &quot; &quot;)</span><span class="ln">            after = Application.WorksheetFunction.Trim(after)</span><span class="ln">            If after &lt;&gt; before Then</span><span class="ln">                If after = &quot;&quot; Then</span><span class="ln">                    c.ClearContents          &#x27; 공백만 있던 칸은 완전히 비운다</span><span class="ln">                Else</span><span class="ln">                    c.Value = after</span><span class="ln">                End If</span><span class="ln">                n = n + 1</span><span class="ln">            End If</span><span class="ln">        End If</span><span class="ln">    Next c</span><span class="ln">    Application.ScreenUpdating = True</span><span class="ln"> </span><span class="ln">    MsgBox &quot;공백을 정리한 칸: &quot; &amp; n &amp; &quot;개&quot;, vbInformation, &quot;① 공백 제거&quot;</span><span class="ln">End Sub</span></code></pre>
+      </div>
+    </section>
+    <section class="card ex" id="ex5">
+      <div class="ex-head">
+        <span class="num">05 · 버튼 ②</span>
+        <h2>빈 행 삭제</h2>
+        <span class="tag">btn_DeleteBlankRows · CountA · Rows.Delete</span>
+      </div>
+      <p class="desc">값이 하나도 없는 행을 지웁니다. 공백만 든 행은 &#x27;빈 행&#x27;이 아니라서 공백 제거를 먼저 해야 합니다.</p>
+      <div class="block">
+        <div class="bar"><span class="lbl p">PROMPT</span><span class="meta">프롬프트 (자세히) · 조건을 하나하나 적은 버전</span><button
+            class="copy" data-t="b12">복사</button></div>
+        <pre class="prompt" id="b12">Sub btn_DeleteBlankRows(control As IRibbonControl)
+    &#x27; TODO: 버튼을 눌렀을 때 할 일
+End Sub
+--
+이 리본 버튼을 클릭했을 때, 지금 보고 있는 시트에서 빈 행을 지우는 vba코드를 작성하세요.
+- 한 칸도 값이 없는 행만 지운다
+- 1행은 머리글이므로 남긴다
+- 행 번호가 꼬이지 않게 아래에서 위로 올라가며 지운다
+- 끝나면 지운 행 수를 메시지 상자로 알려 준다
+- 나는 VBA 입문자야. 줄마다 한글 주석을 달아 줘</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl cl">CLAUDE</span><span class="meta">짧은 프롬프트 · Claude에 이것만 붙여도 같은 코드가
+            나옵니다</span><button class="copy" data-t="b13">복사</button></div>
+        <pre class="prompt"
+          id="b13">리본 버튼 btn_DeleteBlankRows(control As IRibbonControl) VBA: 현재 시트에서 완전히 빈 행을 아래에서 위로 삭제. 1행 제외, 지운 행 수 MsgBox, 한글 주석.</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">25줄 · 리본 입구 + 빈행삭제</span><button class="copy"
+            data-t="b14">복사</button></div>
+        <pre class="code"
+          id="b14"><code><span class="ln">Public Sub btn_DeleteBlankRows(control As IRibbonControl)</span><span class="ln">    빈행삭제</span><span class="ln">End Sub</span><span class="ln"> </span><span class="ln">&#x27;--- ② 빈 행 삭제 --------------------------------------------------------</span><span class="ln">&#x27; 한 칸도 값이 없는 행을 지운다. 아래에서 위로 올라가며 지워야 행 번호가 꼬이지 않는다.</span><span class="ln">Public Sub 빈행삭제()</span><span class="ln">    Dim ws As Worksheet, firstRow As Long, lastRow As Long, r As Long, n As Long</span><span class="ln">    Set ws = ActiveSheet</span><span class="ln">    firstRow = ws.UsedRange.Row</span><span class="ln">    lastRow = firstRow + ws.UsedRange.Rows.Count - 1</span><span class="ln"> </span><span class="ln">    Application.ScreenUpdating = False</span><span class="ln">    For r = lastRow To firstRow + 1 Step -1           &#x27; 첫 행(머리글)은 남긴다</span><span class="ln">        If Application.WorksheetFunction.CountA(ws.Rows(r)) = 0 Then</span><span class="ln">            ws.Rows(r).Delete</span><span class="ln">            n = n + 1</span><span class="ln">        End If</span><span class="ln">    Next r</span><span class="ln">    Application.ScreenUpdating = True</span><span class="ln"> </span><span class="ln">    MsgBox &quot;지운 빈 행: &quot; &amp; n &amp; &quot;개&quot; &amp; vbCrLf &amp; _</span><span class="ln">           &quot;(공백만 들어 있는 행은 빈 행이 아닙니다. ① 공백 제거를 먼저 누르세요.)&quot;, _</span><span class="ln">           vbInformation, &quot;② 빈 행 삭제&quot;</span><span class="ln">End Sub</span></code></pre>
+      </div>
+    </section>
+    <section class="card ex" id="ex6">
+      <div class="ex-head">
+        <span class="num">06 · 버튼 ③</span>
+        <h2>텍스트 숫자 변환</h2>
+        <span class="tag">btn_TextToNumber · IsNumeric · CDbl</span>
+      </div>
+      <p class="desc">&#x27;1,200&#x27;처럼 글자로 저장된 숫자를 진짜 숫자로 바꿔 합계·정렬이 되게 합니다.</p>
+      <div class="block">
+        <div class="bar"><span class="lbl p">PROMPT</span><span class="meta">프롬프트 (자세히) · 조건을 하나하나 적은 버전</span><button
+            class="copy" data-t="b15">복사</button></div>
+        <pre class="prompt" id="b15">Sub btn_TextToNumber(control As IRibbonControl)
+    &#x27; TODO: 버튼을 눌렀을 때 할 일
+End Sub
+--
+이 리본 버튼을 클릭했을 때, 글자로 저장된 숫자를 진짜 숫자로 바꾸는 vba코드를 작성하세요.
+- &quot;1,200&quot;, &quot; 35&quot;, &quot;4500 &quot;처럼 쉼표·공백이 섞인 텍스트 숫자를 숫자로 바꿔 합계·정렬이 되게 한다
+- 1행 머리글과 수식 칸은 건드리지 않는다
+- 0으로 시작하는 코드(예: 00125)는 앞의 0이 사라지므로 바꾸지 않는다
+- 바꾼 칸은 천 단위 쉼표 서식(#,##0)으로 보이게 한다
+- 끝나면 바꾼 칸 수를 메시지 상자로 알려 준다
+- 나는 VBA 입문자야. 줄마다 한글 주석을 달아 줘</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl cl">CLAUDE</span><span class="meta">짧은 프롬프트 · Claude에 이것만 붙여도 같은 코드가
+            나옵니다</span><button class="copy" data-t="b16">복사</button></div>
+        <pre class="prompt"
+          id="b16">리본 버튼 btn_TextToNumber(control As IRibbonControl) VBA: 현재 시트의 텍스트 숫자(&quot;1,200&quot; 등)를 #,##0 숫자로 변환. 1행·수식·0으로 시작하는 코드 제외, 바꾼 칸 수 MsgBox, 한글 주석.</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">35줄 · 리본 입구 + 텍스트숫자변환</span><button
+            class="copy" data-t="b17">복사</button></div>
+        <pre class="code"
+          id="b17"><code><span class="ln">Public Sub btn_TextToNumber(control As IRibbonControl)</span><span class="ln">    텍스트숫자변환</span><span class="ln">End Sub</span><span class="ln"> </span><span class="ln">&#x27;--- ③ 텍스트 숫자 변환 --------------------------------------------------</span><span class="ln">&#x27; &quot;1,200&quot;처럼 글자로 저장된 숫자를 진짜 숫자로 바꿔 합계·정렬이 되게 한다.</span><span class="ln">&#x27; 0으로 시작하는 코드(예: 00125)는 숫자로 바꾸면 0이 사라지므로 그대로 둔다.</span><span class="ln">Public Sub 텍스트숫자변환()</span><span class="ln">    Dim ws As Worksheet, c As Range, s As String, n As Long, headerRow As Long</span><span class="ln">    Set ws = ActiveSheet</span><span class="ln">    headerRow = ws.UsedRange.Row</span><span class="ln"> </span><span class="ln">    Application.ScreenUpdating = False</span><span class="ln">    For Each c In ws.UsedRange.Cells</span><span class="ln">        If c.Row &gt; headerRow And Not c.HasFormula And VarType(c.Value) = vbString Then</span><span class="ln">            s = Replace(c.Value, ChrW(160), &quot;&quot;)</span><span class="ln">            s = Trim(Replace(s, &quot;,&quot;, &quot;&quot;))</span><span class="ln">            If Len(s) &gt; 0 And IsNumeric(s) Then</span><span class="ln">                If Not (Left(s, 1) = &quot;0&quot; And Len(s) &gt; 1 And InStr(s, &quot;.&quot;) = 0) Then</span><span class="ln">                    If InStr(s, &quot;.&quot;) &gt; 0 Then</span><span class="ln">                        c.NumberFormat = &quot;#,##0.##&quot;</span><span class="ln">                    Else</span><span class="ln">                        c.NumberFormat = &quot;#,##0&quot;</span><span class="ln">                    End If</span><span class="ln">                    c.HorizontalAlignment = xlGeneral   &#x27; 숫자는 오른쪽 정렬로 돌아간다</span><span class="ln">                    c.Value = CDbl(s)</span><span class="ln">                    n = n + 1</span><span class="ln">                End If</span><span class="ln">            End If</span><span class="ln">        End If</span><span class="ln">    Next c</span><span class="ln">    Application.ScreenUpdating = True</span><span class="ln"> </span><span class="ln">    MsgBox &quot;숫자로 바꾼 칸: &quot; &amp; n &amp; &quot;개&quot;, vbInformation, &quot;③ 텍스트 숫자 변환&quot;</span><span class="ln">End Sub</span></code></pre>
+      </div>
+    </section>
+    <section class="card ex" id="ex7">
+      <div class="ex-head">
+        <span class="num">07 · 버튼 ④</span>
+        <h2>중복 표시</h2>
+        <span class="tag">btn_MarkDuplicates · Collection · Interior.Color</span>
+      </div>
+      <p class="desc">모든 칸이 같은 행을 분홍색으로 칠합니다. 지우지는 않으니 눈으로 확인하고 지우세요.</p>
+      <div class="block">
+        <div class="bar"><span class="lbl p">PROMPT</span><span class="meta">프롬프트 (자세히) · 조건을 하나하나 적은 버전</span><button
+            class="copy" data-t="b18">복사</button></div>
+        <pre class="prompt" id="b18">Sub btn_MarkDuplicates(control As IRibbonControl)
+    &#x27; TODO: 버튼을 눌렀을 때 할 일
+End Sub
+--
+이 리본 버튼을 클릭했을 때, 지금 보고 있는 시트에서 중복 행을 표시하는 vba코드를 작성하세요.
+- 모든 칸의 값이 앞에 나온 행과 똑같으면 중복으로 본다
+- 처음 나온 행은 그대로 두고, 두 번째부터 행 전체를 분홍색(RGB 255,199,206)으로 칠한다. 지우지는 않는다
+- 다시 누르면 지난번 표시를 지우고 새로 칠한다
+- 빈 행은 비교하지 않는다
+- Mac 엑셀에서도 되도록 Scripting.Dictionary 대신 Collection을 쓴다
+- 끝나면 중복 행 수를 메시지 상자로 알려 준다
+- 나는 VBA 입문자야. 줄마다 한글 주석을 달아 줘</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl cl">CLAUDE</span><span class="meta">짧은 프롬프트 · Claude에 이것만 붙여도 같은 코드가
+            나옵니다</span><button class="copy" data-t="b19">복사</button></div>
+        <pre class="prompt"
+          id="b19">리본 버튼 btn_MarkDuplicates(control As IRibbonControl) VBA: 현재 시트에서 모든 칸이 같은 행을 두 번째부터 분홍색으로 표시(삭제 안 함, Collection 사용). 중복 행 수 MsgBox, 한글 주석.</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">48줄 · 리본 입구 + 중복표시</span><button class="copy"
+            data-t="b20">복사</button></div>
+        <pre class="code"
+          id="b20"><code><span class="ln">Public Sub btn_MarkDuplicates(control As IRibbonControl)</span><span class="ln">    중복표시</span><span class="ln">End Sub</span><span class="ln"> </span><span class="ln">&#x27;--- ④ 중복 표시 ---------------------------------------------------------</span><span class="ln">&#x27; 모든 칸의 값이 앞 행과 똑같은 행을 분홍색으로 칠한다. 지우지는 않는다.</span><span class="ln">&#x27; 처음 나온 행은 그대로 두고, 두 번째부터 칠한다.</span><span class="ln">&#x27; (영문 대소문자는 같은 글자로 본다. 예: ABC와 abc)</span><span class="ln">Public Sub 중복표시()</span><span class="ln">    Dim ws As Worksheet, seen As New Collection</span><span class="ln">    Dim firstRow As Long, lastRow As Long, firstCol As Long, lastCol As Long</span><span class="ln">    Dim r As Long, col As Long, key As String, n As Long, isDup As Boolean</span><span class="ln">    Set ws = ActiveSheet</span><span class="ln">    firstRow = ws.UsedRange.Row</span><span class="ln">    lastRow = firstRow + ws.UsedRange.Rows.Count - 1</span><span class="ln">    firstCol = ws.UsedRange.Column</span><span class="ln">    lastCol = firstCol + ws.UsedRange.Columns.Count - 1</span><span class="ln">    If lastRow &lt;= firstRow Then Exit Sub</span><span class="ln"> </span><span class="ln">    Application.ScreenUpdating = False</span><span class="ln">    &#x27; 지난번에 칠한 표시를 지우고 새로 칠한다</span><span class="ln">    ws.Range(ws.Cells(firstRow + 1, firstCol), ws.Cells(lastRow, lastCol)).Interior.Pattern = xlNone</span><span class="ln"> </span><span class="ln">    For r = firstRow + 1 To lastRow</span><span class="ln">        If Application.WorksheetFunction.CountA(ws.Rows(r)) &gt; 0 Then</span><span class="ln">            key = &quot;&quot;</span><span class="ln">            For col = firstCol To lastCol</span><span class="ln">                key = key &amp; CStr(ws.Cells(r, col).Value) &amp; vbTab</span><span class="ln">            Next col</span><span class="ln"> </span><span class="ln">            isDup = False</span><span class="ln">            On Error Resume Next</span><span class="ln">            seen.Add r, key                     &#x27; 이미 있는 key면 오류가 난다 = 중복</span><span class="ln">            If Err.Number &lt;&gt; 0 Then isDup = True</span><span class="ln">            Err.Clear</span><span class="ln">            On Error GoTo 0</span><span class="ln"> </span><span class="ln">            If isDup Then</span><span class="ln">                ws.Range(ws.Cells(r, firstCol), ws.Cells(r, lastCol)).Interior.Color = RGB(255, 199, 206)</span><span class="ln">                n = n + 1</span><span class="ln">            End If</span><span class="ln">        End If</span><span class="ln">    Next r</span><span class="ln">    Application.ScreenUpdating = True</span><span class="ln"> </span><span class="ln">    MsgBox &quot;중복 행: &quot; &amp; n &amp; &quot;개 (분홍색으로 표시)&quot; &amp; vbCrLf &amp; _</span><span class="ln">           &quot;①·③을 먼저 누르면 숨어 있던 중복까지 찾습니다.&quot;, vbInformation, &quot;④ 중복 표시&quot;</span><span class="ln">End Sub</span></code></pre>
+      </div>
+    </section>
+    <div class="part"><span>PART 3</span>
+      <h3>출력 리본</h3>
+      <p>토글버튼과 체크박스로 인쇄 모양을 바꾸고, 시트별 PDF 저장과 이메일 발송까지 버튼 하나로 합니다.</p>
+    </div>
+    <section class="card ex" id="ex8">
+      <div class="ex-head">
+        <span class="num">08 · 준비</span>
+        <h2>출력 리본 만들기</h2>
+        <span class="tag">토글 · 체크박스 · 버튼 · 모듈 1개</span>
+      </div>
+      <p class="desc">토글버튼·체크박스·버튼을 하나씩 만듭니다. 실습 파일 &#x27;인쇄PDF_실습파일.xlsx&#x27;에서 시트마다 Ctrl+P로 쪽수를 보며 해 보세요.</p>
+    </section>
+    <section class="card ex" id="ex9">
+      <div class="ex-head">
+        <span class="num">09 · 토글</span>
+        <h2>가로 방향 토글</h2>
+        <span class="tag">toggleButton · pressed · PageSetup.Orientation</span>
+      </div>
+      <p class="desc">토글을 누르면 지금 시트가 가로 인쇄로, 다시 누르면 세로로 바뀝니다.</p>
+      <div class="block">
+        <div class="bar"><span class="lbl p">PROMPT</span><span class="meta">프롬프트 (자세히) · 조건을 하나하나 적은 버전</span><button
+            class="copy" data-t="b24">복사</button></div>
+        <pre class="prompt" id="b24">Sub tglLandscape(control As IRibbonControl, pressed As Boolean)
+    &#x27; TODO: 눌림·체크 상태(pressed)에 따라 할 일
+End Sub
+--
+이 리본 토글버튼을 눌렀을 때, 지금 보고 있는 시트의 인쇄 방향을 바꾸는 vba코드를 작성하세요.
+- pressed가 True면 가로, False면 세로
+- 바꾼 결과를 상태 표시줄에 &#x27;시트이름: 가로 방향&#x27;처럼 보여 준다
+- 프린터가 없어 페이지 설정이 안 되면, &#x27;Microsoft Print to PDF&#x27;를 켜라는 안내 메시지를 띄운다
+- 나는 VBA 입문자야. 줄마다 한글 주석을 달아 줘</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl cl">CLAUDE</span><span class="meta">짧은 프롬프트 · Claude에 이것만 붙여도 같은 코드가
+            나옵니다</span><button class="copy" data-t="b25">복사</button></div>
+        <pre class="prompt"
+          id="b25">리본 토글 tglLandscape(control As IRibbonControl, pressed As Boolean) VBA: pressed면 현재 시트를 가로, 아니면 세로 인쇄로. 상태 표시줄 안내, 프린터 없으면 오류 안내, 한글 주석.</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">26줄 · 리본 입구 + 가로세로설정 + 프린터안내</span><button
+            class="copy" data-t="b26">복사</button></div>
+        <pre class="code"
+          id="b26"><code><span class="ln">&#x27;--- 리본이 부르는 입구 ---------------------------------------------------</span><span class="ln">Public Sub tglLandscape(control As IRibbonControl, pressed As Boolean)</span><span class="ln">    가로세로설정 pressed</span><span class="ln">End Sub</span><span class="ln"> </span><span class="ln">&#x27;--- ① 가로·세로 바꾸기 -----------------------------------------------------</span><span class="ln">&#x27; 토글이 눌리면 가로, 풀리면 세로로 바꾼다.</span><span class="ln">Public Sub 가로세로설정(ByVal landscape As Boolean)</span><span class="ln">    On Error GoTo ErrHandler</span><span class="ln">    If landscape Then</span><span class="ln">        ActiveSheet.PageSetup.Orientation = xlLandscape</span><span class="ln">    Else</span><span class="ln">        ActiveSheet.PageSetup.Orientation = xlPortrait</span><span class="ln">    End If</span><span class="ln">    Application.StatusBar = &quot;&#x27;&quot; &amp; ActiveSheet.Name &amp; &quot;&#x27; 시트: &quot; &amp; IIf(landscape, &quot;가로&quot;, &quot;세로&quot;) &amp; &quot; 방향&quot;</span><span class="ln">    Exit Sub</span><span class="ln">ErrHandler:</span><span class="ln">    MsgBox 프린터안내(), vbExclamation, &quot;① 가로 방향&quot;</span><span class="ln">End Sub</span><span class="ln"> </span><span class="ln">Public Function 프린터안내() As String</span><span class="ln">    프린터안내 = &quot;페이지 설정을 바꾸지 못했습니다.&quot; &amp; vbCrLf &amp; _</span><span class="ln">                 &quot;컴퓨터에 프린터가 하나도 없으면 생기는 오류입니다.&quot; &amp; vbCrLf &amp; _</span><span class="ln">                 &quot;Windows 설정 → 블루투스 및 장치 → 프린터 및 스캐너에서&quot; &amp; vbCrLf &amp; _</span><span class="ln">                 &quot;&#x27;Microsoft Print to PDF&#x27;를 추가하거나 기본 프린터로 지정한 뒤 다시 누르세요.&quot;</span><span class="ln">End Function</span></code></pre>
+      </div>
+    </section>
+    <section class="card ex" id="ex10">
+      <div class="ex-head">
+        <span class="num">10 · 체크박스</span>
+        <h2>한 페이지에 맞추기</h2>
+        <span class="tag">checkBox · Zoom · FitToPages</span>
+      </div>
+      <p class="desc">체크하면 시트 전체가 종이 한 장에, 풀면 원래 크기(100%)로 돌아갑니다.</p>
+      <div class="block">
+        <div class="bar"><span class="lbl p">PROMPT</span><span class="meta">프롬프트 (자세히) · 조건을 하나하나 적은 버전</span><button
+            class="copy" data-t="b27">복사</button></div>
+        <pre class="prompt" id="b27">Sub chkFitOnePage(control As IRibbonControl, pressed As Boolean)
+    &#x27; TODO: 눌림·체크 상태(pressed)에 따라 할 일
+End Sub
+--
+이 리본 체크박스를 눌렀을 때, 지금 보고 있는 시트를 한 페이지에 맞춰 인쇄되게 하는 vba코드를 작성하세요.
+- 체크하면 가로 1쪽 × 세로 1쪽에 맞춘다 (Zoom = False, FitToPagesWide·Tall = 1)
+- 모듈 하나에 통째로 붙여 넣으면 바로 되게, 빠진 부분 없이 전부 써 줘
+- 체크를 풀면 원래 크기(100%)로 되돌린다
+- 바꾼 결과를 상태 표시줄에 보여 준다
+- 오류가 나면 내가 뭘 하면 되는지 쉬운 말로 알려 줘 (예: 프린터가 없을 때)
+- 나는 VBA 입문자야. 줄마다 한글 주석을 달아 줘</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl cl">CLAUDE</span><span class="meta">짧은 프롬프트 · Claude에 이것만 붙여도 같은 코드가
+            나옵니다</span><button class="copy" data-t="b28">복사</button></div>
+        <pre class="prompt"
+          id="b28">리본 체크박스 chkFitOnePage(control As IRibbonControl, pressed As Boolean) VBA: 체크면 현재 시트를 가로 1쪽×세로 1쪽에 맞추고, 해제면 100%로. 프린터 없으면 오류 안내, 한글 주석.</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">29줄 · 리본 입구 + 한페이지맞추기 + 프린터안내 (09 코드와 같은 모듈에
+            넣으면 프린터안내는 하나만 남기세요)</span><button class="copy" data-t="b29">복사</button></div>
+        <pre class="code"
+          id="b29"><code><span class="ln">Public Sub chkFitOnePage(control As IRibbonControl, pressed As Boolean)</span><span class="ln">    한페이지맞추기 pressed</span><span class="ln">End Sub</span><span class="ln"> </span><span class="ln">&#x27;--- ② 한 페이지에 맞추기 ---------------------------------------------------</span><span class="ln">&#x27; 체크하면 시트 전체를 가로 1쪽 × 세로 1쪽에 맞추고, 풀면 100% 크기로 되돌린다.</span><span class="ln">Public Sub 한페이지맞추기(ByVal fit As Boolean)</span><span class="ln">    On Error GoTo ErrHandler</span><span class="ln">    With ActiveSheet.PageSetup</span><span class="ln">        If fit Then</span><span class="ln">            .Zoom = False                      &#x27; 배율 대신 &#x27;쪽 수에 맞추기&#x27;를 쓴다</span><span class="ln">            .FitToPagesWide = 1                &#x27; 가로 1쪽</span><span class="ln">            .FitToPagesTall = 1                &#x27; 세로 1쪽</span><span class="ln">        Else</span><span class="ln">            .Zoom = 100                        &#x27; 원래 크기</span><span class="ln">        End If</span><span class="ln">    End With</span><span class="ln">    Application.StatusBar = &quot;&#x27;&quot; &amp; ActiveSheet.Name &amp; &quot;&#x27; 시트: &quot; &amp; IIf(fit, &quot;한 페이지에 맞춤&quot;, &quot;100% 크기&quot;)</span><span class="ln">    Exit Sub</span><span class="ln">ErrHandler:</span><span class="ln">    MsgBox 프린터안내(), vbExclamation, &quot;② 한 페이지에 맞추기&quot;</span><span class="ln">End Sub</span><span class="ln"> </span><span class="ln">Public Function 프린터안내() As String</span><span class="ln">    프린터안내 = &quot;페이지 설정을 바꾸지 못했습니다.&quot; &amp; vbCrLf &amp; _</span><span class="ln">                 &quot;컴퓨터에 프린터가 하나도 없으면 생기는 오류입니다.&quot; &amp; vbCrLf &amp; _</span><span class="ln">                 &quot;Windows 설정 → 블루투스 및 장치 → 프린터 및 스캐너에서&quot; &amp; vbCrLf &amp; _</span><span class="ln">                 &quot;&#x27;Microsoft Print to PDF&#x27;를 추가하거나 기본 프린터로 지정한 뒤 다시 누르세요.&quot;</span><span class="ln">End Function</span></code></pre>
+      </div>
+    </section>
+    <section class="card ex" id="ex11">
+      <div class="ex-head">
+        <span class="num">11 · 버튼</span>
+        <h2>시트별로 PDF 저장</h2>
+        <span class="tag">SelectedSheets · FileDialog · ExportAsFixedFormat</span>
+      </div>
+      <p class="desc">시트마다 PDF를 한 개씩 만듭니다. Ctrl로 시트 탭을 골라 누르면 고른 시트만 저장합니다.</p>
+      <div class="block">
+        <div class="bar"><span class="lbl p">PROMPT</span><span class="meta">프롬프트 (자세히) · 조건을 하나하나 적은 버전</span><button
+            class="copy" data-t="b30">복사</button></div>
+        <pre class="prompt" id="b30">Sub btn_SheetsToPdf(control As IRibbonControl)
+    &#x27; TODO: 버튼을 눌렀을 때 할 일
+End Sub
+--
+이 리본 버튼을 클릭했을 때, 시트마다 PDF 파일을 하나씩 저장하는 vba코드를 작성하세요.
+- Ctrl로 시트를 여러 개 골랐으면 고른 시트만, 아니면 보이는 시트 전부
+- 저장할 폴더는 폴더 선택 창으로 고르고, 처음에는 이 파일이 있는 폴더를 보여 준다
+- 파일 이름은 &#x27;통합문서이름_시트이름.pdf&#x27;, 파일 이름에 못 쓰는 글자는 _로 바꾼다
+- 값이 없는 빈 시트는 건너뛴다
+- 시트가 묶여 있으면 묶음을 풀고 한 장씩 저장한다
+- 저장하지 못한 시트는 이유와 함께 모아서 알려 준다
+- 끝나면 저장한 개수를 알려 주고 &#x27;폴더를 열까요?&#x27;를 묻는다
+- 나는 VBA 입문자야. 줄마다 한글 주석을 달아 줘</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl cl">CLAUDE</span><span class="meta">짧은 프롬프트 · Claude에 이것만 붙여도 같은 코드가
+            나옵니다</span><button class="copy" data-t="b31">복사</button></div>
+        <pre class="prompt"
+          id="b31">리본 버튼 btn_SheetsToPdf(control As IRibbonControl) VBA: 고른 시트(없으면 보이는 시트 전부)를 시트마다 &#x27;통합문서명_시트명.pdf&#x27;로 저장. 폴더 선택 창, 빈 시트 건너뜀, 끝나면 개수 알림·폴더 열기, 한글 주석.</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">86줄 · 리본 입구 + 시트별PDF저장 + 안전한이름</span><button
+            class="copy" data-t="b32">복사</button></div>
+        <pre class="code"
+          id="b32"><code><span class="ln">Public Sub btn_SheetsToPdf(control As IRibbonControl)</span><span class="ln">    시트별PDF저장</span><span class="ln">End Sub</span><span class="ln"> </span><span class="ln">&#x27;--- ③ 시트별로 PDF 저장 ----------------------------------------------------</span><span class="ln">&#x27; 시트마다 PDF 파일을 하나씩 만든다. 파일 이름: 통합문서이름_시트이름.pdf</span><span class="ln">&#x27; Ctrl을 누른 채 시트 탭을 여러 개 골랐으면 고른 시트만, 아니면 보이는 시트 전부.</span><span class="ln">&#x27; 값이 하나도 없는 시트는 건너뛴다. 각 시트의 가로·세로·맞춤 설정이 그대로 PDF에 반영된다.</span><span class="ln">Public Sub 시트별PDF저장()</span><span class="ln">    Dim wb As Workbook, ws As Worksheet, sh As Object</span><span class="ln">    Dim names As New Collection, nm As Variant</span><span class="ln">    Dim folder As String, baseName As String, filePath As String</span><span class="ln">    Dim okCnt As Long, skipCnt As Long, failList As String</span><span class="ln"> </span><span class="ln">    Set wb = ActiveWorkbook</span><span class="ln"> </span><span class="ln">    &#x27; 1) 저장할 시트 고르기</span><span class="ln">    If ActiveWindow.SelectedSheets.Count &gt; 1 Then</span><span class="ln">        For Each sh In ActiveWindow.SelectedSheets</span><span class="ln">            If TypeOf sh Is Worksheet Then names.Add sh.Name</span><span class="ln">        Next sh</span><span class="ln">    Else</span><span class="ln">        For Each ws In wb.Worksheets</span><span class="ln">            If ws.Visible = xlSheetVisible Then names.Add ws.Name</span><span class="ln">        Next ws</span><span class="ln">    End If</span><span class="ln">    If names.Count = 0 Then</span><span class="ln">        MsgBox &quot;PDF로 저장할 시트가 없습니다.&quot;, vbExclamation, &quot;③ 시트별로 PDF 저장&quot;</span><span class="ln">        Exit Sub</span><span class="ln">    End If</span><span class="ln"> </span><span class="ln">    &#x27; 2) 저장할 폴더 고르기 (처음에는 이 파일이 있는 폴더를 보여 준다)</span><span class="ln">    With Application.FileDialog(msoFileDialogFolderPicker)</span><span class="ln">        .Title = &quot;PDF를 저장할 폴더를 고르세요 (&quot; &amp; names.Count &amp; &quot;개 시트)&quot;</span><span class="ln">        If wb.Path &lt;&gt; &quot;&quot; Then .InitialFileName = wb.Path &amp; &quot;\&quot;</span><span class="ln">        If .Show &lt;&gt; -1 Then Exit Sub           &#x27; 취소</span><span class="ln">        folder = .SelectedItems(1)</span><span class="ln">    End With</span><span class="ln">    If Right(folder, 1) &lt;&gt; &quot;\&quot; Then folder = folder &amp; &quot;\&quot;</span><span class="ln"> </span><span class="ln">    &#x27; 3) 파일 이름 앞부분: 통합문서 이름에서 확장자를 뺀다</span><span class="ln">    baseName = wb.Name</span><span class="ln">    If InStrRev(baseName, &quot;.&quot;) &gt; 0 Then baseName = Left(baseName, InStrRev(baseName, &quot;.&quot;) - 1)</span><span class="ln"> </span><span class="ln">    &#x27; 4) 시트 묶음을 풀고 한 장씩 저장 (묶인 채 저장하면 묶음 전체가 한 파일에 들어간다)</span><span class="ln">    wb.Worksheets(names(1)).Select</span><span class="ln">    Application.ScreenUpdating = False</span><span class="ln">    For Each nm In names</span><span class="ln">        Set ws = wb.Worksheets(nm)</span><span class="ln">        If Application.WorksheetFunction.CountA(ws.UsedRange) = 0 Then</span><span class="ln">            skipCnt = skipCnt + 1                  &#x27; 빈 시트는 건너뛴다</span><span class="ln">        Else</span><span class="ln">            filePath = folder &amp; 안전한이름(baseName &amp; &quot;_&quot; &amp; ws.Name) &amp; &quot;.pdf&quot;</span><span class="ln">            On Error Resume Next</span><span class="ln">            ws.ExportAsFixedFormat Type:=xlTypePDF, Filename:=filePath, _</span><span class="ln">                Quality:=xlQualityStandard, IgnorePrintAreas:=False, OpenAfterPublish:=False</span><span class="ln">            If Err.Number = 0 Then</span><span class="ln">                okCnt = okCnt + 1</span><span class="ln">            Else</span><span class="ln">                failList = failList &amp; vbCrLf &amp; &quot;  - &quot; &amp; ws.Name &amp; &quot; (&quot; &amp; Err.Description &amp; &quot;)&quot;</span><span class="ln">            End If</span><span class="ln">            Err.Clear</span><span class="ln">            On Error GoTo 0</span><span class="ln">        End If</span><span class="ln">    Next nm</span><span class="ln">    Application.ScreenUpdating = True</span><span class="ln"> </span><span class="ln">    &#x27; 5) 결과 알리기</span><span class="ln">    Dim msg As String</span><span class="ln">    msg = &quot;PDF &quot; &amp; okCnt &amp; &quot;개를 저장했습니다.&quot; &amp; vbCrLf &amp; &quot;폴더: &quot; &amp; folder</span><span class="ln">    If skipCnt &gt; 0 Then msg = msg &amp; vbCrLf &amp; &quot;빈 시트 &quot; &amp; skipCnt &amp; &quot;개는 건너뛰었습니다.&quot;</span><span class="ln">    If failList &lt;&gt; &quot;&quot; Then msg = msg &amp; vbCrLf &amp; vbCrLf &amp; &quot;저장하지 못한 시트 (같은 PDF가 열려 있으면 닫고 다시 하세요):&quot; &amp; failList</span><span class="ln">    If MsgBox(msg &amp; vbCrLf &amp; vbCrLf &amp; &quot;폴더를 열까요?&quot;, vbYesNo + vbInformation, &quot;③ 시트별로 PDF 저장&quot;) = vbYes Then</span><span class="ln">        Shell &quot;explorer.exe &quot;&quot;&quot; &amp; folder &amp; &quot;&quot;&quot;&quot;, vbNormalFocus</span><span class="ln">    End If</span><span class="ln">End Sub</span><span class="ln"> </span><span class="ln">&#x27;--- 도우미 ----------------------------------------------------------------</span><span class="ln">&#x27; 파일 이름에 쓸 수 없는 글자(\ / : * ? &quot; &lt; &gt; |)를 _로 바꾼다.</span><span class="ln">Private Function 안전한이름(ByVal s As String) As String</span><span class="ln">    Dim ch As Variant</span><span class="ln">    For Each ch In Array(&quot;\&quot;, &quot;/&quot;, &quot;:&quot;, &quot;*&quot;, &quot;?&quot;, &quot;&quot;&quot;&quot;, &quot;&lt;&quot;, &quot;&gt;&quot;, &quot;|&quot;)</span><span class="ln">        s = Replace(s, ch, &quot;_&quot;)</span><span class="ln">    Next ch</span><span class="ln">    안전한이름 = Trim(s)</span><span class="ln">End Function</span></code></pre>
+      </div>
+    </section>
+    <section class="card ex" id="ex12">
+      <div class="ex-head">
+        <span class="num">12 · 버튼</span>
+        <h2>이메일 한 번에 보내기</h2>
+        <span class="tag">네이버 환경설정 → POP3/IMAP 설정</span>
+      </div>
+      <p class="desc">시트의 A열(주소)·B열(제목)·C열(내용)을 읽어 네이버 메일로 보냅니다. 코드 맨 위 &#x27;여기만 수정하세요&#x27; 부분에 본인 계정과 앱 비밀번호를 넣으세요.
+      </p>
+      <div class="block">
+        <div class="bar"><span class="lbl p">PROMPT</span><span class="meta">프롬프트 · ChatGPT·Claude 어디에 붙여도
+            됩니다</span><button class="copy" data-t="b35">복사</button></div>
+        <pre class="prompt" id="b35">현재 시트에는 메일 발송에 필요한 데이터가 작성되어 있어.
+A열: 이메일 주소, B열: 메일 제목, C열: 메일 내용
+네이버 SMTP를 사용해서 메일을 발송할거야.
+***환경변수는 다음과 같아.
+계정 정보
+아이디 : yessoee
+비밀번호 : 애플리케이션 비밀번호
+서버 명
+POP 서버명 : pop.naver.com
+SMTP 서버명 : smtp.naver.com
+포트 정보
+POP 포트 : 995, 보안연결(SSL) 필요
+SMTP 포트 : 465, 보안 연결(SSL) 필요
+
+***2단계 인증 비밀번호: ************ (본인 앱 비밀번호) 이거 확인해줘.
+___
+추가로 내가 무엇을 더 알려줘야 하나?
+나는 VBA 완전 입문자야. 반드시 검토가 필요한 항목만 표로 알기 쉽게 정리해줘.
+나머지 항목은 일반적인 기본값으로 처리하고, 표 아래에 간단히 안내해줘.
+내가 복사·붙여넣기하여 답변할 수 있도록 작성 예시도 제공해줘.
+먼저 요구사항을 확인하고 검토한 후, 코드 작성을 시작해.
+</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">107줄</span><button class="copy"
+            data-t="b36">복사</button></div>
+        <pre class="code"
+          id="b36"><code><span class="ln">Option Explicit</span><span class="ln"> </span><span class="ln">&#x27;========= 여기만 수정하세요! =============</span><span class="ln">Const SMTP_USER As String = &quot;yessoee&quot;                    &#x27; 네이버 아이디</span><span class="ln">Const SMTP_PASS As String = &quot;여기에_애플리케이션_비밀번호&quot;   &#x27; 네이버 2단계 인증 애플리케이션 비밀번호</span><span class="ln">Const FROM_ADDR As String = &quot;yessoee@naver.com&quot;          &#x27; 보내는 사람 주소 (로그인 계정과 같아야 함)</span><span class="ln">Const FROM_NAME As String = &quot;유익상&quot;                      &#x27; 보내는 사람 표시 이름</span><span class="ln">Const START_ROW As Long = 2                              &#x27; 데이터 시작 행 (1행은 제목줄)</span><span class="ln">Const WAIT_SEC As Long = 2                               &#x27; 발송 간격(초)</span><span class="ln">&#x27;======================================</span><span class="ln"> </span><span class="ln">Sub 네이버메일발송()</span><span class="ln">    Dim ws As Worksheet: Set ws = ActiveSheet</span><span class="ln">    Dim lastRow As Long, r As Long</span><span class="ln">    Dim toAddr As String, subj As String, body As String</span><span class="ln">    Dim total As Long, okCnt As Long, failCnt As Long, skipCnt As Long</span><span class="ln"> </span><span class="ln">    lastRow = ws.Cells(ws.Rows.Count, &quot;A&quot;).End(xlUp).Row</span><span class="ln">    If lastRow &lt; START_ROW Then</span><span class="ln">        MsgBox &quot;보낼 데이터가 없습니다.&quot;, vbExclamation</span><span class="ln">        Exit Sub</span><span class="ln">    End If</span><span class="ln"> </span><span class="ln">    &#x27; 보낼 건수 세기 (이메일이 있고, 아직 성공하지 않은 행)</span><span class="ln">    For r = START_ROW To lastRow</span><span class="ln">        If Trim(ws.Cells(r, &quot;A&quot;).Value) &lt;&gt; &quot;&quot; And Left(ws.Cells(r, &quot;D&quot;).Value, 2) &lt;&gt; &quot;성공&quot; Then total = total + 1</span><span class="ln">    Next r</span><span class="ln">    If total = 0 Then</span><span class="ln">        MsgBox &quot;새로 보낼 메일이 없습니다. (모두 발송 완료)&quot;, vbInformation</span><span class="ln">        Exit Sub</span><span class="ln">    End If</span><span class="ln">    If MsgBox(&quot;총 &quot; &amp; total &amp; &quot;건을 발송합니다. 진행할까요?&quot;, vbYesNo + vbQuestion) &lt;&gt; vbYes Then Exit Sub</span><span class="ln"> </span><span class="ln">    If ws.Range(&quot;D1&quot;).Value = &quot;&quot; Then ws.Range(&quot;D1&quot;).Value = &quot;발송결과&quot;</span><span class="ln">    Application.Cursor = xlWait</span><span class="ln"> </span><span class="ln">    For r = START_ROW To lastRow</span><span class="ln">        toAddr = Trim(ws.Cells(r, &quot;A&quot;).Value)</span><span class="ln">        subj = CStr(ws.Cells(r, &quot;B&quot;).Value)</span><span class="ln">        body = Replace(CStr(ws.Cells(r, &quot;C&quot;).Value), vbLf, vbCrLf)   &#x27; 셀 줄바꿈 유지</span><span class="ln"> </span><span class="ln">        If toAddr = &quot;&quot; Then</span><span class="ln">            &#x27; 빈 행은 건너뜀</span><span class="ln">        ElseIf Left(ws.Cells(r, &quot;D&quot;).Value, 2) = &quot;성공&quot; Then</span><span class="ln">            skipCnt = skipCnt + 1</span><span class="ln">        ElseIf Not toAddr Like &quot;?*@?*.?*&quot; Then</span><span class="ln">            ws.Cells(r, &quot;D&quot;).Value = &quot;실패 &quot; &amp; Format(Now, &quot;yyyy-mm-dd hh:nn:ss&quot;) &amp; &quot; (이메일 형식 오류)&quot;</span><span class="ln">            failCnt = failCnt + 1</span><span class="ln">        Else</span><span class="ln">            Application.StatusBar = &quot;메일 발송 중... &quot; &amp; (okCnt + failCnt + 1) &amp; &quot; / &quot; &amp; total &amp; &quot;  &quot; &amp; toAddr</span><span class="ln">            Dim errMsg As String</span><span class="ln">            errMsg = SendNaverMail(toAddr, subj, body)</span><span class="ln">            If errMsg = &quot;&quot; Then</span><span class="ln">                ws.Cells(r, &quot;D&quot;).Value = &quot;성공 &quot; &amp; Format(Now, &quot;yyyy-mm-dd hh:nn:ss&quot;)</span><span class="ln">                okCnt = okCnt + 1</span><span class="ln">            Else</span><span class="ln">                ws.Cells(r, &quot;D&quot;).Value = &quot;실패 &quot; &amp; Format(Now, &quot;yyyy-mm-dd hh:nn:ss&quot;) &amp; &quot; (&quot; &amp; errMsg &amp; &quot;)&quot;</span><span class="ln">                failCnt = failCnt + 1</span><span class="ln">            End If</span><span class="ln">            DoEvents</span><span class="ln">            Application.Wait Now + TimeSerial(0, 0, WAIT_SEC)   &#x27; 스팸 차단 방지용 간격</span><span class="ln">        End If</span><span class="ln">    Next r</span><span class="ln"> </span><span class="ln">    Application.StatusBar = False</span><span class="ln">    Application.Cursor = xlDefault</span><span class="ln">    MsgBox &quot;발송 완료&quot; &amp; vbCrLf &amp; _</span><span class="ln">           &quot;성공: &quot; &amp; okCnt &amp; &quot;건&quot; &amp; vbCrLf &amp; _</span><span class="ln">           &quot;실패: &quot; &amp; failCnt &amp; &quot;건&quot; &amp; vbCrLf &amp; _</span><span class="ln">           &quot;건너뜀(이미 성공): &quot; &amp; skipCnt &amp; &quot;건&quot;, vbInformation</span><span class="ln">End Sub</span><span class="ln"> </span><span class="ln">&#x27; 메일 1건 발송. 성공하면 &quot;&quot; , 실패하면 오류 내용을 돌려줌</span><span class="ln">Private Function SendNaverMail(toAddr As String, subj As String, body As String) As String</span><span class="ln">    Const CFG As String = &quot;http://schemas.microsoft.com/cdo/configuration/&quot;</span><span class="ln">    Dim msg As Object, conf As Object</span><span class="ln"> </span><span class="ln">    On Error GoTo Fail</span><span class="ln">    Set conf = CreateObject(&quot;CDO.Configuration&quot;)</span><span class="ln">    With conf.Fields</span><span class="ln">        .Item(CFG &amp; &quot;sendusing&quot;) = 2                    &#x27; 외부 SMTP 서버 사용</span><span class="ln">        .Item(CFG &amp; &quot;smtpserver&quot;) = &quot;smtp.naver.com&quot;</span><span class="ln">        .Item(CFG &amp; &quot;smtpserverport&quot;) = 465</span><span class="ln">        .Item(CFG &amp; &quot;smtpusessl&quot;) = True                &#x27; SSL 보안 연결</span><span class="ln">        .Item(CFG &amp; &quot;smtpauthenticate&quot;) = 1             &#x27; 아이디/비밀번호 인증</span><span class="ln">        .Item(CFG &amp; &quot;sendusername&quot;) = SMTP_USER</span><span class="ln">        .Item(CFG &amp; &quot;sendpassword&quot;) = SMTP_PASS</span><span class="ln">        .Item(CFG &amp; &quot;smtpconnectiontimeout&quot;) = 30</span><span class="ln">        .Update</span><span class="ln">    End With</span><span class="ln"> </span><span class="ln">    Set msg = CreateObject(&quot;CDO.Message&quot;)</span><span class="ln">    With msg</span><span class="ln">        Set .Configuration = conf</span><span class="ln">        .BodyPart.Charset = &quot;utf-8&quot;                     &#x27; 한글 깨짐 방지</span><span class="ln">        .From = &quot;&quot;&quot;&quot; &amp; FROM_NAME &amp; &quot;&quot;&quot; &lt;&quot; &amp; FROM_ADDR &amp; &quot;&gt;&quot;</span><span class="ln">        .To = toAddr</span><span class="ln">        .Subject = subj</span><span class="ln">        .TextBody = body</span><span class="ln">        .Send</span><span class="ln">    End With</span><span class="ln">    SendNaverMail = &quot;&quot;</span><span class="ln">    Exit Function</span><span class="ln"> </span><span class="ln">Fail:</span><span class="ln">    SendNaverMail = Err.Description</span><span class="ln">End Function</span></code></pre>
+      </div>
+    </section>
+    <div class="part"><span>PART 4</span>
+      <h3>AI활용</h3>
+      <p>드롭다운으로 AI·웹사이트를 골라 열고, 홈페이지 바로가기 버튼을 만듭니다.</p>
+    </div>
+    <section class="card ex" id="ex13">
+      <div class="ex-head">
+        <span class="num">13 · 드롭다운</span>
+        <h2>웹사이트 바로가기</h2>
+        <span class="tag">dropDown · id · FollowHyperlink</span>
+      </div>
+      <p class="desc">드롭다운에서 고른 항목의 id(gemini·youtube·google)에 따라 해당 웹사이트를 엽니다. RibBuilder에서 항목 id를 프롬프트와 똑같이 넣으세요.</p>
+      <div class="block">
+        <div class="bar"><span class="lbl p">PROMPT</span><span class="meta">프롬프트 · ChatGPT·Claude 어디에 붙여도
+            됩니다</span><button class="copy" data-t="b33">복사</button></div>
+        <pre class="prompt" id="b33">Sub dd_Website(control As IRibbonControl, id As String, index As Integer)
+&#x27; TODO: 선택된 항목 처리 (id / index)
+End Sub
+
+--
+이 드룹다운 버튼을 클릭했을 때, id에 따라서 특정 웹사이트로 이동하도록 vba코드를 작성하세요.
+- gemini : gemini.google.com
+- youtube : youtube.com
+- google : google.com</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">21줄</span><button class="copy"
+            data-t="b34">복사</button></div>
+        <pre class="code"
+          id="b34"><code><span class="ln">Sub dd_Website(control As IRibbonControl, id As String, index As Integer)</span><span class="ln">    Dim url As String</span><span class="ln"> </span><span class="ln">    &#x27; 선택한 항목의 id에 따라 이동할 주소 결정</span><span class="ln">    Select Case LCase(Trim(id))</span><span class="ln">        Case &quot;gemini&quot;:            url = &quot;https://gemini.google.com/&quot;</span><span class="ln">        Case &quot;youtube&quot;:            url = &quot;https://www.youtube.com&quot;</span><span class="ln">        Case &quot;google&quot;:             url = &quot;https://www.google.com&quot;</span><span class="ln">        Case Else</span><span class="ln">            MsgBox &quot;알 수 없는 항목입니다: &quot; &amp; id, vbExclamation</span><span class="ln">            Exit Sub</span><span class="ln">    End Select</span><span class="ln"> </span><span class="ln">    &#x27; 기본 웹브라우저로 열기</span><span class="ln">    On Error GoTo ErrHandler</span><span class="ln">    ThisWorkbook.FollowHyperlink Address:=url, NewWindow:=True</span><span class="ln">    Exit Sub</span><span class="ln"> </span><span class="ln">ErrHandler:</span><span class="ln">    MsgBox &quot;웹사이트를 열 수 없습니다.&quot; &amp; vbCrLf &amp; url, vbCritical</span><span class="ln">End Sub</span></code></pre>
+      </div>
+    </section>
+    <section class="card ex" id="ex14">
+      <div class="ex-head">
+        <span class="num">14 · 버튼</span>
+        <h2>AI연구소 바로가기</h2>
+        <span class="tag">FollowHyperlink</span>
+      </div>
+      <p class="desc">버튼 하나로 AI리터러시연구소 홈페이지를 엽니다. 가장 짧은 코드라 리본 버튼 연결을 처음 연습하기에 좋습니다.</p>
+      <div class="block">
+        <div class="bar"><span class="lbl p">PROMPT</span><span class="meta">프롬프트 · 필요한 URL을 붙이면 됩니다.</span><button
+            class="copy" data-t="b37">복사</button></div>
+        <pre class="prompt"
+          id="b37">엑셀 vba로 인터넷 브라우저를 실행한 다음, https://iksangyoo-sys.github.io/yes-profile/으로 접속하는 코드를 작성해 주세요</pre>
+      </div>
+      <div class="block">
+        <div class="bar"><span class="lbl c">VBA</span><span class="meta">4줄</span><button class="copy"
+            data-t="b38">복사</button></div>
+        <pre class="code"
+          id="b38"><code><span class="ln">Sub OpenAI()</span><span class="ln">    &#x27; 기본 인터넷 브라우저로 AI리터러시연구소 홈페이지 열기</span><span class="ln">    ThisWorkbook.FollowHyperlink Address:=&quot;https://iksangyoo-sys.github.io/yes-profile/&quot;</span><span class="ln">End Sub</span></code></pre>
+      </div>
+    </section>
+
+    <div class="foot">각 블록의 <b>복사</b> 버튼으로 프롬프트·코드를 바로 붙여넣을 수 있습니다.<br>
+      VBA 코드는 Alt+F11 → 삽입 → <b>모듈</b>에 붙여 넣고, 같은 이름의 Sub·Function이 두 번 들어가지 않았는지 확인하세요.</div>
+  </div>
+
+  <script>
+    /* ── VBA 구문 강조 ── */
+    const KW = new Set(('sub end function dim as string long boolean variant integer double object workbook worksheet range ' +
+      'if then else elseif exit do while loop for each to next step set new nothing not and or select case with ' +
+      'on error goto resume private public const option explicit true false is like call byval byref me').split(' '));
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const span = (c, s) => `<span class="${c}">${esc(s)}</span>`;
+
+    function hl(s) {
+      let out = '', i = 0;
+      while (i < s.length) {
+        const ch = s[i];
+        if (ch === '"') {
+          let j = i + 1;
+          while (j < s.length) { if (s[j] === '"') { if (s[j + 1] === '"') { j += 2; continue; } j++; break; } j++; }
+          out += span('s', s.slice(i, j)); i = j;
+        } else if (ch === "'") {
+          out += span('cm', s.slice(i)); break;
+        } else if (/[A-Za-z_가-힣]/.test(ch)) {
+          let j = i; while (j < s.length && /[\w가-힣]/.test(s[j])) j++;
+          const w = s.slice(i, j);
+          out += KW.has(w.toLowerCase()) ? span('k', w) : esc(w); i = j;
+        } else if (/\d/.test(ch)) {
+          let j = i; while (j < s.length && /[\d.]/.test(s[j])) j++;
+          out += span('n', s.slice(i, j)); i = j;
+        } else { out += esc(ch); i++; }
+      }
+      return out;
+    }
+    document.querySelectorAll('.code .ln').forEach(l => { if (l.textContent.trim()) l.innerHTML = hl(l.textContent); });
+
+    /* ── 복사 ── */
+    function textOf(el) {
+      if (el.classList.contains('code'))
+        return [...el.querySelectorAll('.ln')].map(l => l.textContent.trim() ? l.textContent : '').join('\n');
+      return el.textContent;
+    }
+    async function copyText(t) {
+      try { await navigator.clipboard.writeText(t); return true; }
+      catch {
+        const ta = document.createElement('textarea');
+        ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch { }
+        ta.remove(); return ok;
+      }
+    }
+    document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+      const ok = await copyText(textOf(document.getElementById(b.dataset.t)));
+      b.textContent = ok ? '복사됨 ✓' : '복사 실패';
+      b.classList.toggle('done', ok);
+      setTimeout(() => { b.textContent = '복사'; b.classList.remove('done'); }, 1600);
+    }));
+
+    /* ── 목차 현재 위치 표시 ── */
+    const links = [...document.querySelectorAll('.toc a')];
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('.ex').forEach(s => io.observe(s));
+  </script>
+<a href="./" style="position:fixed;left:16px;bottom:16px;z-index:999;background:#5f7a52;color:#fff;text-decoration:none;font:600 14px/1 Pretendard,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)">← 엑셀 업무 자동화</a>
+</body>
+
+</html>
