@@ -59,6 +59,12 @@ a.leaf-wrap:focus-visible { outline: none; }
 .leaf-wrap { position: absolute; transform: translate(-50%, -4.8cqw); display: flex; flex-direction: column; align-items: center; width: 19cqw; }
 .desc { margin-top: .8cqw; padding: .3cqw .6cqw; background: var(--bg); border-radius: 6px; text-align: center; color: var(--ink-2); font-size: max(11.5px, 1.06cqw); line-height: 1.45; }
 .leaf-wrap.soon .leaf::after { content: none; }
+.leaf-wrap.group .leaf { background: var(--c); color: #fff; }
+.map line.kid { stroke-dasharray: 2 6; }
+.leaf-wrap.kid { width: 15cqw; transform: translate(-50%, -3.7cqw); }
+.leaf-wrap.kid .leaf { width: 7.4cqw; height: 7.4cqw; font-size: 1.08cqw; }
+.leaf-wrap.kid .leaf::after { font-size: .8cqw; }
+.leaf-wrap.kid .desc { margin-top: .5cqw; font-size: max(11px, .98cqw); }
 .ga { --c: var(--a); }
 .gb { --c: var(--b); }
 
@@ -82,6 +88,8 @@ a.leaf-wrap:focus-visible { outline: none; }
   .s-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; transition: border-color .15s; }
   .s-item:hover { border-color: var(--c); }
   .s-item.soon:hover { border-color: var(--line); }
+  .s-item.group .s-dot { background: var(--c); }
+  .s-kids { margin: 10px 0 0 20px; }
   .s-dot { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--c); display: grid; place-items: center; color: var(--c); font-size: 13px; }
   .s-item b { display: block; font-size: 15.5px; color: var(--c); }
   .s-item span { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.45; margin-top: 1px; }
@@ -124,12 +132,16 @@ const HUBS = [
   {
     key: "b", x: 900, y: 420, title: "AI Agent<br>리터러시", tag: "데이터 분석에서<br>업무 자동화까지",
     leaves: [
-      // url이 없는 항목은 눌리지 않는다. 웹이 생기면 url만 넣으면 된다.
-      { x: 900,  y: 65,  title: "AI Agent·<br>머신러닝 교육",                  url: "edu/",   desc: "AI Agent, 머신러닝∙딥러닝<br>교육과 개발" },
-      { x: 1095, y: 160, title: "데이터분석<br>네비게이터",   url: "https://ml-navigator.onrender.com/", desc: "데이터만 바꾸면 16단계 예측·인과<br>분석을 자동으로 진행" },
-      { x: 1140, y: 420, title: "제조 데이터<br>대시보드", url: "https://gen.yesana.workers.dev/", desc: "제조 데이터를 넣으면 지표와 차트가 자동으로 바뀌는 분석 대시보드 개발" },
-      { x: 1095, y: 620, title: "프로젝트<br>일정관리", url: "https://project-planner-j6xg.onrender.com/", desc: "프로젝트 일정과 진행 상황을 한눈에 관리하는 일정관리 도구 개발" },
-      { x: 900,  y: 705, title: "나만의<br>엑셀 리본",       url: GH + "/RibBuilder/", desc: "자주 쓰는 기능을 모아 나만의 엑셀 리본메뉴를 만드는 도구 개발" }
+      // url이 없는 항목은 눌리지 않는다. kids가 있으면 그 원 밑에 작은 원으로 붙는다.
+      { x: 900,  y: 85,  title: "AI 교육",            url: "edu/",       desc: "AI Agent, 머신러닝∙딥러닝<br>교육과정" },
+      { x: 1120, y: 215, title: "Agent 개발",         url: "agent-dev/", desc: "현장 개발 레퍼런스 12건과<br>우리 회사 적용 방안" },
+      { x: 1150, y: 445, title: "머신러닝<br>체험",    url: "https://ml-navigator.onrender.com/", desc: "데이터만 바꾸면 16단계 예측·인과<br>분석을 자동으로 진행" },
+      { x: 1105, y: 665, title: "공정관리<br>자동화",  url: "https://project-planner-j6xg.onrender.com/", desc: "주공정(CPM) 일정 계산과<br>지연 만회 대책을 AI가 지원" },
+      { x: 860,  y: 690, title: "엑셀 업무<br>자동화", group: true, desc: "버튼과 대시보드로<br>끝내는 엑셀 업무",
+        kids: [
+          { x: 680, y: 585, title: "자동화<br>버튼 빌더", url: GH + "/RibBuilder/", desc: "자주 쓰는 기능을 모은<br>나만의 엑셀 리본" },
+          { x: 690, y: 755, title: "대시보드",           url: "https://gen.yesana.workers.dev/", desc: "데이터를 넣으면 지표·차트가<br>자동으로 바뀌는 대시보드" }
+        ] }
     ]
   }
 ];
@@ -146,30 +158,39 @@ svg += '<defs><linearGradient id="abGrad" gradientUnits="userSpaceOnUse" x1="' +
 });
 HUBS.forEach((h) => h.leaves.forEach((l) => {
   svg += '<line class="' + h.key + '" x1="' + h.x + '" y1="' + h.y + '" x2="' + l.x + '" y2="' + l.y + '"/>';
+  (l.kids || []).forEach((k) => {
+    svg += '<line class="' + h.key + ' kid" x1="' + l.x + '" y1="' + l.y + '" x2="' + k.x + '" y2="' + k.y + '"/>';
+  });
 }));
 svg += "</svg>";
 let html = svg;
+// 원 하나(가지 또는 하위 가지)를 그린다. cls: 추가 클래스
+const leafHtml = (h, l, cls) => {
+  const pos = 'style="left:' + pct(l.x, W) + ";top:" + pct(l.y, H) + '"';
+  const inner = '<span class="leaf" style="position:relative">' + l.title + '</span><span class="desc">' + l.desc + "</span>";
+  return l.url
+    ? '<a class="leaf-wrap g' + h.key + cls + '" href="' + l.url + '" target="_blank" rel="noopener" ' + pos + ' aria-label="' + plain(l.title) + ": " + plain(l.desc) + '">' + inner + "</a>"
+    : '<div class="leaf-wrap soon g' + h.key + cls + (l.group ? " group" : "") + '" ' + pos + ">" + inner + "</div>";
+};
 HUBS.forEach((h) => {
   html += '<div class="node hub ' + h.key + '" style="left:' + pct(h.x, W) + ";top:" + pct(h.y, H) + '"><div><b>' + h.title + "</b><span>" + h.tag + "</span></div></div>";
   h.leaves.forEach((l) => {
-    const pos = 'style="left:' + pct(l.x, W) + ";top:" + pct(l.y, H) + '"';
-    html += l.url
-      ? '<a class="leaf-wrap g' + h.key + '" href="' + l.url + '" target="_blank" rel="noopener" ' + pos + ' aria-label="' + plain(l.title) + ": " + plain(l.desc) + '">' +
-        '<span class="leaf" style="position:relative">' + l.title + '</span><span class="desc">' + l.desc + "</span></a>"
-      : '<div class="leaf-wrap soon g' + h.key + '" ' + pos + '><span class="leaf" style="position:relative">' + l.title + '</span><span class="desc">' + l.desc + "</span></div>";
+    html += leafHtml(h, l, "");
+    (l.kids || []).forEach((k) => { html += leafHtml(h, k, " kid"); });
   });
 });
 html += '<div class="bridge" style="left:' + pct((HUBS[0].x + HUBS[1].x) / 2, W) + ";top:" + pct(HUBS[0].y, H) + '">분석력 × 논리력 × 표현력</div>';
 document.getElementById("map").innerHTML = html;
 
 // 좁은 화면: 세로 배치
+const stackItem = (l) =>
+  (l.url
+    ? '<li><a class="s-item" href="' + l.url + '" target="_blank" rel="noopener"><span class="s-dot">↗</span><span><b>' + plain(l.title) + "</b><span>" + plain(l.desc) + "</span></span></a>"
+    : '<li><div class="s-item soon' + (l.group ? " group" : "") + '"><span class="s-dot"></span><span><b>' + plain(l.title) + "</b><span>" + plain(l.desc) + "</span></span></div>") +
+  (l.kids ? '<ul class="s-list s-kids">' + l.kids.map(stackItem).join("") + "</ul>" : "") + "</li>";
 document.getElementById("stack").innerHTML = HUBS.map((h) =>
   '<section class="g' + h.key + '"><div class="s-hub"><i></i><div><b>' + plain(h.title) + "</b><span>" + plain(h.tag) + "</span></div></div>" +
-  '<ul class="s-list">' + h.leaves.map((l) =>
-    (l.url
-      ? '<li><a class="s-item" href="' + l.url + '" target="_blank" rel="noopener"><span class="s-dot">↗</span><span><b>' + plain(l.title) + "</b><span>" + plain(l.desc) + "</span></span></a></li>"
-      : '<li><div class="s-item soon"><span class="s-dot"></span><span><b>' + plain(l.title) + '</b><span>' + l.desc + "</span></span></div></li>")
-  ).join("") + "</ul></section>"
+  '<ul class="s-list">' + h.leaves.map((l) => stackItem(l)).join("") + "</ul></section>"
 ).join('<div class="s-bridge" aria-hidden="true"><span>분석력 × 논리력 × 표현력</span></div>');
 </script>
 <a class="fab-brand" href="https://iksangyoo-sys.github.io/brand_design/" target="_blank" rel="noopener" aria-label="브랜드 디자인 룩북 모음 열기">

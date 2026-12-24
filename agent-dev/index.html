@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agent 개발 레퍼런스 · AI리터러시연구원</title>
+<meta name="description" content="건설·에너지·화학·제조·물류·사무 현장의 문제를 끝까지 해결한 AI Agent 개발 레퍼런스 12선" />
+<link rel="icon" href="../icon.svg" type="image/svg+xml" />
+<link rel="icon" href="../favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+:root {
+  color-scheme: light;
+  --bg: #faf9f5; --paper: #ffffff; --line: #e8e6dc; --line-2: #d9d6c8;
+  --ink: #141413; --ink-2: #5e5d59; --ink-3: #8f8d86;
+  --g: #5f7a52; --g-deep: #3f5636; --g-soft: #e5ecdf;
+  --a: #c96442; --a-soft: #f6e7df;
+  --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible, input:focus-visible + span { outline: 2px solid var(--g); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+/* 상단 바 */
+.top { position: sticky; top: 0; z-index: 30; background: rgba(250,249,245,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.brand img { width: 26px; height: 26px; }
+.top nav { display: flex; gap: 2px; }
+.top nav a { padding: 6px 12px; border-radius: 8px; color: var(--ink-2); font-size: 14.5px; }
+.top nav a:hover { color: var(--ink); background: var(--paper); }
+.top nav a.cta { background: var(--g); color: #fff; font-weight: 600; margin-left: 6px; }
+.top nav a.cta:hover { background: var(--g-deep); }
+@media (max-width: 720px) { .top nav a:not(.cta) { display: none; } }
+
+/* 히어로 */
+.hero { padding: 72px 0 40px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--g); letter-spacing: .04em; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--g); box-shadow: 0 0 0 4px var(--g-soft); }
+.hero h1 { margin: 14px 0 0; font-size: clamp(30px, 4.6vw, 52px); line-height: 1.22; letter-spacing: -.035em; font-weight: 800; }
+.hero h1 em { font-style: normal; color: var(--g); }
+.hero p.lead { margin: 18px 0 0; max-width: 720px; font-size: clamp(16px, 1.6vw, 18.5px); color: var(--ink-2); }
+.hero .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 15.5px; border: 1.5px solid var(--g); transition: background .15s, color .15s; }
+.btn.fill { background: var(--g); color: #fff; }
+.btn.fill:hover { background: var(--g-deep); border-color: var(--g-deep); }
+.btn.line { color: var(--g); background: var(--paper); }
+.btn.line:hover { background: var(--g-soft); }
+
+/* 성과 띠 */
+.proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 44px; }
+.proof div { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px; }
+.proof b { display: block; white-space: nowrap; font-size: clamp(20px, 2.2vw, 28px); font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+.proof b small { font-size: .55em; font-weight: 700; color: var(--ink-3); margin-left: 2px; }
+.proof b .arrow { color: var(--g); margin: 0 4px; }
+.proof span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+@media (max-width: 860px) { .proof { grid-template-columns: repeat(2, 1fr); } }
+
+/* 섹션 공통 */
+section.block { padding: 56px 0; border-top: 1px solid var(--line); }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.sec-head h2 { margin: 6px 0 0; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.03em; line-height: 1.3; }
+.sec-head p { margin: 8px 0 0; color: var(--ink-2); max-width: 640px; }
+.kicker { font-size: 13px; font-weight: 700; color: var(--g); letter-spacing: .06em; }
+
+/* 필터 */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.filters button { border: 1.5px solid var(--line-2); background: var(--paper); border-radius: 999px; padding: 7px 14px; font-size: 14.5px; color: var(--ink-2); transition: all .15s; }
+.filters button:hover { border-color: var(--g); color: var(--g); }
+.filters button[aria-pressed="true"] { background: var(--g); border-color: var(--g); color: #fff; font-weight: 600; }
+.filters button i { font-style: normal; opacity: .7; margin-left: 4px; font-size: .9em; }
+
+/* 카드 */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+.card { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-align: left; padding: 0; transition: transform .18s, box-shadow .18s, border-color .18s; }
+.card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 18px 36px -22px rgba(20,20,19,.35); }
+.card-body { padding: 20px 20px 16px; flex: 1; display: flex; flex-direction: column; }
+.card .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ind { font-size: 13px; font-weight: 700; color: var(--g); background: var(--g-soft); border-radius: 6px; padding: 2px 8px; }
+.no { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.card h3 { margin: 12px 0 0; font-size: 19px; line-height: 1.38; letter-spacing: -.02em; }
+.card .one { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-2); }
+.ba { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 8px; margin-top: 16px; }
+.ba div { border-radius: 12px; padding: 10px 12px; }
+.ba .b4 { background: #f2f1ec; }
+.ba .af { background: var(--g-soft); }
+.ba small { display: block; font-size: 12px; font-weight: 700; color: var(--ink-3); }
+.ba .af small { color: var(--g); }
+.ba strong { display: block; margin-top: 2px; font-size: 15.5px; line-height: 1.35; letter-spacing: -.02em; }
+.ba .af strong { color: var(--g-deep); }
+.ba .to { align-self: center; color: var(--g); font-weight: 800; }
+.tech { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; }
+.tech span { font-size: 12.5px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; }
+.ours { margin-top: auto; padding: 12px 20px 14px; background: var(--a-soft); border-top: 1px solid #efd5c8; font-size: 14px; line-height: 1.5; }
+.ours b { display: block; color: var(--a); font-size: 13px; margin-bottom: 2px; }
+.card .spacer { flex: 1; min-height: 14px; }
+.card .more { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; color: var(--g); }
+.card .demo-badge { font-size: 12.5px; font-weight: 700; color: #fff; background: var(--a); border-radius: 999px; padding: 2px 9px; }
+
+/* 원칙 */
+.principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+.principles div { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.principles b { display: block; font-size: 17px; letter-spacing: -.02em; }
+.principles p { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-2); }
+.principles .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--g); color: #fff; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+@media (max-width: 900px) { .principles { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .principles { grid-template-columns: 1fr; } }
+
+/* 진행 방식 */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 26px; counter-reset: s; }
+.steps div { position: relative; padding: 0 18px 0 0; }
+.steps div::before { counter-increment: s; content: "STEP " counter(s); display: block; font-size: 12.5px; font-weight: 800; color: var(--g); letter-spacing: .06em; }
+.steps div::after { content: ""; position: absolute; left: 0; right: 18px; top: 26px; border-top: 2px solid var(--line-2); }
+.steps b { display: block; margin-top: 22px; font-size: 17px; letter-spacing: -.02em; }
+.steps p { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-2); }
+@media (max-width: 820px) { .steps { grid-template-columns: 1fr 1fr; gap: 26px 0; } }
+
+/* 자가진단 */
+.check { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-top: 26px; align-items: stretch; }
+.check ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.check label { display: flex; gap: 12px; align-items: flex-start; background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer; transition: border-color .15s, background .15s; }
+.check label:hover { border-color: var(--g); }
+.check input { position: absolute; opacity: 0; pointer-events: none; }
+.check .box { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--line-2); display: grid; place-items: center; color: #fff; font-size: 14px; margin-top: 1px; }
+.check input:checked ~ .box { background: var(--g); border-color: var(--g); }
+.check input:checked ~ .box::after { content: "✓"; }
+.check label:has(input:checked) { border-color: var(--g); background: #f5f8f2; }
+.check label span.t b { display: block; font-size: 15.5px; }
+.check label span.t small { display: block; color: var(--ink-2); font-size: 13.5px; }
+.verdict { background: var(--g-deep); color: #fff; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; justify-content: center; }
+.verdict .score { font-size: 46px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.verdict .score small { font-size: 18px; opacity: .7; }
+.verdict p { margin: 14px 0 0; font-size: 16px; line-height: 1.55; }
+.verdict a { margin-top: 18px; align-self: flex-start; background: #fff; color: var(--g-deep); font-weight: 700; padding: 10px 16px; border-radius: 10px; }
+@media (max-width: 820px) { .check { grid-template-columns: 1fr; } }
+
+/* 문의 */
+.contact { margin: 20px 0 60px; background: var(--ink); color: #fff; border-radius: 24px; padding: 48px 32px; text-align: center; }
+.contact h2 { margin: 0; font-size: clamp(24px, 3.4vw, 38px); letter-spacing: -.03em; line-height: 1.3; }
+.contact p { margin: 12px auto 0; max-width: 600px; color: rgba(255,255,255,.78); }
+.contact .btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+.contact .btn.fill { background: #fff; color: var(--ink); border-color: #fff; }
+.contact .btn.line { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+.contact .btn.line:hover { background: rgba(255,255,255,.08); }
+.note { font-size: 13px; color: var(--ink-3); margin-top: 18px; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 13.5px; color: var(--ink-3); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* 상세 창 */
+dialog { width: min(1040px, calc(100% - 24px)); max-height: calc(100vh - 32px); padding: 0; border: none; border-radius: 22px; background: var(--paper); color: var(--ink); box-shadow: 0 40px 80px -30px rgba(0,0,0,.5); }
+dialog::backdrop { background: rgba(20,20,19,.55); backdrop-filter: blur(3px); }
+.dlg-head { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); padding: 18px 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.dlg-head h3 { margin: 6px 0 0; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.32; letter-spacing: -.025em; }
+.dlg-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 15px; }
+.x { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font-size: 20px; line-height: 1; }
+.x:hover { background: var(--line); }
+.dlg-body { padding: 22px 24px 28px; }
+.dlg-body .ba { margin-top: 0; }
+.dlg-body .ba strong { font-size: 18px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+.two > div { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.two h4 { margin: 0; font-size: 13.5px; color: var(--ink-3); letter-spacing: .02em; }
+.two .head { margin: 6px 0 0; font-weight: 700; font-size: 16px; }
+.two ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
+.two li + li { margin-top: 3px; }
+.two .sol { border-color: #cfdcc6; background: #f7faf5; }
+@media (max-width: 720px) { .two { grid-template-columns: 1fr; } }
+.flow-t { margin: 22px 0 8px; font-size: 13.5px; color: var(--ink-3); font-weight: 700; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.flow span { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 7px 11px; font-size: 14px; font-weight: 600; }
+.flow span.ai { background: var(--g-soft); border-color: #cfdcc6; color: var(--g-deep); }
+.flow i { font-style: normal; color: var(--ink-3); }
+.kb { margin-top: 8px; font-size: 13.5px; color: var(--ink-2); }
+.kb b { color: var(--ink); }
+table.fx { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+table.fx th, table.fx td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.fx th { font-size: 12.5px; color: var(--ink-3); font-weight: 700; }
+table.fx td:last-child { color: var(--g-deep); font-weight: 700; }
+.wrap-x { overflow-x: auto; }
+.dlg-ours { margin-top: 20px; background: var(--a-soft); border-radius: 14px; padding: 14px 18px; font-size: 15px; }
+.dlg-ours b { color: var(--a); margin-right: 6px; }
+.demo { margin-top: 14px; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; border: 1.5px dashed var(--a); border-radius: 14px; padding: 14px 18px; }
+.demo p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+.demo p b { color: var(--ink); display: block; font-size: 15.5px; }
+.demo a { background: var(--a); color: #fff; font-weight: 700; padding: 10px 16px; border-radius: 10px; white-space: nowrap; }
+.demo a:hover { background: #b0553a; }
+.slide { margin-top: 22px; }
+.slide summary { cursor: pointer; font-weight: 700; color: var(--g); font-size: 14.5px; }
+.slide img { display: block; width: 100%; height: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.dlg-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; }
+.dlg-nav button { border: 1px solid var(--line); background: var(--bg); border-radius: 10px; padding: 9px 14px; font-size: 14px; }
+.dlg-nav button:hover { border-color: var(--g); color: var(--g); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../icon.svg" alt="" />AI리터러시연구원</a>
+    <nav aria-label="페이지 안 이동">
+      <a href="#refs">레퍼런스</a>
+      <a href="#how">일하는 방식</a>
+      <a href="#check">우리 회사 진단</a>
+      <a class="cta" href="#contact">개발 상담</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <span class="eyebrow">AI AGENT 개발 레퍼런스</span>
+    <h1>현장의 문제를 <em>끝까지</em> 해결한<br>AI Agent 12건을 소개합니다</h1>
+    <p class="lead">건설·에너지·화학·제조·항만·사무 현장에서 문제 정의부터 설계, 개발, 검증까지 직접 이끈 프로젝트입니다. 각 사례 아래 <b style="color:var(--a)">「우리 회사라면」</b>에 귀사에 먼저 적용해 볼 업무를 정리해 두었습니다.</p>
+    <div class="btns">
+      <a class="btn fill" href="#refs">레퍼런스 보기 ↓</a>
+      <a class="btn line" href="#check">우리 회사에 맞는지 30초 진단</a>
+    </div>
+    <div class="proof" aria-label="대표 성과">
+      <div><b>54일<span class="arrow">→</span>6일<small>목표</small></b><span>고객 제출용 추진계획서 작성 (건설)</span></div>
+      <div><b>월 120<span class="arrow">→</span>36시간</b><span>생산량 예측 반복 업무 (에너지)</span></div>
+      <div><b>건당 12<span class="arrow">→</span>3분</b><span>안전작업허가서 작성 (화학안전)</span></div>
+      <div><b>115<span class="arrow">→</span>13분</b><span>부두 일일 계획 수립 (항만하역)</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="refs">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">01 · REFERENCES</div>
+          <h2>업무 유형으로 비슷한 사례를 찾아보세요</h2>
+          <p>카드를 누르면 고객의 고민, 해결 방식, AI가 일하는 순서, 실제 보고 장표까지 볼 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="업무 유형 필터"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="principles">
+    <div class="wrap">
+      <div class="sec-head"><div>
+        <div class="kicker">02 · DESIGN PRINCIPLES</div>
+        <h2>12건 모두에서 지킨 네 가지 원칙</h2>
+        <p>현장에서 실제로 쓰이는 AI는 기술보다 설계 원칙에서 갈립니다.</p>
+      </div></div>
+      <div class="principles">
+        <div><span class="n">1</span><b>판단은 사람이 합니다</b><p>AI는 초안과 추천까지 맡고, 실행 전 확인(Y/N)과 최종 결정은 담당자가 합니다.</p></div>
+        <div><span class="n">2</span><b>근거 있는 답만 씁니다</b><p>과거 문서·사고사례·실적을 먼저 찾아보고(RAG) 그 근거로 답해, 지어낸 답을 막습니다.</p></div>
+        <div><span class="n">3</span><b>일마다 맞는 AI를 고릅니다</b><p>모든 일을 LLM으로 풀지 않습니다. 비전, 머신러닝, 수학 최적화, 규칙 판정을 단계별로 조합합니다.</p></div>
+        <div><span class="n">4</span><b>작게 증명하고 넓힙니다</b><p>데이터가 없으면 모형으로 검증하고, 시제품으로 효과를 보여 준 뒤 현장 투자를 결정합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="sec-head"><div>
+        <div class="kicker">03 · HOW WE WORK</div>
+        <h2>맡기시면 이렇게 진행합니다</h2>
+      </div></div>
+      <div class="steps">
+        <div><b>과제 고르기</b><p>반복 빈도, 오류 위험, 절감 효과로 첫 과제를 고릅니다.</p></div>
+        <div><b>업무 나누기</b><p>AI가 채울 칸과 사람이 확인할 칸을 나누고, 단계마다 맞는 AI를 정합니다.</p></div>
+        <div><b>시제품으로 확인</b><p>작은 화면 하나, 모형 하나로 효과를 먼저 숫자로 보여 드립니다.</p></div>
+        <div><b>현장 연동·확대</b><p>사내 시스템과 연결하고, 다른 라인·부서로 넓히며 직원 교육까지 함께합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="check">
+    <div class="wrap">
+      <div class="sec-head"><div>
+        <div class="kicker">04 · SELF CHECK</div>
+        <h2>우리 회사 업무, AI Agent로 풀 수 있을까요?</h2>
+        <p>떠오르는 업무 하나를 정해 해당하는 항목을 눌러 보세요. 레퍼런스 과제를 고를 때 실제로 쓴 질문입니다.</p>
+      </div></div>
+      <div class="check">
+        <ul id="qs">
+          <li><label><input type="checkbox" /><span class="box"></span><span class="t"><b>같은 일을 매일·매달 손으로 반복한다</b><small>엑셀 정리, 같은 양식의 문서, 반복 예측</small></span></label></li>
+          <li><label><input type="checkbox" /><span class="box"></span><span class="t"><b>사람마다 결과가 다르거나 빠뜨리는 일이 생긴다</b><small>점검표 누락, 담당자별 판단 차이</small></span></label></li>
+          <li><label><input type="checkbox" /><span class="box"></span><span class="t"><b>참고할 자료나 데이터가 쌓여 있다</b><small>과거 문서, 사고·클레임 기록, 생산·판매 실적</small></span></label></li>
+          <li><label><input type="checkbox" /><span class="box"></span><span class="t"><b>시간을 줄이거나 실수를 막으면 효과가 크다</b><small>지연 비용, 안전사고, 고객 불만</small></span></label></li>
+        </ul>
+        <div class="verdict" aria-live="polite">
+          <div class="score"><span id="score">0</span><small> / 4</small></div>
+          <p id="msg">해당하는 항목을 눌러 보세요.</p>
+          <a href="#contact">이 업무로 상담하기 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="contact">
+    <div class="contact">
+      <h2>우리 회사 업무에 맞는 AI Agent,<br>레퍼런스를 만든 사람이 직접 설계합니다</h2>
+      <p>과제 선정 워크숍부터 시제품 개발, 현장 적용, 직원 교육까지 함께합니다. 업무 하나만 알려 주시면 비슷한 레퍼런스와 적용 방안을 먼저 보내 드립니다.</p>
+      <div class="btns">
+        <a class="btn fill" href="mailto:yes100@kakao.com?subject=AI%20Agent%20%EA%B0%9C%EB%B0%9C%20%EC%83%81%EB%8B%B4">메일로 상담하기 · yes100@kakao.com</a>
+        <a class="btn line" href="../profile/" target="_blank" rel="noopener">연구원 소개 ↗</a>
+      </div>
+    </div>
+    <p class="note">※ 고객사 보안을 위해 모든 레퍼런스의 기업명과 수치는 비식별화(각색)했습니다. 「목표」로 표시한 값은 도입 목표치입니다.</p>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>AI리터러시연구원 · AI Agent 교육과 개발</span><a href="../">← 첫 화면으로</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-head">
+    <div><span class="ind" id="dlg-ind"></span><h3 id="dlg-title"></h3><p id="dlg-one"></p></div>
+    <button class="x" id="dlg-x" aria-label="닫기">×</button>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<script>
+// 레퍼런스 데이터. 원자료: 「Agent References_AI리터러시연구원 게시용」 장표 12장.
+// 사례를 고칠 때는 여기만 바꾼다. img는 img/ref-번호.jpg, demo가 있으면 상세 창에 구현 모델 링크가 붙는다.
+// types: doc 문서·보고서, data 예측·분석, safe 안전·위험, draw 도면·설계, ops 현장 운영·고객
+const TYPES = { all: "전체", doc: "문서·보고서 자동화", data: "예측·데이터 분석", safe: "안전·위험 관리", draw: "도면·설계", ops: "현장 운영·고객 응대" };
+const REFS = [
+  {
+    ind: "건설", types: ["doc"], title: "요청서 기반 추진계획서 작성 Agent", one: "요청서 1장으로 고객 제출용 추진계획서(PPT)를 완성합니다.",
+    tech: ["LLM", "RAG", "멀티 Agent", "PPT 자동 생성"],
+    before: "평균 54일", after: "6일 (목표)",
+    problem: ["고객이 추진계획서를 받기까지 평균 54일", "그중 31.5일(58%)은 PM이 자료를 찾고 쓰고 다듬는 시간", "PM 혼자 전 단계를 손으로 처리해 품질과 속도가 제각각", "보안 문제로 일반 AI PPT 도구는 쓰기 어려움"],
+    solHead: "계획서 쓰는 순서대로 AI 넷에게 일을 나눔",
+    solution: ["과거 계획서를 참고해 내용·견적·일정까지 작성", "회사 양식 그대로, 바로 고칠 수 있는 PPT로 완성", "사람은 검토와 판단만 담당"],
+    flow: ["요청서 1장 입력", "*요구사항 정리", "*장별 내용 작성", "*견적·일정 계산", "*회사 양식 PPT 제작", "추진계획서 완성"],
+    kb: "과거 추진계획서 지식베이스(RAG)",
+    effects: [["과제 접수·PM 선정", "4.5일", "0.5일"], ["고객 인터뷰·요건", "9.5일", "1일"], ["추진계획서 작성", "22일", "2일"], ["사전 기술검토", "10일", "1.5일"], ["심의", "8일", "1일"]],
+    effectsHead: ["단계", "도입 전", "도입 후(목표)"],
+    ours: "제안서·견적서처럼 양식이 정해진 문서를 자주 쓰는 부서부터 적용하세요. AI가 채울 칸과 사람이 확인할 칸을 나누는 것이 첫 단계입니다.",
+    demo: { url: "https://project-planner-j6xg.onrender.com/", name: "공정관리 자동화", text: "‘견적·일정 계산’ 단계를 직접 써 볼 수 있게 만든 구현 모델입니다. 작업과 선후행 관계를 넣으면 주공정(CPM)과 예상 완료일을 계산하고, 지연이 생기면 AI가 만회 대책 보고서 초안을 씁니다." }
+  },
+  {
+    ind: "에너지", types: ["data"], title: "가스 생산량 일괄 예측 플랫폼", one: "매달 손으로 하던 생산정 300개의 생산량 예측을 한 번에 끝냅니다.",
+    tech: ["머신러닝", "LLM", "RAG", "의사결정 트리"],
+    before: "월 120시간", after: "월 36시간",
+    problem: ["생산정 300개의 생산량을 매달 손으로 다시 예측", "엔지니어 5명이 1인당 월 24시간 같은 일을 반복", "사람마다 결과가 3%p 달라 판매 계획까지 어긋남", "자료가 파일 1만 5천 개에 흩어져 모으는 데만 한참"],
+    solHead: "판단은 같은 기준으로, 반복은 AI가 자동으로",
+    solution: ["과거 기록을 배운 머신러닝이 300개를 일괄 예측", "판단 규칙을 하나로 정리해 누가 해도 같은 결과", "사람은 예외 90개만 검토"],
+    flow: ["예측 조건 입력", "*자료 한곳 통합", "*생산량 일괄 예측", "*판단 기준 적용", "*판매 계획 비교", "전망·보고 화면"],
+    kb: "생산 기록 DB(파일 1만 5천 개)",
+    effectsHead: ["도입 전 병목", "AI 해법", "도입 후 효과"],
+    effects: [["반복 작업: 5명 × 월 24시간", "일괄 자동 예측", "월 84시간 절감, 검토 대상 300 → 90개"], ["판단 차이: 사람마다 3%p", "판단 기준 통일", "연 72억 원 리스크 관리(판매액 기준 추정)"], ["예측 오차: 최대 생산량 15%", "머신러닝 예측", "주변 생산정 패턴 학습으로 신뢰도 향상"], ["자료 흩어짐: 파일 1만 5천 개", "통합 플랫폼", "다른 사업으로 확대 적용"]],
+    ours: "수요·재고·설비 수명처럼 같은 예측을 매달 반복하는 업무, 그중에서도 예측이 어긋나면 손실이 큰 업무를 첫 과제로 고르세요."
+  },
+  {
+    ind: "화학안전", types: ["safe", "doc"], title: "안전작업허가 누락 예방 AI 조언자", one: "작업 내용을 넣으면 유사 작업·사고사례를 찾아 빠진 안전조치를 짚어 줍니다.",
+    tech: ["LLM", "RAG", "하이브리드 검색", "재정렬"],
+    before: "건당 12분", after: "건당 3분",
+    problem: ["작업허가서의 체크 하나가 빠지면 사고 위험이 커짐", "설비 위험 등급이 빠지면 가스측정까지 연쇄 누락", "경험이 적은 인력이 늘어 위험점을 알기 어려움", "매뉴얼은 복잡하고, 담당자 1명이 하루 4건씩 처리"],
+    solHead: "AI가 과거 작업과 사고사례를 찾아 먼저 조언",
+    solution: ["작업명·설비만 넣으면 안전조치·체크항목 추천(위험설비, 가스측정, 배관 잔압, 화기작업 등)", "작성 화면에서 바로 제시해 알던 항목도 빠뜨리지 않음", "설비가 바뀐 작업은 확인 전까지 작업 보류"],
+    flow: ["작업명·설비 입력", "*유사 작업 찾기", "*사고사례 찾기", "*빠진 위험 점검", "*설비 변경 확인", "안전조치 제안"],
+    kb: "과거 허가서·사고사례 지식베이스(RAG)",
+    effectsHead: ["도입 전 문제", "AI 해법", "도입 후 효과"],
+    effects: [["체크항목 빠짐(위험 등급 미체크)", "필요 항목 추천", "위험 등급·가스측정 연쇄 누락 예방"], ["알던 항목도 현장 확인 생략", "작성 화면에 제시", "잔압 확인·가스측정 현장 누락 예방"], ["허가서 작성 부하: 1인 월 16시간", "위험 경고·안전조치 자동 추천", "작성 시간 75% 단축(월 16 → 4시간)"], ["안전평가 검토 부담: 월 5,200건", "AI가 먼저 검토", "검토 건수 73% 경감(월 5,200 → 1,400건)"]],
+    ours: "점검표·승인서처럼 숙련도에 따라 누락이 생기는 업무에 적용하세요. 지난 사고·클레임 기록에서 반복된 누락 유형부터 정리하면 됩니다."
+  },
+  {
+    ind: "플랜트설계", types: ["draw"], title: "플랜트 설계 자동화 AI", one: "사람이 그리던 플랜트 배치를 AI가 계산하고, 사람은 고릅니다.",
+    tech: ["비전 AI", "멀티모달 LLM", "수학 최적화", "3D·ISO 도면"],
+    before: "사람이 그린다", after: "배관 물량 35% 절감",
+    problem: ["P&ID의 밸브·배관 번호를 눈으로 읽어 엑셀에 입력", "설비 배치는 경험에 기대 여러 번 다시 그림", "배치를 바꾸면 배관 길이·투자비·도면을 처음부터 다시"],
+    solHead: "읽기·배치·수정은 AI가, 최종 결정은 사람이",
+    solution: ["AI가 도면의 기호·글자를 자동 추출(CAD는 바로 읽기, 스캔은 이미지 인식, 비표준은 생성형 AI)", "수학 최적화로 최단 배관 경로 계산", "투자비 계산과 3D·ISO 도면을 자동 산출해 배치안 즉시 비교"],
+    flow: ["도면·설계 자료", "*도면 기호 추출", "*최적 배치 계산", "*배관 경로·비용 계산", "*3D·ISO 도면 출력", "배치·비용·도면"],
+    kb: "설비·배관 데이터",
+    effectsHead: ["도입 전 문제", "AI 해법", "도입 후 효과"],
+    effects: [["눈으로 읽어 엑셀로 수작업 입력", "도면 자동 인식", "기호·배관 번호 추출, 엑셀 입력 자동화"], ["회사마다 다른 도면(CAD·스캔·비표준)", "도면 종류별로 읽는 방식 변경", "여러 도면에 맞춤 대응"], ["경험에 의존한 배치", "수학 최적화로 최단 배관 계산", "배관 물량 35% 절감(화학 플랜트 1개 공정)"], ["길이·투자비·도면 반복 재산출", "비용·도면 출력 자동화", "배치안 즉시 비교, 설계 도구로 바로 연결"]],
+    ours: "도면·규격서를 사람이 읽어 엑셀로 옮기는 업무부터 자동화하세요. 도구보다 업무를 먼저 나누고, 단계별로 맞는 AI를 고르는 것이 핵심입니다."
+  },
+  {
+    ind: "항만하역", types: ["ops", "data"], title: "부두 선석 운영 플랫폼", one: "매일 엑셀로 하던 부두 계획을, 현업이 AI로 직접 만든 웹 화면이 대신합니다.",
+    tech: ["웹 대시보드", "LLM", "RAG 챗봇", "바이브 코딩"],
+    before: "엑셀 손작업 115분", after: "모바일 웹 13분",
+    problem: ["기존 시스템을 바꾸기 어려워 스케줄과 야드 계산을 엑셀로 반복", "선석 스케줄: 배 댈 순서를 매일 엑셀로 수정·배포(25분)", "야적장 계산: 전부 수작업이라 오류 위험(90분)", "하역 기록·메모는 쌓여도 의사결정에 못 씀"],
+    solHead: "현업 비개발자가 AI로 직접 만든 웹 화면에서 처리",
+    solution: ["선석 스케줄: 클릭 한 번에 그림으로, PC·모바일 공유(3분, 88% 단축)", "야드 계산: DB 자료로 반자동 계산, 입출항이 바뀌면 바로 재계산(10분, 89% 단축)", "하역 기록: AI 챗봇에 질문해 필요할 때 꺼내 씀"],
+    flow: ["입출항·하역 자료", "*스케줄 도식화", "*야드 반자동 계산", "*해운·기상 정보 요약", "*하역 기록 챗봇", "스케줄·답변"],
+    kb: "입출항·하역 DB",
+    effectsHead: ["시기", "현장 적용 로드맵", ""],
+    effects: [["現 ’25 상반기", "스케줄 도식화, 야드 반자동 계산, 뉴스 요약·챗봇", "시각화"], ["’26 하반기", "야드 계산 완전 자동화, 챗봇 답변 고도화", "자동화"], ["’27 상반기", "작업 지연 예측 모델, 사내 시스템 연동", "예측"], ["’27 하반기", "최적 스케줄 초안을 AI가 자동 추천", "추천"]],
+    ours: "전산 개발을 기다리며 엑셀로 버티는 업무를 현업이 직접 자동화하세요. 수작업 오류가 잦고 시간 절감 효과가 큰 곳부터 시작합니다."
+  },
+  {
+    ind: "제조출하", types: ["safe", "ops"], title: "코일 슬리브 충돌 예방 AI", one: "부딪친 뒤 고치던 슬리브 사고를, AI가 먼저 보고 미리 막습니다.",
+    tech: ["비전 AI", "규칙 기반 판정", "CCTV", "페일세이프"],
+    before: "부딪친 뒤 복구", after: "부딪치기 전 정지",
+    problem: ["코일을 다 풀고 남은 슬리브의 이탈을 실시간으로 잡을 방법이 없음", "작업자가 눈으로 감시해 알아챘을 땐 이미 늦음", "설비와 충돌한 뒤 긴급 복구(최근 3년 4건)"],
+    solHead: "AI가 카메라로 계속 지켜보고, 벗어나면 바로 대응",
+    solution: ["AI가 CCTV 영상에서 슬리브와 운반차를 찾음", "두 중심선 차이가 기준을 넘거나 안 보이면 ‘이상’ 판정", "충돌 전에 음성 알람과 설비 자동 정지"],
+    flow: ["CCTV 영상", "*슬리브·운반차 찾기", "*중심선 차이 계산", "*정상·이상 판정", "*알람·정지 신호", "알람·설비 정지"],
+    kb: "이상 영상 저장 · 실제 설비를 본뜬 모형으로 정상·이탈을 반복 재현해 검증",
+    effectsHead: ["검증 방식", "내용", ""],
+    effects: [["모형 재현", "실제 설비를 본뜬 모형으로 정상·이탈을 반복 재현", "사고 재현 없이 검증"], ["규칙 판정", "‘이탈’ 대신 ‘두 물체 중심 차이’로 판정", "사고 데이터 불필요"], ["정상 학습", "정상 물체만 잘 찾으면 되도록 설계", "데이터가 적어도 시작 가능"]],
+    ours: "사람이 화면이나 현장을 계속 지켜봐야 하는 감시 업무에 적용하세요. 데이터가 없어 미뤄 둔 과제라면 모형 검증으로 작게 시작할 수 있습니다."
+  },
+  {
+    ind: "제조품질", types: ["data"], title: "생산 데이터 분석 Agent", one: "말로 물으면 생산 데이터를 꺼내 분석과 그래프까지 보여 줍니다.",
+    tech: ["LLM", "Text-to-SQL", "데이터 시각화", "사람 확인(Y/N)"],
+    before: "수집만 하루 2~4시간", after: "말로 요청해 바로 분석",
+    problem: ["엔지니어가 데이터 수집에만 하루 2~4시간", "추출이 오래 걸려 정작 분석할 시간이 부족", "SQL을 몰라 아는 직원에게 매번 부탁"],
+    solHead: "말로 요청하면 AI가 꺼내고 분석까지",
+    solution: ["자연어로 필요한 데이터를 요청", "AI가 SQL을 작성하고, 실행 전에 사람이 확인(Y/N)", "추출한 데이터의 분석·시각화까지 자동화"],
+    flow: ["말로 데이터 요청", "*SQL 변환", "*데이터 추출", "*분석·시각화", "결과 보고서 공유"],
+    ours: "데이터는 쌓여 있는데 꺼낼 줄 아는 사람이 몇 명뿐인 품질·생산 부서부터 적용하세요."
+  },
+  {
+    ind: "제조마케팅", types: ["ops", "data"], title: "제품 추천·납기 예측 스마트 챗봇", one: "고객이 묻는 즉시 맞는 제품과 납기를 알려 주고, 주문서까지 작성합니다.",
+    tech: ["LLM", "RAG", "벡터 DB", "납기 예측 모델"],
+    before: "반복 문의·대기", after: "즉시 답변·주문서 초안",
+    problem: ["고객이 생산 가능 여부와 납기를 바로 알 수 없음", "온라인 주문 시스템에서 실시간 확인 불가", "제품·납기를 여러 번 묻고 답하느라 만족도 하락", "직원은 단순 반복 업무로 피로 누적"],
+    solHead: "AI가 실적 데이터를 근거로 바로 답함",
+    solution: ["제품 문서를 검색(RAG)해 맞춤형 제품 추천", "과거 수량·생산 일정을 학습해 납기 예측", "주문서 자동 작성, 직원은 고부가 업무에 집중"],
+    flow: ["고객 문의", "*제품 문서 검색", "*제품 추천", "*납기 예측", "*주문서 자동 작성", "직원 확인"],
+    kb: "제품 벡터 DB · 납기 실적 학습 모델",
+    ours: "같은 제품·납기 문의가 매일 반복되는 영업·고객센터부터 적용하세요."
+  },
+  {
+    ind: "제조정비", types: ["safe", "draw"], title: "도면 기반 위험성 평가 Agent", one: "공정 도면(P&ID)을 읽고 위험요소를 찾아 평가표 초안까지 작성합니다.",
+    tech: ["비전 AI", "LLM", "RAG", "그래프 DB"],
+    before: "도면 해석에 절반 이상", after: "평가표 초안 자동 작성",
+    problem: ["도면 해석에 평가 시간의 절반 이상을 씀", "평가 전에 준비할 자료가 지나치게 많음", "공정 이해가 부족하면 도면을 잘못 해석해 위험요소를 놓침"],
+    solHead: "도면은 AI가 읽고, 사람은 평가에 집중",
+    solution: ["도면에서 기호와 관련 데이터를 자동 추출", "유사 공정, 빈도·강도 자료를 검색(RAG)해 평가", "평가표 초안과 배포 자료까지 자동 작성"],
+    flow: ["평가 지시", "*도면 분석·기호 추출", "*기호 관계 분석", "*유사 공정 검색·평가", "*평가표·배포 자료 작성", "평가팀 확정"],
+    kb: "그래프·벡터 DB(유사 공정·공장 자료, 빈도·강도 자료)",
+    ours: "도면·매뉴얼 해석에 시간을 많이 쓰는 안전·정비 부서부터 적용하세요."
+  },
+  {
+    ind: "건설설계", types: ["draw"], title: "2D 도면 → 3D BIM 자동 변환 Agent", one: "2D 도면과 구조해석 데이터를 읽어 3D BIM 모델을 자동으로 만듭니다.",
+    tech: ["비전 AI", "Python", "Revit 자동화", "BIM"],
+    before: "2D 도면·손 검토", after: "3D BIM 자동 생성",
+    problem: ["프로젝트는 커졌는데 자료는 아직 2D에 머묾", "확정되지 않은 설계로 손 검토를 반복", "정보가 서로 끊겨 관리 비용 증가", "BIM을 쓰더라도 간섭 검토용에 그침"],
+    solHead: "AI가 2D 도면을 읽어 3D 모델로 변환",
+    solution: ["도면과 이미지에서 공간·부재 정보 추출", "추출한 정보를 표(CSV)로 만들어 사람이 검수", "설계 도구(Revit)로 3D BIM 모델 자동 생성"],
+    flow: ["2D 도면·구조해석", "*도면 인식", "*CSV 생성·검수", "*Python 데이터 처리", "*Revit 3D 모델 생성", "3D BIM 모델"],
+    kb: "3D BIM DB(데이터 구조화)",
+    ours: "2D 도면을 보고 3D로 다시 그리는 작업이 반복되는 설계·시공 부서부터 적용하세요."
+  },
+  {
+    ind: "총무", types: ["doc", "ops"], title: "원스톱 출장관리 Agent", one: "규정 상담, 항공권·호텔 조회, 출장계획서 초안을 한곳에서 처리합니다.",
+    tech: ["LLM", "RAG", "예약 API", "문서 생성"],
+    before: "묻고 찾을 곳이 여럿", after: "Agent 하나로 끝",
+    problem: ["신입사원: “해외출장 신청은 어떻게 하나요?”", "경력사원: “연달아 가는 출장, 한 번에 신청되나요?”", "임원: “항공권·호텔을 쉽고 빠르게 예약했으면”"],
+    solHead: "상담부터 계획서까지 AI Agent 하나로",
+    solution: ["챗봇이 출장 규정과 업무별 담당자를 바로 안내", "실시간 항공권·호텔 조회(없으면 2년 평균가), 규정 초과 호텔 제외", "식비·교통비를 계산해 출장계획서 초안을 웹·워드로 저장"],
+    flow: ["출장 문의", "*규정 챗봇 답변", "*항공·호텔 조회", "*비용 계산", "*계획서 초안 작성", "출장계획서"],
+    kb: "출장 규정 지식베이스(RAG) · 예약 API 연동",
+    ours: "규정 확인, 예약, 문서 작성이 여러 시스템에 흩어진 총무 업무부터 적용하세요."
+  },
+  {
+    ind: "경영기획", types: ["doc", "data"], title: "경영기획 Agent", one: "자료 수집과 초안은 AI가 맡고, 기획자는 전략 판단에 집중합니다.",
+    tech: ["RAG", "LangGraph", "웹 크롤링", "SQL"],
+    before: "적당한 보고서", after: "전략 판단에 집중",
+    problem: ["시간에 쫓겨 ‘적당한 보고서’에 머묾", "담당자의 제한된 경험에 의존", "자료조사·이슈 추적에 많은 시간 투입", "전략적 사고와 통찰에 쓸 시간 부족"],
+    solHead: "AI가 자료를 모으고 보고서 초안까지 작성",
+    solution: ["전략·이슈 자료를 웹에서 수집해 DB로 축적", "산업동향에 필요한 자료를 골라 초안 생성", "경영계획과 회의록은 질문하면 바로 답변"],
+    flow: ["보고서 생성 요청", "*웹 크롤링·자료 수집", "*DB 축적", "*초안 생성", "전략 보고서"],
+    effectsHead: ["기능", "AI가 하는 일", "활용 기법"],
+    effects: [["① 전략 로드맵", "전략방향 PDF로 5개년 계획 제안", "웹 검색"], ["② 경영계획 분석", "경영계획 CSV 분석", "SQL"], ["③ 산업동향 조사", "동향 보고서 초안 작성", "벡터 DB·웹"], ["④ 입찰정보 메일", "확인 후 메일 발송", "웹·메일"], ["⑤ 회의록 챗봇", "회의록 이슈 질의응답", "벡터 DB"]],
+    ours: "정기 보고서와 동향 조사가 많은 기획·전략 부서부터 적용하세요."
+  }
+];
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const two = (i) => String(i + 1).padStart(2, "0");
+
+// 필터
+let cur = "all";
+const fEl = document.getElementById("filters");
+fEl.innerHTML = Object.keys(TYPES).map((k) => {
+  const n = k === "all" ? REFS.length : REFS.filter((r) => r.types.includes(k)).length;
+  return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === cur) + '">' + TYPES[k] + "<i>" + n + "</i></button>";
+}).join("");
+fEl.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  cur = b.dataset.k;
+  fEl.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  renderGrid();
+});
+
+// 카드
+const gEl = document.getElementById("grid");
+function renderGrid() {
+  gEl.innerHTML = REFS.map((r, i) => (cur === "all" || r.types.includes(cur)) ?
+    '<button type="button" class="card" data-i="' + i + '">' +
+      '<div class="card-body">' +
+        '<div class="meta"><span class="ind">' + esc(r.ind) + '</span><span class="no">REF ' + two(i) + "</span></div>" +
+        "<h3>" + esc(r.title) + "</h3>" +
+        '<p class="one">' + esc(r.one) + "</p>" +
+        '<div class="ba"><div class="b4"><small>도입 전</small><strong>' + esc(r.before) + '</strong></div><span class="to">→</span><div class="af"><small>AI 도입 후</small><strong>' + esc(r.after) + "</strong></div></div>" +
+        '<div class="tech">' + r.tech.map((t) => "<span>" + esc(t) + "</span>").join("") + "</div>" +
+        '<div class="spacer"></div>' +
+        '<div class="more"><span>자세히 보기 →</span>' + (r.demo ? '<span class="demo-badge">구현 모델 체험</span>' : "") + "</div>" +
+      "</div>" +
+      '<div class="ours"><b>☞ 우리 회사라면</b>' + esc(r.ours) + "</div>" +
+    "</button>" : ""
+  ).join("");
+}
+renderGrid();
+
+// 상세 창
+const dlg = document.getElementById("dlg");
+let openI = 0;
+function openRef(i) {
+  openI = i;
+  const r = REFS[i];
+  document.getElementById("dlg-ind").textContent = r.ind + " · REF " + two(i);
+  document.getElementById("dlg-title").textContent = r.title;
+  document.getElementById("dlg-one").textContent = r.one;
+  let h = '<div class="ba"><div class="b4"><small>도입 전</small><strong>' + esc(r.before) + '</strong></div><span class="to">→</span><div class="af"><small>AI 도입 후</small><strong>' + esc(r.after) + "</strong></div></div>";
+  h += '<div class="two"><div><h4>고객의 고민</h4><ul>' + r.problem.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div>" +
+       '<div class="sol"><h4>AI 해결 방식</h4><p class="head">' + esc(r.solHead) + "</p><ul>" + r.solution.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul></div></div>";
+  h += '<p class="flow-t">AI가 일하는 순서</p><div class="flow">' + r.flow.map((x) => x[0] === "*" ? '<span class="ai">' + esc(x.slice(1)) + "</span>" : "<span>" + esc(x) + "</span>").join("<i>→</i>") + "</div>";
+  if (r.kb) h += '<p class="kb"><b>근거 데이터</b> · ' + esc(r.kb) + "</p>";
+  if (r.effects) {
+    const hd = r.effectsHead;
+    const cols = hd[2] ? 3 : 2;
+    h += '<div class="wrap-x"><table class="fx"><thead><tr>' + hd.slice(0, cols).map((x) => "<th>" + esc(x) + "</th>").join("") + "</tr></thead><tbody>" +
+      r.effects.map((row) => "<tr>" + row.slice(0, cols).map((x) => "<td>" + esc(x) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+  }
+  h += '<div class="dlg-ours"><b>☞ 우리 회사라면</b>' + esc(r.ours) + "</div>";
+  if (r.demo) h += '<div class="demo"><p><b>구현 모델: ' + esc(r.demo.name) + "</b>" + esc(r.demo.text) + '</p><a href="' + esc(r.demo.url) + '" target="_blank" rel="noopener">직접 써 보기 ↗</a></div>';
+  h += '<details class="slide"><summary>실제 보고 장표 보기</summary><img loading="lazy" src="img/ref-' + two(i) + '.jpg" alt="' + esc(r.title) + ' 보고 장표" width="1440" height="810" /></details>';
+  h += '<div class="dlg-nav"><button type="button" data-go="-1">← 이전 사례</button><button type="button" data-go="1">다음 사례 →</button></div>';
+  const body = document.getElementById("dlg-body");
+  body.innerHTML = h;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  history.replaceState(null, "", "#ref" + two(i));
+}
+gEl.addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) openRef(+c.dataset.i); });
+document.getElementById("dlg-x").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", (e) => {
+  if (e.target === dlg) { dlg.close(); return; }
+  const g = e.target.closest("[data-go]");
+  if (g) openRef((openI + +g.dataset.go + REFS.length) % REFS.length);
+});
+dlg.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+const m = location.hash.match(/^#ref(\d{2})$/);
+if (m && REFS[+m[1] - 1]) openRef(+m[1] - 1);
+
+// 자가진단
+const MSG = [
+  "해당하는 항목을 눌러 보세요.",
+  "아직은 작게 시작할 단계입니다. 업무를 먼저 나눠 보면 AI가 맡을 칸이 보입니다.",
+  "AI Agent로 풀어 볼 만한 업무입니다. 비슷한 레퍼런스를 먼저 살펴보세요.",
+  "첫 과제로 좋은 후보입니다. 시제품으로 효과를 빠르게 확인할 수 있습니다.",
+  "바로 시작해도 좋은 업무입니다. 레퍼런스와 같은 방식으로 설계해 드립니다."
+];
+const qs = document.querySelectorAll("#qs input");
+qs.forEach((q) => q.addEventListener("change", () => {
+  const n = [...qs].filter((x) => x.checked).length;
+  document.getElementById("score").textContent = n;
+  document.getElementById("msg").textContent = MSG[n];
+}));
+</script>
+</body>
+</html>
