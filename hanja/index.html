@@ -963,6 +963,11 @@ $('copyPrompt').addEventListener('click', () => copy($('prompt').textContent, 'A
 .ailit-home .ailit-dot{width:8px;height:8px;border-radius:50%;background:#d97757;box-shadow:0 0 0 3px rgba(217,119,87,.25)}
 .ailit-home:hover .ailit-dot{background:#faf9f5}
 @media print{.ailit-home{display:none}}
+html.embed .ailit-home, html.embed .main > footer{display:none}
 </style>
+<script>
+// 「보고서 문장 공식」 중복해결 탭 안에 끼워 보일 때는 첫 화면 버튼과 함께 보기 줄을 숨긴다
+try { if (window.self !== window.top) document.documentElement.classList.add('embed'); } catch (e) { document.documentElement.classList.add('embed'); }
+</script>
 </body>
 </html>
