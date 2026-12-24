@@ -128,19 +128,19 @@
 
   /* ---------- 벤토 (소개·숫자) ---------- */
   .about { padding-top: 24px; }
-  .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(170px, auto); gap: 16px; }
+  .bento { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: minmax(170px, auto); gap: 16px; }
   .tile { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; overflow: hidden; }
   .tile-photo { grid-row: span 2; padding: 0; background: #e9e7e0; }
   .tile-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; display: block; }
   .tile-photo figcaption { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 12px 16px; border-radius: 18px; background: rgba(255, 255, 255, .78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
   .tile-photo figcaption b { display: block; font-size: 17px; }
   .tile-photo figcaption span { font-size: 13px; color: var(--muted); }
-  .tile-intro { grid-column: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; background: var(--dark); color: #f3f3f5; border-color: transparent; }
+  .tile-intro { grid-column: span 3; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; background: var(--dark); color: #f3f3f5; border-color: transparent; }
   .tile-intro p { margin: 0; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.45; font-weight: 600; letter-spacing: -0.025em; }
   .tile-intro p em { font-style: normal; color: var(--lime); }
   .tile-intro small { color: #a3a3ad; font-size: 14px; }
   .tile-stat { display: flex; flex-direction: column; justify-content: space-between; }
-  .num { font-size: clamp(40px, 4.4vw, 58px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+  .num { font-size: clamp(36px, 3.9vw, 52px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
   .num sup { font-size: .5em; vertical-align: .6em; margin-left: 2px; color: var(--accent); }
   .tile-stat p { margin: 14px 0 0; font-size: 15px; color: var(--body); line-height: 1.5; }
   .tile-accent { background: linear-gradient(140deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; }
@@ -308,6 +308,7 @@
     .tile { padding: 22px; border-radius: 22px; }
     .tile-photo { grid-column: 1 / -1; grid-row: auto; height: 380px; padding: 0; }
     .tile-intro { grid-column: 1 / -1; }
+    .tile-agent { grid-column: 1 / -1; }
     .exp-grid { grid-template-columns: 1fr; }
     .ref-proof { grid-template-columns: 1fr 1fr; gap: 12px; }
     .ref-proof div { padding: 18px; border-radius: 22px; }
@@ -361,7 +362,11 @@
         <p>35년 동안 현장에서 쌓은 혁신 방법론을,<br><em>AI 시대의 일하는 방식</em>으로 바꿔 전합니다.</p>
         <small>AI리터러시연구원 ← 포스코인재창조원 ← 포스코경영연구원 ← KT 식스시그마 MBB</small>
       </div>
-      <div class="tile tile-stat tile-accent reveal">
+      <div class="tile tile-stat tile-accent tile-agent reveal">
+        <div class="num">100<sup>+α건</sup></div>
+        <p>현장의 문제를 푸는 AI Agent 개발·지도</p>
+      </div>
+      <div class="tile tile-stat reveal">
         <div class="num">5,000<sup>+</sup></div>
         <p>AI 리터러시 강의·코칭을 받은 P그룹 임직원</p>
       </div>
