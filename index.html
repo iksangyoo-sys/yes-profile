@@ -59,11 +59,15 @@ a.leaf-wrap:focus-visible { outline: none; }
 .leaf-wrap { position: absolute; transform: translate(-50%, -4.8cqw); display: flex; flex-direction: column; align-items: center; width: 19cqw; }
 .desc { margin-top: .8cqw; padding: .3cqw .6cqw; background: var(--bg); border-radius: 6px; text-align: center; color: var(--ink-2); font-size: max(11.5px, 1.06cqw); line-height: 1.45; }
 .leaf-wrap.soon .leaf::after { content: none; }
-.leaf-wrap.group .leaf { display: flex; flex-direction: column; gap: .35cqw; justify-content: center; background: var(--c); color: #fff; }
-.leaf-wrap.group .leaf::after { content: none; }
-.g-t { display: block; margin-bottom: .15cqw; }
-.g-link { display: block; background: #fff; color: var(--c); border-radius: 999px; padding: .15cqw .6cqw; font-size: max(10.5px, .9cqw); font-weight: 700; line-height: 1.5; transition: transform .15s; }
-.g-link:hover, .g-link:focus-visible { transform: scale(1.06); outline: none; box-shadow: 0 0 0 2px rgba(255,255,255,.6); }
+.leaf-wrap.menu { z-index: 3; }
+button.leaf { font: inherit; font-weight: 700; cursor: pointer; }
+.menu.open .leaf, .leaf-wrap.menu:hover .leaf { background: var(--c); color: #fff; transform: scale(1.07); box-shadow: 0 1cqw 2.4cqw -1.2cqw rgba(20,20,19,.4); }
+.menu .leaf::after { content: "▾"; }
+.leaf-wrap.menu .pop { display: none; position: absolute; top: calc(9.6cqw + .6cqw); left: 50%; transform: translateX(-50%); background: var(--paper); border: 1.5px solid var(--c); border-radius: 12px; padding: .5cqw; box-shadow: 0 1cqw 2.4cqw -1cqw rgba(20,20,19,.35); white-space: nowrap; }
+.leaf-wrap.menu.open .pop { display: grid; gap: .3cqw; }
+.leaf-wrap.menu.open .desc { visibility: hidden; }
+.pop a { display: block; padding: .45cqw 1cqw; border-radius: 8px; color: var(--c); font-weight: 700; font-size: max(12px, 1.1cqw); }
+.pop a:hover, .pop a:focus-visible { background: var(--c); color: #fff; outline: none; }
 .ga { --c: var(--a); }
 .gb { --c: var(--b); }
 
@@ -87,9 +91,9 @@ a.leaf-wrap:focus-visible { outline: none; }
   .s-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; transition: border-color .15s; }
   .s-item:hover { border-color: var(--c); }
   .s-item.soon:hover { border-color: var(--line); }
-  .s-item.group .s-dot { background: var(--c); }
-  .s-item.group:hover { border-color: var(--line); }
-  .s-links { display: flex !important; flex-wrap: wrap; gap: 6px; margin-top: 8px !important; }
+  .menu .s-item { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .s-links { display: none !important; flex-wrap: wrap; gap: 6px; margin-top: 8px !important; }
+  .menu.open .s-links { display: flex !important; }
   .s-links a { border: 1.5px solid var(--c); color: var(--c); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 700; }
   .s-links a:hover { background: var(--c); color: #fff; }
   .s-dot { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--c); display: grid; place-items: center; color: var(--c); font-size: 13px; }
@@ -166,10 +170,10 @@ let html = svg;
 const leafHtml = (h, l) => {
   const pos = 'style="left:' + pct(l.x, W) + ";top:" + pct(l.y, H) + '"';
   if (l.links) {
-    // 원 안에 하위 바로가기를 넣는 묶음 원
-    return '<div class="leaf-wrap group g' + h.key + '" ' + pos + '><span class="leaf" style="position:relative"><span class="g-t">' + l.title + '</span>' +
-      l.links.map((k) => '<a class="g-link" href="' + k.url + '" target="_blank" rel="noopener">' + k.label + " ↗</a>").join("") +
-      '</span><span class="desc">' + l.desc + "</span></div>";
+    // 누르면 하위 바로가기가 펼쳐지는 원 (평소에는 다른 원과 똑같이 보인다)
+    return '<div class="leaf-wrap menu g' + h.key + '" ' + pos + '><button type="button" class="leaf" style="position:relative" aria-expanded="false" aria-label="' + plain(l.title) + ': 하위 메뉴 열기">' + l.title + '</button>' +
+      '<span class="desc">' + l.desc + '</span><span class="pop" role="menu">' +
+      l.links.map((k) => '<a role="menuitem" href="' + k.url + '" target="_blank" rel="noopener">' + k.label + " ↗</a>").join("") + "</span></div>";
   }
   const inner = '<span class="leaf" style="position:relative">' + l.title + '</span><span class="desc">' + l.desc + "</span>";
   return l.url
@@ -188,8 +192,8 @@ document.getElementById("map").innerHTML = html;
 // 좁은 화면: 세로 배치
 const stackItem = (l) =>
   l.links
-    ? '<li><div class="s-item group"><span class="s-dot"></span><span><b>' + plain(l.title) + "</b><span>" + plain(l.desc) + '</span><span class="s-links">' +
-      l.links.map((k) => '<a href="' + k.url + '" target="_blank" rel="noopener">' + k.label + " ↗</a>").join("") + "</span></span></div></li>"
+    ? '<li class="menu"><button type="button" class="s-item" aria-expanded="false"><span class="s-dot">+</span><span><b>' + plain(l.title) + "</b><span>" + plain(l.desc) + '</span><span class="s-links">' +
+      l.links.map((k) => '<a href="' + k.url + '" target="_blank" rel="noopener">' + k.label + " ↗</a>").join("") + "</span></span></button></li>"
     : l.url
       ? '<li><a class="s-item" href="' + l.url + '" target="_blank" rel="noopener"><span class="s-dot">↗</span><span><b>' + plain(l.title) + "</b><span>" + plain(l.desc) + "</span></span></a></li>"
       : '<li><div class="s-item soon"><span class="s-dot"></span><span><b>' + plain(l.title) + "</b><span>" + plain(l.desc) + "</span></span></div></li>";
@@ -197,6 +201,15 @@ document.getElementById("stack").innerHTML = HUBS.map((h) =>
   '<section class="g' + h.key + '"><div class="s-hub"><i></i><div><b>' + plain(h.title) + "</b><span>" + plain(h.tag) + "</span></div></div>" +
   '<ul class="s-list">' + h.leaves.map((l) => stackItem(l)).join("") + "</ul></section>"
 ).join('<div class="s-bridge" aria-hidden="true"><span>분석력 × 논리력 × 표현력</span></div>');
+
+// 하위 메뉴가 있는 원: 누르면 펼치고, 바깥을 누르면 닫는다
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".menu > button, .menu > .s-item");
+  if (e.target.closest(".menu a")) return;
+  document.querySelectorAll(".menu.open").forEach((m) => { if (!btn || !m.contains(btn)) { m.classList.remove("open"); m.querySelector("button").setAttribute("aria-expanded", "false"); } });
+  if (btn) { const m = btn.closest(".menu"); const on = m.classList.toggle("open"); btn.setAttribute("aria-expanded", on); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".menu.open").forEach((m) => m.classList.remove("open")); });
 </script>
 <a class="fab-brand" href="https://iksangyoo-sys.github.io/brand_design/" target="_blank" rel="noopener" aria-label="브랜드 디자인 룩북 모음 열기">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15" cy="7.8" r="1.2" fill="currentColor"/></svg>
