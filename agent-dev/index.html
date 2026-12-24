@@ -237,7 +237,7 @@ table.fx td:last-child { color: var(--g-deep); font-weight: 700; }
         <div>
           <div class="kicker">01 · REFERENCES</div>
           <h2>업무 유형으로 비슷한 사례를 찾아보세요</h2>
-          <p>카드를 누르면 고객의 고민, 해결 방식, AI가 일하는 순서, 실제 보고 장표까지 볼 수 있습니다.</p>
+          <p>카드를 누르면 고객의 고민, 해결 방식, AI가 일하는 순서, 실제 보고 내용까지 볼 수 있습니다.</p>
         </div>
       </div>
       <div class="filters" id="filters" role="group" aria-label="업무 유형 필터"></div>
@@ -549,7 +549,7 @@ function openRef(i) {
   }
   h += '<div class="dlg-ours"><b>☞ 우리 회사라면</b>' + esc(r.ours) + "</div>";
   if (r.demo) h += '<div class="demo"><p><b>구현 모델: ' + esc(r.demo.name) + "</b>" + esc(r.demo.text) + '</p><a href="' + esc(r.demo.url) + '" target="_blank" rel="noopener">직접 써 보기 ↗</a></div>';
-  h += '<details class="slide"><summary>실제 보고 장표 보기</summary><img loading="lazy" src="img/ref-' + two(i) + '.jpg" alt="' + esc(r.title) + ' 보고 장표" width="1440" height="810" /></details>';
+  h += '<details class="slide"><summary>실제 보고 내용 보기</summary><img loading="lazy" src="img/ref-' + two(i) + '.jpg" alt="' + esc(r.title) + ' 보고 내용" width="1440" height="810" /></details>';
   h += '<div class="dlg-nav"><button type="button" data-go="-1">← 이전 사례</button><button type="button" data-go="1">다음 사례 →</button></div>';
   const body = document.getElementById("dlg-body");
   body.innerHTML = h;
