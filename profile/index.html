@@ -217,26 +217,12 @@
   .refs { padding-top: 24px; }
   .refs .title { font-size: clamp(26px, 3.4vw, 40px); }
   .refs .title em { font-style: normal; color: var(--accent); }
-  .ref-proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+  .ref-proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .ref-proof div { min-width: 0; padding: 24px 26px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
   .ref-proof b { display: block; font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; }
   .ref-proof b i { font-style: normal; color: var(--accent); margin: 0 4px; }
   .ref-proof b small { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0; vertical-align: middle; }
   .ref-proof span { display: block; margin-top: 8px; font-size: 14.5px; color: var(--body); }
-  .ref-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .ref { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
-  .ref:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(17, 17, 20, .35); }
-  .ref img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; display: block; background: #e9e7e0; border-bottom: 1px solid var(--line); }
-  .ref-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
-  .ref-ind { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--accent); }
-  .ref-ind em { font-style: normal; padding: 2px 8px; border-radius: 999px; background: var(--lime); color: #2b3110; font-size: 11.5px; }
-  .ref h3 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 750; letter-spacing: -0.03em; }
-  .ref-ba { margin-top: auto; font-size: 13.5px; color: var(--muted); }
-  .ref-ba b { color: var(--ink); font-weight: 700; }
-  .ref-more { grid-column: span 2; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px; border-radius: 22px; background: var(--dark); color: #f3f3f5; }
-  .ref-more p { margin: 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.45; font-weight: 650; letter-spacing: -0.025em; }
-  .ref-more p em { font-style: normal; color: var(--lime); }
-  .ref-more .actions { margin-top: 4px; }
   .ref-note { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
 
   /* ---------- 경력 ---------- */
@@ -294,7 +280,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .course, .tool, .exp, .book, .btn, .ref { transition: none; }
+    .course, .tool, .exp, .book, .btn { transition: none; }
   }
 
   /* ---------- 반응형 ---------- */
@@ -313,8 +299,6 @@
     .course-grid { grid-template-columns: 1fr; }
     .job { grid-template-columns: 1fr; gap: 18px; }
     .book-grid { grid-template-columns: 1fr; }
-    .ref-grid { grid-template-columns: repeat(2, 1fr); }
-    .ref-more { grid-column: span 1; padding: 24px; }
   }
   @media (max-width: 600px) {
     section { padding: 72px 0; }
@@ -328,8 +312,6 @@
     .ref-proof { grid-template-columns: 1fr 1fr; gap: 12px; }
     .ref-proof div { padding: 18px; border-radius: 22px; }
     .ref-proof b { font-size: 21px; }
-    .ref-grid { grid-template-columns: 1fr; }
-    .ref-more { grid-column: auto; }
     .tools, .tools-4 { grid-template-columns: repeat(2, 1fr); }
     .course { padding: 24px; }
     .courses { margin: 0 6px; border-radius: 28px; }
@@ -452,7 +434,6 @@
       <div><b>54일<i>→</i>6일<small>목표</small></b><span>추진계획서 작성 (건설)</span></div>
       <div><b>월 120<i>→</i>36시간</b><span>생산량 예측 (에너지)</span></div>
     </div>
-    <div class="ref-grid" id="refGrid"></div>
     <p class="ref-note">※ 고객사 보안을 위해 기업명과 수치는 비식별화(각색)했습니다. 「목표」는 도입 목표치, 「예상」은 교육용 가정치입니다.</p>
   </div>
 </section>
@@ -720,32 +701,6 @@ document.getElementById("courseGrid").innerHTML = COURSES.map((c) =>
       (m[2] ? '<p>' + esc(m[2]).replace(/\n/g, "<br>") + '</p>' : '') + '</li>').join("") + '</ul>' +
     (c.link ? '<a class="more" href="' + c.link[0] + '">' + esc(c.link[1]) + '</a>' : '') +
   '</article>').join("");
-
-// Agent 개발 레퍼런스 카드. agent-dev/ 페이지 REFS와 같은 순서다(#ref번호가 그 순서). 사례를 고칠 때는 agent-dev/와 함께 바꾼다.
-// [이미지 번호, 산업·분야, 제목, 도입 전, 도입 후, 구현 모델 여부]
-const REFS = [
-  ["01", "철강 · 공정관리", "일정·자원 배분 및 관리 Agent", "일정 수립 3일", "2시간 (예상)", 1],
-  ["08", "이차전지소재 · 품질", "생산 데이터 분석 Agent", "수집만 하루 2~4시간", "말로 요청해 바로 분석", 1],
-  ["03", "에너지", "가스 생산량 일괄 예측 플랫폼", "월 120시간", "월 36시간", 1],
-  ["07", "철강 · 출하", "코일 슬리브 충돌 예방 AI", "부딪친 뒤 복구", "부딪치기 전 정지"],
-  ["09", "철강 · 마케팅", "제품 추천·납기 예측 스마트 챗봇", "반복 문의·대기", "즉시 답변·주문서 초안"],
-  ["04", "이차전지소재 · 안전", "안전작업허가 누락 예방 AI 조언자", "건당 12분", "건당 3분"],
-  ["10", "이차전지소재 · 정비", "도면 기반 위험성 평가 Agent", "도면 해석에 절반 이상", "평가표 초안 자동 작성"],
-  ["02", "건설 · 사업관리", "요청서 기반 추진계획서 작성 Agent", "평균 54일", "6일 (목표)"],
-  ["11", "건설 · 설계", "2D 도면 → 3D BIM 자동 변환 Agent", "2D 도면·손 검토", "3D BIM 자동 생성"],
-  ["05", "건설 · 플랜트설계", "플랜트 설계 자동화 AI", "사람이 그린다", "배관 물량 35% 절감"],
-  ["06", "항만 · 하역", "부두 선석 운영 플랫폼", "엑셀 손작업 115분", "모바일 웹 13분"],
-  ["12", "사무 · 총무", "원스톱 출장관리 Agent", "묻고 찾을 곳이 여럿", "Agent 하나로 끝"],
-  ["13", "사무 · 기획", "경영기획 Agent", "적당한 보고서", "전략 판단에 집중"]
-];
-document.getElementById("refGrid").innerHTML = REFS.map((r, i) =>
-  '<a class="ref reveal" href="../agent-dev/#ref' + String(i + 1).padStart(2, "0") + '">' +
-    '<img src="../agent-dev/img/ref-' + r[0] + '.jpg" alt="" loading="lazy" decoding="async">' +
-    '<div class="ref-body"><div class="ref-ind">' + esc(r[1]) + (r[5] ? '<em>구현 모델</em>' : '') + '</div>' +
-    '<h3>' + esc(r[2]) + '</h3>' +
-    '<p class="ref-ba">' + esc(r[3]) + ' → <b>' + esc(r[4]) + '</b></p></div></a>').join("") +
-  '<div class="ref-more reveal"><p>우리 회사 업무에 맞는 AI Agent,<br><em>레퍼런스를 만든 사람이 직접 설계합니다.</em></p>' +
-    '<div class="actions"><a class="btn btn-white" href="../agent-dev/#check">우리 회사 30초 진단 ↗</a><a class="btn btn-glass" href="#contact">개발 상담</a></div></div>';
 
 // 스크롤 등장 효과
 document.body.classList.remove("no-js");
